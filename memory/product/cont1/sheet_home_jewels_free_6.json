@@ -1,0 +1,962 @@
+[
+ {
+  "tile": 1,
+  "key": "jewel:29dcc50511d34c2e952c9afa5dc3e7d5",
+  "kind": "jewel",
+  "item_id": "29dcc50511d34c2e952c9afa5dc3e7d5",
+  "asset_id": "db3c0f20-5fec-5d2d-ae5e-22432d6e220d",
+  "sha": "5b42e9fe164d75f31a60af2f87dd30027d04a18b52b26af2d75ddddf8e991f93",
+  "title": "A lit wall sconce with vertical glass panels in an arched wall niche",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 316.4,
+  "text": 0.0,
+  "short": 2000,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 2,
+  "key": "jewel:2ce9fe81b98b4bb9a1e02ce578abf6a5",
+  "kind": "jewel",
+  "item_id": "2ce9fe81b98b4bb9a1e02ce578abf6a5",
+  "asset_id": "4781505f-d87d-5f67-812f-a2eacc0477f1",
+  "sha": "4e0d57b6b6d0e8e0d739341ea8083ffab95e9c09cd9ed47214cc56e91e5a4eb0",
+  "title": "Ornate circular design with intricate patterns",
+  "source": "unsplash",
+  "group": "wall_plates",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 1436.8,
+  "text": 0.0,
+  "short": 1500,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 3,
+  "key": "jewel:d3aa21b6fc7e46bcbb43f6a489a0be93",
+  "kind": "jewel",
+  "item_id": "d3aa21b6fc7e46bcbb43f6a489a0be93",
+  "asset_id": "525eeb84-7b70-570a-9404-292b743e11d8",
+  "sha": "b2b067d1a4a0090c7bccb440028d7c5d2c963f3660c9053639d24f4acdf60fd8",
+  "title": "clear glass pendant lamp turned on in room",
+  "source": "unsplash",
+  "group": "jhoomar",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 711.5,
+  "text": 0.0,
+  "short": 1333,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 4,
+  "key": "jewel:8e4fb89538024631915bd75f31a4bb14",
+  "kind": "jewel",
+  "item_id": "8e4fb89538024631915bd75f31a4bb14",
+  "asset_id": "ac6e0007-1726-501f-96a4-5706c81ef2be",
+  "sha": "0950b6ba43f6850f222e2a707441d03c68ced51182ba386b5eb3cb95c01b2326",
+  "title": "green plant on brown wooden shelf",
+  "source": "unsplash",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 575.2,
+  "text": 0.0013,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 5,
+  "key": "jewel:0f023bfa798f4bd784702401b27f2893",
+  "kind": "jewel",
+  "item_id": "0f023bfa798f4bd784702401b27f2893",
+  "asset_id": "8631b9db-3620-5496-ac03-70d1afb01a9c",
+  "sha": "8133ebac2903f860c9c3d2e30b8391246d8c40db6ba46f6640c8bcc115fdbb97",
+  "title": "white and blue floral ceramic teacup on white and blue floral ceramic saucer",
+  "source": "unsplash",
+  "group": "trays",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 741.5,
+  "text": 0.0006,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 6,
+  "key": "jewel:6403ef11fb524c2b98938f81d85ab3b5",
+  "kind": "jewel",
+  "item_id": "6403ef11fb524c2b98938f81d85ab3b5",
+  "asset_id": "dbe94f99-d8aa-57e0-b38b-6de874df6cdd",
+  "sha": "ba32332c9fa7442139311bc396a5abc854f2dcc1b3118373f096d7fc50be2d10",
+  "title": "a couch with pillows and a picture on the wall",
+  "source": "unsplash",
+  "group": "frames",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 394.7,
+  "text": 0.0,
+  "short": 2000,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 7,
+  "key": "jewel:f86dd2ba464d474f97b4d50c257d426e",
+  "kind": "jewel",
+  "item_id": "f86dd2ba464d474f97b4d50c257d426e",
+  "asset_id": "e4e06fbd-42d1-51ea-ad41-3dd500bba9d4",
+  "sha": "7134d10536f9055a508a738ca00664e37f8b5b361b7feab8e58a4552d5086b22",
+  "title": "brown wooden table with chairs",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 687.2,
+  "text": 0.0,
+  "short": 1333,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 8,
+  "key": "jewel:60d7cbb3621f43ff88e8320e82e1550e",
+  "kind": "jewel",
+  "item_id": "60d7cbb3621f43ff88e8320e82e1550e",
+  "asset_id": "6ca2d825-9115-5913-b43d-89819428fa3f",
+  "sha": "6c50a3fadd7de682a7c4358621e3edf0d58a0794591ce42b11bf0be08cb3de8c",
+  "title": "a couple of gold candles sitting on top of a tray",
+  "source": "unsplash",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 570.1,
+  "text": 0.0014,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 9,
+  "key": "jewel:ddaef265137b48ef8851e5116aa6ef8d",
+  "kind": "jewel",
+  "item_id": "ddaef265137b48ef8851e5116aa6ef8d",
+  "asset_id": "1603e58c-9284-5ded-af2e-271d6678fe8d",
+  "sha": "c2f963bb67f9c588455167d033834532e730246f11370e533d33ab2058774af9",
+  "title": "brown wooden dining table with white chairs near kitchen",
+  "source": "unsplash",
+  "group": "jhoomar",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 1204.9,
+  "text": 0.0,
+  "short": 2000,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 10,
+  "key": "jewel:10b0f4594373447997145cadfc631dcc",
+  "kind": "jewel",
+  "item_id": "10b0f4594373447997145cadfc631dcc",
+  "asset_id": "33b27b0c-4f3d-5391-b3d6-76e723f438a4",
+  "sha": "c81dc5d0967ff10630b51e375aa01dde02e38fd733f8ddf461d4131e0c212506",
+  "title": "white light bulb turned on on white ceiling",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 303.9,
+  "text": 0.0006,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 11,
+  "key": "jewel:86ccd4f527354a70b99432779c4e33bb",
+  "kind": "jewel",
+  "item_id": "86ccd4f527354a70b99432779c4e33bb",
+  "asset_id": "801a767d-3043-534a-a2b8-b62264e3474e",
+  "sha": "5fe22fdfb106890cfd29e47c7a7906b25f4ecbe2928f44fc96acd0b8acb0c170",
+  "title": "a cell phone sitting on top of a white plate",
+  "source": "unsplash",
+  "group": "trays",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 353.9,
+  "text": 0.0,
+  "short": 2000,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 12,
+  "key": "jewel:413235f7103a4acbb28efc40b53b700b",
+  "kind": "jewel",
+  "item_id": "413235f7103a4acbb28efc40b53b700b",
+  "asset_id": "89321409-80ba-516f-b4d4-11616b7dff47",
+  "sha": "8dca1500d2fd6f03bf0b19ac2688371b2a03d804dd343c47a9c53ef11cbfd8b4",
+  "title": "a wall light that is on the side of a wall",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 1153.2,
+  "text": 0.0,
+  "short": 1333,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 13,
+  "key": "jewel:866176c2d1c24727b005a5ec201786eb",
+  "kind": "jewel",
+  "item_id": "866176c2d1c24727b005a5ec201786eb",
+  "asset_id": "be0f0fac-260a-5c6f-82c6-1db5940e9994",
+  "sha": "53fd286e3f8050303dec2c6a99436bb50abe24b1ff0c276c708aad1d82c2cb66",
+  "title": "living room with white curtains",
+  "source": "unsplash",
+  "group": "rugs",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 1162.5,
+  "text": 0.0,
+  "short": 2000,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 14,
+  "key": "jewel:f8ec55fda7314d1f832e0d0f8193c59a",
+  "kind": "jewel",
+  "item_id": "f8ec55fda7314d1f832e0d0f8193c59a",
+  "asset_id": "ba712ce8-859b-51ce-92a4-8432389bda7a",
+  "sha": "d6e57bc837838cd172761aec001665b7bd3fdf986a0a0cc93bb82a7ca218ca6f",
+  "title": "a black light hanging from a wall next to a mirror",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.0,
+  "blur": 939.5,
+  "text": 0.0,
+  "short": 1334,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 15,
+  "key": "jewel:5e5bb81935c248ca928cbf35a85b95ab",
+  "kind": "jewel",
+  "item_id": "5e5bb81935c248ca928cbf35a85b95ab",
+  "asset_id": "d664b418-f47f-5e0f-9cfb-97fa14593d46",
+  "sha": "3be036378a63c80037a2c6d55aa88ed049ad400188ab6e5d57f0496ea00db53a",
+  "title": "white and gray floral throw pillows on gray couch",
+  "source": "unsplash",
+  "group": "frames",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.1,
+  "blur": 374.9,
+  "text": 0.0012,
+  "short": 1333,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 16,
+  "key": "jewel:3859a69f69ec461a8706856ccc0d96d0",
+  "kind": "jewel",
+  "item_id": "3859a69f69ec461a8706856ccc0d96d0",
+  "asset_id": "c99c7517-97d9-5a66-9537-f8cad47d1806",
+  "sha": "f381fac9660f36b0a29d930495023e6928f028b70509498ca00073974fbf25cc",
+  "title": "Objetos Pessoais.JPG",
+  "source": "wikimedia",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.1,
+  "blur": 476.8,
+  "text": 0.0005,
+  "short": 2560,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 17,
+  "key": "jewel:32cd49a2a48a45528a563681f3625d68",
+  "kind": "jewel",
+  "item_id": "32cd49a2a48a45528a563681f3625d68",
+  "asset_id": "bd132f69-78ff-5b36-841a-fcdf8cfd452f",
+  "sha": "e05457ae2ca7c8c317c8e22166bb2c431fc31264ff2580856494e3b168460882",
+  "title": "A light blue bed with orange and striped pillows",
+  "source": "unsplash",
+  "group": "mirrors",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.2,
+  "blur": 762.7,
+  "text": 0.001,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 18,
+  "key": "jewel:a9ba812c5b6e41fd89aa8424a1e7d43e",
+  "kind": "jewel",
+  "item_id": "a9ba812c5b6e41fd89aa8424a1e7d43e",
+  "asset_id": "a53645e4-16e8-56de-ad11-7accbfc82d4f",
+  "sha": "5728add4a64c121a8a999773801e4fbabe46485c15c4747747595e69c1d0ff5e",
+  "title": "book collection on brown wooden shelf",
+  "source": "unsplash",
+  "group": "bookends",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.2,
+  "blur": 717.5,
+  "text": 0.0004,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 19,
+  "key": "jewel:decf9b497df24b758844e643489c641a",
+  "kind": "jewel",
+  "item_id": "decf9b497df24b758844e643489c641a",
+  "asset_id": "0b3baea0-a8e6-502f-b591-a700313c489a",
+  "sha": "5ae61ce07e1664cf6d038d081c52fac403bd81310e2d1d773b92d9d7356629ef",
+  "title": "Two woven lamps hang near green hanging plants",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.2,
+  "blur": 413.0,
+  "text": 0.0004,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 20,
+  "key": "jewel:7376143d10ec4b92bd6594cd20619035",
+  "kind": "jewel",
+  "item_id": "7376143d10ec4b92bd6594cd20619035",
+  "asset_id": "433ddb6d-b89f-555e-a416-605796245537",
+  "sha": "64de5fff7952da28c11f05947a5aeb0f44b93ceca5efcb3da4e4c8e51c8a7a4e",
+  "title": "vases on floating shelf",
+  "source": "unsplash",
+  "group": "frames",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.2,
+  "blur": 699.4,
+  "text": 0.0004,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 21,
+  "key": "jewel:7d2e53257043484380d5d448e8008d07",
+  "kind": "jewel",
+  "item_id": "7d2e53257043484380d5d448e8008d07",
+  "asset_id": "972876e5-ac38-5b10-8f49-449a95f7e11d",
+  "sha": "b4391b1eff3049890b2caa65db577878d6c992b4e6fe9b314d59fc5187e397d8",
+  "title": "books in shelf",
+  "source": "unsplash",
+  "group": "bookends",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.2,
+  "blur": 410.6,
+  "text": 0.001,
+  "short": 1277,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 22,
+  "key": "jewel:9132e2b59f114265b878122706545dd9",
+  "kind": "jewel",
+  "item_id": "9132e2b59f114265b878122706545dd9",
+  "asset_id": "543f5e01-bee3-5833-9fe8-5136b7701537",
+  "sha": "e81e087bcff1dfcdb5478f5cd438855ef65d682245dc483c067b739bcee8cc50",
+  "title": "green plant on brown wooden table",
+  "source": "unsplash",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.2,
+  "blur": 622.8,
+  "text": 0.0004,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 23,
+  "key": "jewel:19b7ce7dcb4740fe907145f3df40b1aa",
+  "kind": "jewel",
+  "item_id": "19b7ce7dcb4740fe907145f3df40b1aa",
+  "asset_id": "7e397bd7-e8fd-5f4c-b4de-b449fb3ea408",
+  "sha": "a9414d43f657946e215d687962b97c33d272d50521c4dfddfaed4680eb0ecad4",
+  "title": "Half-rolled circular rug with scalloped edge on wooden floor",
+  "source": "unsplash",
+  "group": "rugs",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.2,
+  "blur": 771.1,
+  "text": 0.0004,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 24,
+  "key": "jewel:01d634b8ea85418eb9995c38f471c467",
+  "kind": "jewel",
+  "item_id": "01d634b8ea85418eb9995c38f471c467",
+  "asset_id": "9df8b452-078b-5a3f-8d29-7d97428ad1d6",
+  "sha": "b3af79ed1d6c96f99553ba2303074560c209aadc3dc4e7ae60a3cc00a0dcbd02",
+  "title": "a wooden bowl on a table",
+  "source": "unsplash",
+  "group": "baskets",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.3,
+  "blur": 1698.3,
+  "text": 0.0003,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 25,
+  "key": "jewel:a9ee04c23d854588bcdb7d7b65433a7a",
+  "kind": "jewel",
+  "item_id": "a9ee04c23d854588bcdb7d7b65433a7a",
+  "asset_id": "c9b3083c-2087-5635-a271-50f1e4a669b9",
+  "sha": "dc0871699274b0ce9498ac5b5a25e5023c31311d2d211bbb3941ff5fe38ebd6f",
+  "title": "Collection of framed photographs displayed on a white wall",
+  "source": "unsplash",
+  "group": "frames",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.3,
+  "blur": 339.0,
+  "text": 0.0003,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 26,
+  "key": "jewel:d5def67ad2404eeea5dd087dac91dbab",
+  "kind": "jewel",
+  "item_id": "d5def67ad2404eeea5dd087dac91dbab",
+  "asset_id": "1d7e4cb9-c966-5a16-a638-1497c20f0ba8",
+  "sha": "bd74beb7a696342770e8e87c637d5dc7c3cc9df1288a05e05b83e92487a45ebd",
+  "title": "A modern living room with a sofa and coffee table",
+  "source": "unsplash",
+  "group": "rugs",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.3,
+  "blur": 411.6,
+  "text": 0.0003,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 27,
+  "key": "jewel:70cef589532747a1bc7f2dc023dd70e0",
+  "kind": "jewel",
+  "item_id": "70cef589532747a1bc7f2dc023dd70e0",
+  "asset_id": "8eb201bf-2ab2-5990-bfa9-ea9cb25dd7b4",
+  "sha": "a197bb5d25c415a5bdb814bf797de7d78c8c15bec29a81aab78b6223d2966ff5",
+  "title": "white and brown ceramic teacup on saucer beside white and brown ceramic saucer on table",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.3,
+  "blur": 463.1,
+  "text": 0.0009,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 28,
+  "key": "jewel:8bf0502f4d464727add62853f0b1eee2",
+  "kind": "jewel",
+  "item_id": "8bf0502f4d464727add62853f0b1eee2",
+  "asset_id": "3df415cd-d23f-5ec6-aea2-2591b319037a",
+  "sha": "3a1f513f897c4d6000c64a1efcd57bc247428df76f00780f968d5e8d3a29a6f3",
+  "title": "clear drinking glass on table",
+  "source": "unsplash",
+  "group": "trays",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.3,
+  "blur": 943.5,
+  "text": 0.0002,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 29,
+  "key": "jewel:bcdb98fc3eca46e8809a9f6043712466",
+  "kind": "jewel",
+  "item_id": "bcdb98fc3eca46e8809a9f6043712466",
+  "asset_id": "f5cadb2e-a1ed-52b4-82d8-a7410bdf218b",
+  "sha": "ed1a04ca55263a70d1ae03ecf9e610259a6610f43264b781f291a199937a3240",
+  "title": "A gold-framed clock with a teal face and visible gears",
+  "source": "unsplash",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 2494.9,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 30,
+  "key": "jewel:2ce50600a7704d35bd34e33425b9e43d",
+  "kind": "jewel",
+  "item_id": "2ce50600a7704d35bd34e33425b9e43d",
+  "asset_id": "dabf4f67-7b86-53a9-adfd-fba38d614a22",
+  "sha": "68bd59cdddbf7f00bd1a80629c7039da6c7d50ae5daaaa9e0c33f2ca9afa0f6b",
+  "title": "Eucalyptus branches on a white wire grid above a shelf with small decorative objects",
+  "source": "unsplash",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 719.8,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 31,
+  "key": "jewel:5552533587a24e04bd799f3ec87c6404",
+  "kind": "jewel",
+  "item_id": "5552533587a24e04bd799f3ec87c6404",
+  "asset_id": "ad735f69-ecbf-53b9-b87c-c6dfd8ac0f27",
+  "sha": "6978a4c93c1781552f90f5b7c31ade1e47aea3a8e7e3c49ee9f6b6b98145d5e8",
+  "title": "brass and white pendant lamp",
+  "source": "unsplash",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 593.2,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 32,
+  "key": "jewel:0ee2fb6f7a784ec999ee42f8f83102c5",
+  "kind": "jewel",
+  "item_id": "0ee2fb6f7a784ec999ee42f8f83102c5",
+  "asset_id": "9bcc9efb-cf5c-527b-aef1-6c0d88f16f36",
+  "sha": "c8aeefcaadc1ead3545b211e4b514eb3fbda25d6a7404fb6a8d04459d7e3ddcb",
+  "title": "a living room with a couch and a pineapple",
+  "source": "unsplash",
+  "group": "wall_hangings",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 1150.0,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 33,
+  "key": "jewel:6e9a64eb3aa74b1c8303d071003b3d1c",
+  "kind": "jewel",
+  "item_id": "6e9a64eb3aa74b1c8303d071003b3d1c",
+  "asset_id": "3cc4bca4-8326-54f1-8bbc-6ac7cdd3eb30",
+  "sha": "127076dbd31660fc42636310b3c88b51d905d9c9986ad8a682d1de535ca8ba3c",
+  "title": "A light that is hanging from a ceiling",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 477.0,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 34,
+  "key": "jewel:ed93ab050aca4771b2cbc61314635044",
+  "kind": "jewel",
+  "item_id": "ed93ab050aca4771b2cbc61314635044",
+  "asset_id": "4fd31059-b4f0-59c7-b7fc-97c22586409e",
+  "sha": "75ae2843c245f1923ab391e87f6b1918f10ffab0d8ca3700f3378f7c8a47f410",
+  "title": "a plant hanging from a rope on a wall",
+  "source": "unsplash",
+  "group": "wall_hangings",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 472.8,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 35,
+  "key": "jewel:54f5285e303f47d0951cdc2cabc67be2",
+  "kind": "jewel",
+  "item_id": "54f5285e303f47d0951cdc2cabc67be2",
+  "asset_id": "3c0c46d6-ac7b-58fc-a9da-85060372c890",
+  "sha": "640bf380087abc22390f648bf997121e34b285e06b3592e3881b7b0875a2c8b4",
+  "title": "A woven straw bag with dried flowers hanging on a wooden wall hook",
+  "source": "unsplash",
+  "group": "baskets",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 529.9,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 36,
+  "key": "jewel:c1f034405aca47b99955cf13751bb921",
+  "kind": "jewel",
+  "item_id": "c1f034405aca47b99955cf13751bb921",
+  "asset_id": "15be6770-f01c-5c24-a894-120393f95cf3",
+  "sha": "8f10773efc60f9f7445af657e922ad55614b1ed187c786f111009e4dc3ab0ccd",
+  "title": "a clock on a wall next to a wall sconce",
+  "source": "unsplash",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 438.5,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 37,
+  "key": "jewel:4aaa59a8d5234ba4957042899e5e4eea",
+  "kind": "jewel",
+  "item_id": "4aaa59a8d5234ba4957042899e5e4eea",
+  "asset_id": "0d35acf9-958c-5cba-a1bb-d521461ef23c",
+  "sha": "bbf775c686fabe2b12d2252b3950344d81374af17f36f3f67013bbd9c66c7159",
+  "title": "A cozy corner with vintage furniture and decor",
+  "source": "unsplash",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 1373.6,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 38,
+  "key": "jewel:08ab43dda75d4a8c81875f9a5f25845b",
+  "kind": "jewel",
+  "item_id": "08ab43dda75d4a8c81875f9a5f25845b",
+  "asset_id": "ea061b26-01c0-5636-9c67-19e64ca966ca",
+  "sha": "f36fee8944e5d5d6465b0abbce10ac51f595f7f99f8e899cb3f55c1c0795f3bb",
+  "title": "brown pendulum clock",
+  "source": "unsplash",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 527.4,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 39,
+  "key": "jewel:76c25a6db87f4a688e3bf44a2c827805",
+  "kind": "jewel",
+  "item_id": "76c25a6db87f4a688e3bf44a2c827805",
+  "asset_id": "cafface7-af5f-5f5c-8603-d78cb873ff69",
+  "sha": "5751184899f6668bf8c20eaa3c815b48286f7cfe22d22d4baa8b577c96b5d923",
+  "title": "a table with a vase of flowers and two cups on it",
+  "source": "unsplash",
+  "group": "trays",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 548.9,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 40,
+  "key": "jewel:ccb870afa373479b83cc545acfb2b1f8",
+  "kind": "jewel",
+  "item_id": "ccb870afa373479b83cc545acfb2b1f8",
+  "asset_id": "622553f5-14fc-5def-ad4d-a8582dc620cd",
+  "sha": "692eeebd15973f05d7cc0498472e4ca892ae433168d79c955ed3b36acf16609b",
+  "title": "Decorative orange vase, white photo frame, and modern ceramic vase",
+  "source": "unsplash",
+  "group": "frames",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 349.7,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 41,
+  "key": "jewel:394c05a76276451286177c873d915327",
+  "kind": "jewel",
+  "item_id": "394c05a76276451286177c873d915327",
+  "asset_id": "9d070ea8-855c-53ea-8391-47dc4055965d",
+  "sha": "18712d47d0f5a42b56fab9737daa7c1c370044e9ac1ce06cde2a465e23f60877",
+  "title": "a wicker chair sitting on top of a wooden floor",
+  "source": "unsplash",
+  "group": "rugs",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 1955.0,
+  "text": 0.0,
+  "short": 1334,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 42,
+  "key": "jewel:a992611068ae4d2b9797cc04beebfa94",
+  "kind": "jewel",
+  "item_id": "a992611068ae4d2b9797cc04beebfa94",
+  "asset_id": "8de871ea-ce13-5b4d-bac7-a82f895cc495",
+  "sha": "278b4408a1cad06d782b73c64685b096154b9b347fa1557cdff1ecf8e953fa72",
+  "title": "a vase of flowers on a table",
+  "source": "unsplash",
+  "group": "wall_hangings",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 406.5,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 43,
+  "key": "jewel:277ef4632a4147a383861873ca121263",
+  "kind": "jewel",
+  "item_id": "277ef4632a4147a383861873ca121263",
+  "asset_id": "ade15d69-8b3d-5bc9-9c92-33c6bd2428db",
+  "sha": "623195cf19d4503014a2809c0689569faae257d46c9702b48826ce1abb2b2b07",
+  "title": "Modern decor with abstract mirrors, green plant, and console table",
+  "source": "unsplash",
+  "group": "mirrors",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 866.6,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 44,
+  "key": "jewel:8cf0f2a6c04f4a99b129abfe777eac40",
+  "kind": "jewel",
+  "item_id": "8cf0f2a6c04f4a99b129abfe777eac40",
+  "asset_id": "5a4900b7-89fe-503b-a24c-f2dae4237b08",
+  "sha": "499fdb48e765263a07f6f396fc31bdc36d9e288360da3031af74097b9cb3ad14",
+  "title": "a piece of wood sitting on top of a white sheet",
+  "source": "unsplash",
+  "group": "boxes",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 1090.7,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 45,
+  "key": "jewel:6cdb6e57ddf44af49917711118cab1db",
+  "kind": "jewel",
+  "item_id": "6cdb6e57ddf44af49917711118cab1db",
+  "asset_id": "7595d6b0-235c-5390-a636-7f38a9a0fa42",
+  "sha": "32638917da8582de41d35b9cb38388010188f930413b9e9a8593c487a6e5be36",
+  "title": "black two-seat sofa and coffee table inside room",
+  "source": "unsplash",
+  "group": "rugs",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 1465.5,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 46,
+  "key": "jewel:b71282f91edd475981fbc707632bc468",
+  "kind": "jewel",
+  "item_id": "b71282f91edd475981fbc707632bc468",
+  "asset_id": "da0be283-48da-535d-8217-851020e4a785",
+  "sha": "75dfd2025bd7e1a4019c178c681a81af0edf2f3cc65d38dc0005e14de17c4f98",
+  "title": "gold-colored pineapple container",
+  "source": "unsplash",
+  "group": "boxes",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 571.6,
+  "text": 0.0,
+  "short": 1328,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 47,
+  "key": "jewel:5e2f724e29ae4a8b86ceca54bfd8831c",
+  "kind": "jewel",
+  "item_id": "5e2f724e29ae4a8b86ceca54bfd8831c",
+  "asset_id": "5933c68b-a672-5ad5-8213-c1ce77312b8d",
+  "sha": "5e234f27d28c8f48d4e525cb97864d2007df1f3cd9766c9633cd32c0e97c0d66",
+  "title": "Woven pendant light fixture hangs above wall art",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 520.6,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 48,
+  "key": "jewel:09e8386494e442ae9506e8b88f94e433",
+  "kind": "jewel",
+  "item_id": "09e8386494e442ae9506e8b88f94e433",
+  "asset_id": "ce83e98a-30b4-5444-a57f-aa53c68b87b8",
+  "sha": "1ff2d2fce87507a05df60d6b1b35d885761627eadb9f623f57b361e0206830a5",
+  "title": "green cactus plant near white wall",
+  "source": "unsplash",
+  "group": "wall_hangings",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 98.5,
+  "blur": 1773.4,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ }
+]

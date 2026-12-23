@@ -1,0 +1,962 @@
+[
+ {
+  "tile": 1,
+  "key": "item:falseceiling:plat-047",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "496e34ed-921e-5663-9a58-5d29cc0729f7",
+  "sha": "e42fca4148d0f41f6ec9fd91b465c7e342759a7ff6c339c464684921bb4c16fa",
+  "title": "Mughal Garden Canopy",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.6,
+  "blur": 518.3,
+  "text": 0.0005,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 2,
+  "key": "item:falseceiling:plat-058",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "d58c723f-1d4c-528a-a102-c8300842cf39",
+  "sha": "4d56bb247b1c0889a28b139cf6313a2cc8b103ae461653674b84914f759296ae",
+  "title": "Orbit in Motion",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.6,
+  "blur": 574.4,
+  "text": 0.0005,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 3,
+  "key": "item:falseceiling:luxu-049",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "e7d4825b-c899-5608-891d-afc7cac741ce",
+  "sha": "b5e81b11f17e85e65e1dfe50db071a26976a971ea7cf2c40884c4991fd86bdcb",
+  "title": "Parallel Walnut Ribs",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.6,
+  "blur": 678.4,
+  "text": 0.0005,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 4,
+  "key": "item:falseceiling:plat-042",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "0b8ed8ad-400d-5a3e-85df-fc72089cff5d",
+  "sha": "a9f0861907394b1c3b3dc9db59223ccef824a4401566d83845ac47169b236dcb",
+  "title": "Royal Sandalwood Mandala",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.6,
+  "blur": 1048.7,
+  "text": 0.0005,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 5,
+  "key": "item:falseceiling:luxu-057",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "bae52e6a-2868-5fed-94df-3f66301f2cc6",
+  "sha": "09dd71819734deb9d89a726c3b0989e3c9511609c2141c8fb125821246c20637",
+  "title": "Stone Media Ribbon",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.6,
+  "blur": 472.1,
+  "text": 0.0005,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 6,
+  "key": "item:falseceiling:prem-075",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "4ca9fae0-c665-56a7-9250-6c5577295a1b",
+  "sha": "72f4132fbef29f56cc8cc488bf80ba3b043960850bdb334c5eda5fe203a7dd86",
+  "title": "Bengal Terracotta",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 476.9,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 7,
+  "key": "item:falseceiling:luxu-002",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "2cac2b6f-d09e-5ba5-b73c-8beb3d5c2776",
+  "sha": "c3427e7ad5cde3f68980f6074adb83b850d3db32b767613ad3f08ad89e635531",
+  "title": "Brass Edge Coffers",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 619.1,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 8,
+  "key": "item:falseceiling:luxu-097",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "80100c6c-b571-52ab-adad-8c27613eee3f",
+  "sha": "c7a45a3c061dca399e5b3d40ec5718cbe5d4ea44fc4df9aa5291043a95e7234d",
+  "title": "Cane Pavilion",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 2763.1,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 9,
+  "key": "item:falseceiling:prem-053",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "78ca53db-c86b-58c2-a978-62b804c94a27",
+  "sha": "412a840ee754f96416fa4d96b3e5c64dd01023a127ab0c23b20c3610952cd27c",
+  "title": "Classic POP Cornice",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 321.1,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 10,
+  "key": "item:falseceiling:plat-115",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "115477bb-a0a2-54b6-9d70-e7545387c3b6",
+  "sha": "d6f8492f5385033bf0f84a909974c8eb550b2bb615ff0ab3995b7fc16de10e97",
+  "title": "Double Height Statement Ceiling",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 862.7,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 11,
+  "key": "item:falseceiling:plat-066",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "6286092e-77dc-5214-bde0-2095cfeffe7f",
+  "sha": "09b8d4a55d7274621870628e1f04e65a0f4c693ced192c904dfa22f939a009b8",
+  "title": "Golden Light Curtain",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 909.0,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 12,
+  "key": "item:falseceiling:prem-066",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "6123998f-5ec5-5d32-91d6-26cfa08ea207",
+  "sha": "d66abbc0008c343dea428c13ce2511eb459f1cd3f32b03a06cd812c43e9a1743",
+  "title": "Kite Festival",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 362.5,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 13,
+  "key": "item:falseceiling:luxu-016",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "1eafca78-157a-5c43-a85f-72397810d910",
+  "sha": "406c6dae99fcac204baf879abdf0ef00c6b5c8b9d39de73ed174d396830a2c9b",
+  "title": "Marble Chandelier Island",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 361.9,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 14,
+  "key": "item:falseceiling:luxu-086",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "a3b1e202-99f1-56ec-89a4-8b2bba0b8624",
+  "sha": "5619c207bf8ad96b0f5d4826cef93a0f09db20f7100fcde663ec22d8008b708e",
+  "title": "Onyx Glow",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 361.8,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 15,
+  "key": "item:falseceiling:prem-071",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "eab69a8f-347a-5ce0-ae73-3ea3df6217d9",
+  "sha": "c353f8fca5b9117293d47ed5ec9fec3547d761749772c6d59ed8ae9adb4c76f0",
+  "title": "PVC Centre Inset",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 560.7,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 16,
+  "key": "item:falseceiling:plat-091",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "2601bea8-b721-5558-9067-5773a176981d",
+  "sha": "a290d61ec273e98de5a5fe79e9dac6924751c7d30cfb48a1cdb751514d9fcd3d",
+  "title": "Penthouse Horizon",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 484.1,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 17,
+  "key": "item:falseceiling:luxu-073",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "e0a5851f-3931-5653-8543-5d96688faae5",
+  "sha": "6837490e44462bb539d84dacb403d6ea38057e3c448fc5f5f6cb48ad7dffd194",
+  "title": "Rose Gold Facets",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.7,
+  "blur": 593.0,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 18,
+  "key": "item:falseceiling:plat-046",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "ec85dbd8-150b-57b9-af20-fadbc0ff4d29",
+  "sha": "1cb8de60e258c5f95f11b18273f7517312b95f03afd58b1d21a4e9b60f159455",
+  "title": "Chettinad Timber Palace",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 1038.0,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 19,
+  "key": "item:falseceiling:luxu-094",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "88969caa-1c2f-5cab-826e-4c1b992cb1a6",
+  "sha": "063276de509e5dd0bdf0368e11384d9b130d62389ed998dbfb7ba12f8d3af658",
+  "title": "Fluted Cascade",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 1965.3,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 20,
+  "key": "item:falseceiling:plat-049",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "7d7d162c-8ab0-512e-8efb-6d61532a75ce",
+  "sha": "1590f2a9bc37ded02768e76fba704519e10bd5d0bec705d37b17414621b3fe63",
+  "title": "Infinite Light Tunnel",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 1238.2,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 21,
+  "key": "item:falseceiling:plat-065",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "884fbaf5-d6e3-56d5-90dc-61c6c2fd6e3c",
+  "sha": "4138d3135126ff2f4362f76bb7310ab1c6f94edb82d1b20a2f7c8ade30bf25dc",
+  "title": "Liquid Light Waterfall",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 475.7,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 22,
+  "key": "item:falseceiling:plat-074",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "b73ff61d-ef58-5647-b418-96495b3b7262",
+  "sha": "8bd331ff09677af900f8d02c9979a73370f3b85333964dbdf7a52f01af6c494c",
+  "title": "Lunar Surface Glow",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 540.7,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 23,
+  "key": "item:falseceiling:prem-039",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "c68a6210-efd9-540c-8ef7-8ff327937808",
+  "sha": "61037824d837422400acad32d244efc261d4af6c75d46b22ae1143dc2284e047",
+  "title": "Mughal Arch Jaali",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 725.3,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 24,
+  "key": "item:falseceiling:plat-045",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "c6cf328e-869f-5b9e-856d-c677fe5ac187",
+  "sha": "2977179b425ddbaa74d90deb4cf9bc5309168b542ca654784752858a571733f6",
+  "title": "Royal Fresco Vault",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 1057.9,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 25,
+  "key": "item:falseceiling:prem-080",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "38eba0b3-e460-561f-9c89-27d3eb45edb7",
+  "sha": "0d86b3cfac084e6bbeb81d6317bc7ce6c2b0cf6cf2d0d186475eed8e0761ce3d",
+  "title": "Shankh Curve",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 435.5,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 26,
+  "key": "item:falseceiling:luxu-074",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "91d66b59-0d9d-5636-8cee-ca825864af60",
+  "sha": "0b1051e225e7535841e3596eb084d7bacdf66b070e953b9712f59730e5067215",
+  "title": "Silver Droplets",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 441.8,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 27,
+  "key": "item:falseceiling:prem-003",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "b10f641a-6bd0-5d9b-8521-bad7f8320d22",
+  "sha": "cd45aa38cc9db79779debf5e4f216490b4ae1a2c49b03ac4c443084a52c838d4",
+  "title": "Single Wall Cove",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 76.8,
+  "blur": 361.2,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 28,
+  "key": "item:falseceiling:prem-070",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "47024694-370f-5601-8c4e-53d041cd7201",
+  "sha": "de866d799ac7c76b26b4565718858b450434d27456b7f3161cc5aa375ae2ff88",
+  "title": "Alternating PVC Stripes",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 358.2,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 29,
+  "key": "item:falseceiling:plat-018",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "8a9e3365-48f1-5f70-a156-d5c329b4a18c",
+  "sha": "d3d0587a2cabdcc3796390c4659161c44e82096fa1b848a821b2c8dd2b9456d6",
+  "title": "Amber Jewel Box",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 540.2,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 30,
+  "key": "item:falseceiling:luxu-119",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "aea7aa28-0f3d-5292-acbf-f7f20605b60b",
+  "sha": "5d984cc2792e918b679c9ba6bc68b2108f7e2009d5dd9cc910003062523bb2cf",
+  "title": "Arched Foyer Ceiling",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 472.3,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 31,
+  "key": "item:falseceiling:luxu-017",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "21dcea27-6bf4-5550-ad26-d040bb8ec8bb",
+  "sha": "f35bd03c5ea5701000784cd21d037147a0c3bb736795bfb1d5c1a39ddadc0963",
+  "title": "Art Deco Sunburst",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 976.5,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 32,
+  "key": "item:falseceiling:plat-023",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "c76184ad-a499-5134-8dd8-d04113143917",
+  "sha": "87ac42d8475e701067050992dd08021b60d5e49f0339a222125f88f9a7f9a177",
+  "title": "Artificial Skylight Pavilion",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 477.7,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 33,
+  "key": "item:falseceiling:plat-014",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "2f5cfed1-a94a-5102-9142-e4d202915034",
+  "sha": "63a338c959aae1173c6bf93a07d62c00c9e2d2668450c3870866489e2e97f539",
+  "title": "Aurora Borealis Vault",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 645.5,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 34,
+  "key": "item:falseceiling:plat-071",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "37a6fabd-1080-51a7-85d0-894a6297ff51",
+  "sha": "7e3c32d7ada1aa8c6168a36561a2da1c75330a1d7a0e2e585d2a86209adb6a19",
+  "title": "Backlit Onyx Horizon",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 445.9,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 35,
+  "key": "item:falseceiling:luxu-099",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "0ebbda32-b1d6-5d3b-9b8b-81e30bf4c496",
+  "sha": "b5767eb059ce86bb7a292fcda91c352dfe0c0c56188b5d16d1656370f8ea58ff",
+  "title": "Bamboo Rhythm",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 1487.3,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 36,
+  "key": "item:falseceiling:plat-052",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "6c424dde-6f95-5191-9f95-9af820060517",
+  "sha": "9d49b992fd8bbf77b586e42d9de944074077d8653267ab824a12ccee577a54d8",
+  "title": "Barrel Vault Gallery",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 307.4,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 37,
+  "key": "item:falseceiling:plat-113",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "16415b27-7286-5fc1-856e-1d70e386fb99",
+  "sha": "6d80964b6783f1eec0cdb121161127b40c0974babacd9bf190e6521ae394e834",
+  "title": "Bathroom Moisture-Proof Ceiling",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 320.6,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 38,
+  "key": "item:falseceiling:prem-111",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "7a16ecee-ee98-5bc7-89cf-175f30ff3692",
+  "sha": "881ae4d43728ee24937ac6052d44559f414a9537174031baf3e0e8f2728b7d9f",
+  "title": "Boys Bedroom Rocket Ceiling",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 365.3,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 39,
+  "key": "item:falseceiling:luxu-058",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "1469baff-4489-5f85-94a7-b5f162d2c85f",
+  "sha": "92551b62e3d96a793910e40f8ac77bad3b5ad20e9b4f2da61cf806c8ade33639",
+  "title": "Brass Constellation",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 615.0,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 40,
+  "key": "item:falseceiling:luxu-051",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "26d99bb1-d594-5435-9ec7-09b1da2cfa13",
+  "sha": "113421e419af05b583f416b42be05bbfc9ad86daa0c1109c2ea8963eb06f68a5",
+  "title": "Broken Line Ceiling",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 604.7,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 41,
+  "key": "item:falseceiling:luxu-061",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "5cfb42cc-18d2-50ed-aabf-331b3edddc5a",
+  "sha": "5249d2fa3c9bed85acc8b5b8376141f5dda9712e61ed68a38e93b546b13e520b",
+  "title": "Bronze Orbit",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 620.4,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 42,
+  "key": "item:falseceiling:plat-089",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "f7e176d8-ec01-55d6-87ee-c2a3e5db06c5",
+  "sha": "9c1356ba2ea064aa78408b99311fcd0f7d749a4bbae5025e5ca0a997da19f62a",
+  "title": "Bronze Waterfall Well",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 555.1,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 43,
+  "key": "item:falseceiling:luxu-038",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "8f09b29f-663d-5790-84f4-b6c5cd97985e",
+  "sha": "60661af5cfbd43b6dc02450f2e96185071af1e7fb92026bcb7d06f0acebc7453",
+  "title": "Cantilevered Ceiling Blade",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 318.7,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 44,
+  "key": "item:falseceiling:prem-025",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "941914df-5ce9-5db6-ab5b-fcb0f76bf516",
+  "sha": "e824653bce1175b7946a29335153402b0c0f9a62adaba760e334441ada10d7fa",
+  "title": "Celebration Corners",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 613.4,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 45,
+  "key": "item:falseceiling:plat-036",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "050e39ae-39cf-50f0-a277-c3f38ede67c1",
+  "sha": "6f715d8a89c8ddf114dfd3114367e8f28ca17f2ee5caa871cb16b610c8a6cd0f",
+  "title": "Celestial Cascade",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 714.7,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 46,
+  "key": "item:falseceiling:prem-054",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "12c068b2-b992-5422-89ef-f8f73e0e206f",
+  "sha": "a46994f66305dfadfa61ca40952cef3ce10c71673b5aa3a6351b4425b2b7dc36",
+  "title": "Central Ceiling Rose",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 591.3,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 47,
+  "key": "item:falseceiling:prem-034",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "a90c73f5-8a76-5c77-9545-6e3c1e575def",
+  "sha": "13023fc046a7032949736803763943261808d27a8b27dabe48eeade1a9761ea7",
+  "title": "Central Cross",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 333.0,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 48,
+  "key": "item:falseceiling:prem-051",
+  "kind": "item",
+  "item_id": null,
+  "asset_id": "49e416e1-8722-5728-a8b3-acfe15dddde1",
+  "sha": "8500cf457ad8156adac4fcd9f6b8b6276c03f9ed7df4b7c9ae049034f2feaca9",
+  "title": "Central Spine",
+  "source": "World of Aesthetics",
+  "group": "False ceiling",
+  "tabs": [
+   "inspirational"
+  ],
+  "q": 77.0,
+  "blur": 510.1,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ }
+]

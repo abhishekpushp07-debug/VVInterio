@@ -1,0 +1,822 @@
+[
+ {
+  "tile": 1,
+  "key": "picture:pic:f4302108a088",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "e69871e0-d896-5b59-ab35-904f4cfde5f0",
+  "sha": "052c366b8e9284e7f59c670c4bdb675fe6ba3ba1bd4d5ec89510b9a970c4a73b",
+  "title": "table, chair, invite, food, light, furniture, armchair, house, comfortable, lamp, gastronomy, to sit, empty, relaxation, carpet, decor, decoration, relax, luxury, room, inner, design, table, chair, fu",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 86.3,
+  "blur": 1272.0,
+  "text": 0.0,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 2,
+  "key": "picture:pic:f6bf56c91d6a",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "3fcf2b7e-9c65-537f-8226-027826c58068",
+  "sha": "30ad3d39df421f369126005f4256f762bdd3e5500a7ed6ec16054e47368a77e4",
+  "title": "bathroom, bath tub, interior design, modern, apartment, hotel, bathroom, bathroom, bathroom, bathroom, bathroom",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 86.3,
+  "blur": 634.0,
+  "text": 0.0,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 3,
+  "key": "picture:pic:01cbe6ac3a8e",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "c0b05302-4594-540a-a384-47a3000238b8",
+  "sha": "01feb41e66549daa3c9f9ca7de7850e37feacc3007b5a874bd7daadb93cfe981",
+  "title": "bathroom, ceramic, tub, washroom, restroom, clean, wash, room, bathroom, bathroom, bathroom, bathroom, washroom, washroom, washroom, washroom, washroom, restroom",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 86.3,
+  "blur": 374.6,
+  "text": 0.0,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 4,
+  "key": "picture:pic:031aa5c61163",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "06587d40-04fe-520e-af5e-015bd2a0c928",
+  "sha": "47990a98ec631f5c41a4ceebb7d32d5e870cdd24319770855c82132964c3c1ee",
+  "title": "living room, sofa house, apartment, tv, ladder, window, curtains, bedroom, living room, living room, living room, living room, living room, apartment, curtains, curtains, bedroom",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 86.3,
+  "blur": 1091.6,
+  "text": 0.0,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 5,
+  "key": "picture:pic:b515d622b326",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "0099711d-faee-5611-8724-751d275dbed7",
+  "sha": "ba3ed433ec072eab3f93a22187c23744dbdd295ba359d4f1c55e8ed171bb82ec",
+  "title": "interior decoration, architecture, master bedroom, decoration, stylish, elegant, bedroom, house, wardrobe, master bedroom, master bedroom, master bedroom, master bedroom, master bedroom, wardrobe, war",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 86.3,
+  "blur": 1659.0,
+  "text": 0.0,
+  "short": 852,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 6,
+  "key": "picture:pic:1c4bed617c18",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "4365351e-f4a8-5230-a826-d0e04689023d",
+  "sha": "6dcc21916b029ab88e85ceb7750494ba07a190cc5ec8a71ad1ab90028e978816",
+  "title": "living room, big, luxurious",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 86.3,
+  "blur": 1434.4,
+  "text": 0.0,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 7,
+  "key": "picture:pic:3c347bcc250e",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "7c6349f6-ee1c-54d8-a473-9f54213e8e9d",
+  "sha": "53da4cc19cbda4d82e8d1cc610edcd34307fd75c189cb7bc9e1b4cd77e7f24e5",
+  "title": "Living Room Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213923713.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 87.2,
+  "blur": 1988.7,
+  "text": 0.0104,
+  "short": 2806,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 8,
+  "key": "picture:pic:0f81e81fc202",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "21c945bc-f3c9-5c99-9e13-46422afd23da",
+  "sha": "d215e52f30cabb1a392ba532f117f0addeca6116514130309e73c011c1c38615",
+  "title": "modern kitchen, modern interior, interior kitchen, interior diningroom, interior design, modern living room, bedroom, diningroom, kitchen, furniture design, formal living, residential",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 87.8,
+  "blur": 1850.1,
+  "text": 0.0,
+  "short": 914,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 9,
+  "key": "picture:pic:vv-4dc203b7-3f8",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "4dc203b7-3f83-5c28-ab32-f7b3c72798cf",
+  "sha": "028527935117004aae1e232fa606fe31e35d3f5c22fe9b9ddd5ce8b72de492b1",
+  "title": "Study \u2014 VV Interio concept",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 87.8,
+  "blur": 1035.8,
+  "text": 0.0037,
+  "short": 1024,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 10,
+  "key": "picture:pic:5545e9968b4c",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "d9b8164b-1fa5-5b67-8183-6ddea3ae1f61",
+  "sha": "8be882e3d064a5d08f0d9bf0f2ff5e1ab59683946ece393d823d7569835e9e69",
+  "title": "ceiling fan, tray ceiling, crown molding, light fixture, fan blades, cooling, electric fan, electric light, rotate, spin, circulate, hanging fan, glass globes, wooden blades, walnut blades, architectu",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 88.4,
+  "blur": 614.5,
+  "text": 0.0008,
+  "short": 960,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 11,
+  "key": "picture:pic:6ef4ebe66a9e",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "c537a48a-4165-5042-adbe-c09953a574ed",
+  "sha": "00cab5965de296f80c15a17478291a9dbcc67d7f582482a77145fbe52d083ee9",
+  "title": "apartment, interior design, indoors, decorate, room, house, interior, modern, space, model, living room, living room, living room, living room, living room, living room",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 88.5,
+  "blur": 1274.9,
+  "text": 0.0007,
+  "short": 960,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 12,
+  "key": "picture:pic:4ccede455ba2",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "a4c25b01-4662-58c7-883e-dbbbdb1a1682",
+  "sha": "620ea99f1c2741e53bc41fa6d6862ca2061b5132fff2db749f08f8994c64e493",
+  "title": "room, furniture, table, window, house, room, room, room, room, room, furniture",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 88.5,
+  "blur": 2751.7,
+  "text": 0.0007,
+  "short": 960,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 13,
+  "key": "picture:pic:b805bdaa0d0b",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "bda469f5-6a67-5c5e-9b77-fea1a6235e68",
+  "sha": "860870dddfb138e4ef48019c379ceba34a635d861b56bfc5d24658b4277395c2",
+  "title": "furniture, noi that",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 88.6,
+  "blur": 813.2,
+  "text": 0.0005,
+  "short": 960,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 14,
+  "key": "picture:pic:436ca904d711",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "9ac5992f-b60a-5207-89e0-04a1ab5da61d",
+  "sha": "cc7a4d95ae4d24116992b80c2b6a3d5b9765eff2601c502bdfdd7751bd50976d",
+  "title": "interior design, living room, home, sofa, wabi-sabi, indoor decorations, concise, interior, house, interior design, living room, living room, living room, living room, living room, sofa, sofa, wabi-sa",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 89.0,
+  "blur": 587.9,
+  "text": 0.0,
+  "short": 960,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 15,
+  "key": "picture:pic:28383e4dd7b1",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "f6ddb30d-1814-5efe-b8a6-3922035994e7",
+  "sha": "41f406c4674470b1f42b348f857bd8236d68f125c928f69be6610695acaaa205",
+  "title": "Patwon ki haveli 14.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 89.2,
+  "blur": 1625.9,
+  "text": 0.0077,
+  "short": 2571,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 16,
+  "key": "picture:pic:441d41bc86dc",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "347fc879-704a-5d37-8693-db31705e4d3b",
+  "sha": "c182140d4a03a2e0cd86d1dc6a7511fb321e07ed00a684aad97e52fd34b81b46",
+  "title": "dinner table, dining room, furniture, interior, interior design, ceiling, lighting, dining chairs, dinning chair, table dinning, table, chair",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 89.7,
+  "blur": 1181.6,
+  "text": 0.001,
+  "short": 1016,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 17,
+  "key": "picture:pic:98b7cd379d2a",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "d54337e4-bc5d-585c-9ca5-db9fe6ec3431",
+  "sha": "ec857c0bcc2ba53cb327a97d2519832233278a4d093955c53e7f6b338360ff87",
+  "title": "Staircase Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 89.9,
+  "blur": 419.8,
+  "text": 0.0068,
+  "short": 2880,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 18,
+  "key": "picture:pic:16d7e3ec8906",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "57d81b40-260a-578e-ac1a-efa1c23b0c7f",
+  "sha": "ec16c9333a3d72deba9985f8a2a684ea27ffd08a13c935f6dda78c5472222b1d",
+  "title": "FileBundesland Salzburg-AUT \u2014 Bundesland Salzburg \u2014 Salzburg (Stadt) \u2014 Rainerstrasse 25 a (indirekte Beleuchtung) Mattes 2021-11.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 91.7,
+  "blur": 650.8,
+  "text": 0.0044,
+  "short": 1680,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 19,
+  "key": "picture:pic:vv-b5856b57-cca",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "b5856b57-cca4-563b-8e4d-424a8323a739",
+  "sha": "9d01746cca7a2fa8b23dce145afacf56f4044f40a3fa22732c34f285c410870d",
+  "title": "Dining \u2014 VV Interio concept",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 92.8,
+  "blur": 795.2,
+  "text": 0.0003,
+  "short": 1122,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 20,
+  "key": "picture:pic:vv-46994b09-4d6",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "46994b09-4d60-5ddd-bdb7-e08cb1e1dbda",
+  "sha": "f7ac4960e2eb6665ab636a57f14516e17c6f5299cb0c0ecd623f41bf45aed84d",
+  "title": "Living room \u2014 VV Interio concept",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 93.0,
+  "blur": 749.2,
+  "text": 0.0,
+  "short": 1122,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 21,
+  "key": "picture:pic:vv-fbe6341c-f06",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "fbe6341c-f062-58fd-b8d8-56d00c628ff4",
+  "sha": "c0b8142d31fbe91d6f97538c739115fd4eae2badbf07106ba776162fd696a52b",
+  "title": "Living room \u2014 VV Interio concept",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 93.0,
+  "blur": 927.0,
+  "text": 0.0,
+  "short": 1122,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 22,
+  "key": "picture:pic:vv-bbda45af-4fc",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "bbda45af-4fcb-5dac-9f96-2799cccb2d9f",
+  "sha": "015f47aed32aae496d8d24b86b60b9422d416c30768fc7f54651ba9c002a12b7",
+  "title": "Dining \u2014 VV Interio concept",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 93.0,
+  "blur": 939.8,
+  "text": 0.0,
+  "short": 1122,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 23,
+  "key": "picture:pic:vv-f7fe758e-ff9",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "f7fe758e-ff91-5f07-9985-11912aff7f4e",
+  "sha": "49b365e7c9b104d327b82867abc6511dc1de889c9fde2906a9929d2d3904e3af",
+  "title": "Dining \u2014 VV Interio concept",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 93.0,
+  "blur": 799.0,
+  "text": 0.0,
+  "short": 1122,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 24,
+  "key": "picture:pic:b750fe0efdde",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "71c91238-41d0-5cd6-88ca-ef5ba076ba10",
+  "sha": "3261e33a3f3c4dafeede9828d1619ec9d884dde472f17289d3db7665a8666b69",
+  "title": "Borowa pa\u0142ac 2026-11-29 breakfast ceiling PB292681.webp",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 93.3,
+  "blur": 811.1,
+  "text": 0.0023,
+  "short": 1728,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 25,
+  "key": "picture:pic:0db058c6813a",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "b5f812d7-28d1-52e3-80af-7b3e39bc20f0",
+  "sha": "9b8ae88ea162355ea4541b91594d13c6f5f27f8a4d08b66bef2eb8d2b76ae64b",
+  "title": "Luxury Living Room Interior Design in Kolkata by Estate Lookup Interiors.png",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 93.7,
+  "blur": 451.0,
+  "text": 0.0017,
+  "short": 2565,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 26,
+  "key": "picture:pic:a29ae9245a02",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "38317060-6888-561f-8404-e1cd7d63c795",
+  "sha": "40da736ad14db8c92dbe47e595bdf18c360b69c450fcc0294d9603cb9628640d",
+  "title": "living room, interior design, furniture, villa, house, home, room, sofa, couch, interior, architecture, living room, living room, interior design, interior design, interior design, interior design, in",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 94.3,
+  "blur": 2218.5,
+  "text": 0.0,
+  "short": 1173,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 27,
+  "key": "picture:pic:77c841470447",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "c2568e19-ee8d-5a32-8046-2945246bf941",
+  "sha": "4bfbfa82903a7cba54277c397725a546c06a4e5555017bd02f2995b0639885ed",
+  "title": "Living Room Hallway, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54214079445.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 94.4,
+  "blur": 2439.5,
+  "text": 0.0008,
+  "short": 3840,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 28,
+  "key": "picture:pic:f112e71d16a8",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "62b49fd2-f859-5b39-b7b2-301f82cbc028",
+  "sha": "1c092ec8a46933a37fc0cec36fb5736c4520b78b2587cf7d1f5a884b1ba617e8",
+  "title": "Living Room in Walnut Street.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 94.6,
+  "blur": 436.1,
+  "text": 0.0005,
+  "short": 2880,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 29,
+  "key": "picture:pic:ec0144b11710",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "4af1f0b9-1f65-53d9-9195-94d905292322",
+  "sha": "a1e6a07a4704be3e291f62f946bf54e80485db027e4082122fe863ffd184167c",
+  "title": "Living Room Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213697001.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 94.6,
+  "blur": 2269.9,
+  "text": 0.0005,
+  "short": 2880,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 30,
+  "key": "picture:pic:b9ea9d4855da",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "5257a879-ec9d-580a-a0ed-0f38c993e75b",
+  "sha": "fdd6b5fb5fec43cb31f9cad044395e7ae059e940b1c46ad4854d26623805f99b",
+  "title": "PadmanabhapuramPalace 20080221-22.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 94.7,
+  "blur": 1007.9,
+  "text": 0.0004,
+  "short": 2560,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 31,
+  "key": "picture:pic:514fe960ac6f",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "842f7be2-8a68-5c3e-9c26-c5a3d9b6790f",
+  "sha": "1a9bff2736706260b4338c3f676e23e0feea4a638e83c021b13b0cc266fae2e1",
+  "title": "wall, decor, interior, home, room, design, pattern, furniture, korean",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 603.5,
+  "text": 0.0,
+  "short": 1280,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 32,
+  "key": "picture:pic:bc9a05b45fad",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "9cc9221b-8c67-5d9b-9c01-1c5120e1b27c",
+  "sha": "2bece4ef4c6b982f6a8d32aa0d5e660024088ead99bb3a15106c6590b81aff3e",
+  "title": "Stairway Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54213657436.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 1136.3,
+  "text": 0.0,
+  "short": 3840,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 33,
+  "key": "picture:pic:e05680f85cb2",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "868aa0ba-445e-5524-a530-495fd8b1e19f",
+  "sha": "20484d398f92448ad298b6196e33bcd3d25ed751c5299ee9027bf31bc5f29306",
+  "title": "Stairway Ceiling, Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54214047650.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 953.5,
+  "text": 0.0,
+  "short": 2880,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 34,
+  "key": "picture:pic:bfc060a936fc",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "f9db65af-f07d-538c-9775-823ece7946f2",
+  "sha": "439f5d51819e61148487ed36d3731186a256e271aa12fa01302b8e8a2b45e014",
+  "title": "Vestibule Ceiling, Severance Hall, University Circle, Cleveland, OH - 52992138234.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 1212.7,
+  "text": 0.0,
+  "short": 3024,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 35,
+  "key": "picture:pic:478ef07166f5",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "941b91c3-6d7e-5fef-8b2a-f42c9f237779",
+  "sha": "c25d5204a0acdd794d492af2c80914299ef6658ff94aa844905cc176824f10e0",
+  "title": "Reading Room Ceiling, Regenstein Library, University of Chicago, 57th Street and Ellis Avenue, Hyde Park, Chicago, IL (54515148116).jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 827.8,
+  "text": 0.0,
+  "short": 2880,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 36,
+  "key": "picture:pic:fd12a2dcb93b",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "6e50ed15-afc9-5f40-a68a-bfd5810134f1",
+  "sha": "8eeda099d1c05ed5dfa460d68660901efc78009b6a411871a9439a29c36270ea",
+  "title": "Jaisalmer - Patwa Haveli 29.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 4775.7,
+  "text": 0.0,
+  "short": 2571,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 37,
+  "key": "picture:pic:99b72bf33e8a",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "bacd065c-b94d-5fcf-b967-e19e18ad264e",
+  "sha": "dabed31954e9fda2ff27ab06408e296cefa67e46bc42830d7aa5bd33a604034e",
+  "title": "Modern pendant lights illuminate minimalist interior design in stylish dining area during evening hours.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 406.3,
+  "text": 0.0,
+  "short": 3840,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 38,
+  "key": "picture:pic:8e523f516998",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "a0376c72-cf53-525f-9cc9-0c7e977ba2dd",
+  "sha": "feef2107ec70bc5ac74c19a89084e0e5ed808dfa807387cf438c6ba1d0710408",
+  "title": "Jaisalmer-Patwon Ki Haveli-16-Decke-2018-gje.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 1412.6,
+  "text": 0.0,
+  "short": 2560,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 39,
+  "key": "picture:pic:33b8119d2283",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "7351112a-1fff-5ef8-bf2f-0bcafe6784d2",
+  "sha": "7ae670562f83fbb7debd12a2d8e77404601f41944445173dd68485b432b409ad",
+  "title": "Modern kitchen gnangarra.JPG",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 409.2,
+  "text": 0.0,
+  "short": 2505,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 40,
+  "key": "picture:pic:c7fb0640c02a",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "070473e4-8d1f-5fbe-b969-e2a114792620",
+  "sha": "e4d8d006400c65076f28802ea3c3da69c5cc12cd242d5336291661d9af4e2dd3",
+  "title": "POP FAlce Deiling Design in Chennai LivLux Interiors Chennai.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 832.9,
+  "text": 0.0,
+  "short": 2027,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 41,
+  "key": "picture:pic:e26ff6ca2cd1",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "9b0b81a3-82fe-5b8e-9235-c406cd1d41f0",
+  "sha": "1fa0268675c26febdd7301d7c1b58196f9e18c280d67cf0398cfec1612f5ca67",
+  "title": "Kuthira Vilakku 2.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 95.0,
+  "blur": 778.7,
+  "text": 0.0,
+  "short": 2048,
+  "score": null,
+  "dup": null
+ }
+]

@@ -1,0 +1,962 @@
+[
+ {
+  "tile": 1,
+  "key": "specific:sp-8238bfb8bef9",
+  "kind": "specific",
+  "item_id": null,
+  "asset_id": "4105547e-a3c0-57c8-9199-b294cd7e0a6d",
+  "sha": "c475f6dcb2e510000211d7365123c23c31fbe72ba03bc353c14846c0b5175264",
+  "title": "Made for a VV home",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 45.3,
+  "blur": 3.9,
+  "text": 0.0004,
+  "short": 1000,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 2,
+  "key": "picture:pic:3387491e9d35",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "6d735fb9-8f9c-5f85-a24f-8335722e3f8f",
+  "sha": "8a7c2bcf12fa2f95c7513feaa0cd94a58325bf45de3d7f1b06c510916c383a07",
+  "title": "furniture, room, bed, bedroom, apartment, bed, bedroom, bedroom, bedroom, bedroom, bedroom",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 61.5,
+  "blur": 134.5,
+  "text": 0.0,
+  "short": 855,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 3,
+  "key": "picture:item:b8abadda-a424-5eec-9eaf-241f9f61b36f",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "3fb9fadd-9706-5ae6-81ec-23cbb91f1191",
+  "sha": "103839425e372648aebd082a4d48f1cb1af61e69a652fb1d57205510b32a2f27",
+  "title": "Classic Flat",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 69.5,
+  "blur": 249.9,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 4,
+  "key": "picture:pic:b77dfea9b543",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "66e33e77-c6fc-5d34-b83c-c6f134a92038",
+  "sha": "96271a7a1cc97c308c6e813c25d1252b8d7fe3d034137957d4163a1a280c2e15",
+  "title": "indoor, living room, interior, home, sofa, furniture, table, decor, modern, contemporary, carpet, house, decoration, apartment, living, luxury, window, lifestyle, design, family, chair, brown home, br",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 69.6,
+  "blur": 188.8,
+  "text": 0.0,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 5,
+  "key": "picture:pic:0179f5cd2d0d",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "ca34c3c6-f89f-5ca6-b1c2-1662f0e39aa0",
+  "sha": "4fc46967fea259b263245280c38b8b8efd961fa25f89d5f8f5c3211808929610",
+  "title": "architectural, home, luxury living, ocean view, modern, room, floor, window, residence, contemporary, brown home, brown sea, brown window, brown room, brown ocean, home, home, home, home, home, window",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 71.3,
+  "blur": 996.4,
+  "text": 0.0278,
+  "short": 854,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 6,
+  "key": "picture:item:d1b5d2e9-e184-50e9-a159-faab06f9853e",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "e05680af-ca1a-551d-a570-2ce544b8390b",
+  "sha": "37b0769659bff731a1cf2217762179711ae2572375b3536b49b8a86f48e51199",
+  "title": "Foyer Welcome Arch",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 72.3,
+  "blur": 268.8,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 7,
+  "key": "picture:pic:2da68b3f9d88",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "b9156af2-514a-5047-a452-1be3ea5be7fd",
+  "sha": "b7e806ea298c52628132a379ecfb49851df4856def650a938705978688435ba5",
+  "title": "interior design, home office, modern interior, bedroom, study, pc, earphone, headphones, music, sound, technology, games, playstation, gamer, ps4, ps5, console, play, xbox, red, space red, night, led,",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 74.1,
+  "blur": 1037.2,
+  "text": 0.0163,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 8,
+  "key": "picture:item:64d2f746-f13e-54b2-8bb5-d8bfb798b6ec",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "1bf42e20-8455-561c-be1b-d5d4d7043d5c",
+  "sha": "a08547c1d40971f80162c32aad0b0c8aaaaea733f8f7fe22280808435e5a19a9",
+  "title": "Twin Side Cove",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 74.6,
+  "blur": 283.9,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 9,
+  "key": "picture:item:dc844e71-b9e3-5757-b611-baec3b013b7a",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "1fc468a3-469a-5ad5-bc9a-9089984698bf",
+  "sha": "3cee426421db7fea0108bb43ccef5d81a21a034473794e99c70cf481b23c2442",
+  "title": "Walnut Grid Coffers",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 75.0,
+  "blur": 868.6,
+  "text": 0.0026,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 10,
+  "key": "picture:item:666a120c-facb-5d29-a08c-eab8b9bafac1",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "985ccf16-4a95-5bf7-aec6-c625ee8fcd2e",
+  "sha": "3f720e6166e871cd426dfc116330cb65b409fd076e922f91a211936284b3ee89",
+  "title": "Asymmetric Stone Coffers",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 75.2,
+  "blur": 546.8,
+  "text": 0.0024,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 11,
+  "key": "picture:pic:fa3dde32cf4e",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "30bb81b5-ec0d-528e-b163-5705de158f17",
+  "sha": "9fd44d00094cedb32006bae8e7605c6b493af8220a7e691b77a23647f62a53ee",
+  "title": "architecture, room, bed, design, luxury",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 75.4,
+  "blur": 235.6,
+  "text": 0.0,
+  "short": 801,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 12,
+  "key": "picture:item:bb07849b-da2b-529c-bdb6-db437eafc6ac",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "f357d2c9-f99c-58b9-9027-9951e8913fcd",
+  "sha": "3c8c4175d5f005e9f59eb4921909d7a40d146c91a5696a4c3480fa781031cf56",
+  "title": "Three Sided Cove",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 75.8,
+  "blur": 376.4,
+  "text": 0.0016,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 13,
+  "key": "picture:item:78b81c11-d69e-508c-b3a5-6d4c94edc788",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "be6e09ac-51fe-56c7-aeab-cbcc48cab7b8",
+  "sha": "c87503a5e935ca84c4ef15617339246688a7d6b96038f7172fd35d4401c918bf",
+  "title": "Murano Glass Cascade",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 75.9,
+  "blur": 841.2,
+  "text": 0.0015,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 14,
+  "key": "picture:item:937d3387-e8ad-5e15-82c1-57efa3ac34cf",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "07d41a2f-87ea-50eb-a7f2-42f5285dc399",
+  "sha": "6dbe61743fd09e93ee0835ce37ed19a07573499cbe2e0848a11493b6d3b32d43",
+  "title": "Zenith Glass Pavilion",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 76.0,
+  "blur": 1182.3,
+  "text": 0.0013,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 15,
+  "key": "picture:item:3f739081-97ec-5a21-9758-4b1d8ac0a748",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "f8c9cd94-65e6-5ff2-a806-63a21a77a3a1",
+  "sha": "cf3349d45bb6992e50458d7739308eb970962081a14433e8c9c24d6c2de85098",
+  "title": "Solar Oculus",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 76.2,
+  "blur": 438.4,
+  "text": 0.0011,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 16,
+  "key": "picture:item:f7b4c005-aec9-5b32-9d88-26625ae9635b",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "db896e1b-d5e2-5ea4-bf29-82c9bf1272b0",
+  "sha": "4d7a8e01dee3f7e6da5367ca32cd1020764cb297503fca5bc50ac0b1a5d9b1b6",
+  "title": "Diagonal Diamond Coffers",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 76.5,
+  "blur": 606.8,
+  "text": 0.0007,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 17,
+  "key": "picture:item:6f027b88-9997-5d71-98e3-b428821e6456",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "04f2b226-7f95-596f-a3c1-c4ad3c09147c",
+  "sha": "2f5c81aac3dca07a033734dcb9c8b6381b20308bac0367fd6e5cf8522c64d388",
+  "title": "Celestial Oculus",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 76.5,
+  "blur": 382.2,
+  "text": 0.0006,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 18,
+  "key": "picture:item:a2f4cba4-716a-54dd-9e5f-bf71e78609f1",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "2cac2b6f-d09e-5ba5-b73c-8beb3d5c2776",
+  "sha": "c3427e7ad5cde3f68980f6074adb83b850d3db32b767613ad3f08ad89e635531",
+  "title": "Brass Edge Coffers",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 76.7,
+  "blur": 619.1,
+  "text": 0.0004,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 19,
+  "key": "picture:item:935162c3-f8ba-518c-b637-fd46aef81922",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "b10f641a-6bd0-5d9b-8521-bad7f8320d22",
+  "sha": "cd45aa38cc9db79779debf5e4f216490b4ae1a2c49b03ac4c443084a52c838d4",
+  "title": "Single Wall Cove",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 76.8,
+  "blur": 361.2,
+  "text": 0.0003,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 20,
+  "key": "picture:item:0b208894-22fa-5053-bb32-9e0af6c30cf4",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "60b3cea5-9262-5d04-a1a8-dfb6a7857d7a",
+  "sha": "16e0151ce7b2d89b1982aee0586c3fe308b64ce2a4cf39d3b651a342e3a9ee8b",
+  "title": "Classic Perimeter Cove",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 77.0,
+  "blur": 675.8,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 21,
+  "key": "picture:item:c7d2d649-e299-586e-a7d8-a89a3e9219bd",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "3b5dd58d-f76a-500f-b969-7a5c729d54e6",
+  "sha": "68ab63709739ef068f05c71107ba882221c06550076373971b1ea41200a584b6",
+  "title": "Shadow Edge",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 77.0,
+  "blur": 565.6,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 22,
+  "key": "picture:item:eda6b737-b148-57df-a2e0-cf5372f3078e",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "43f4eb93-89a2-5948-8b6a-e318768b9672",
+  "sha": "d713f314f6c40e3ee36a34126d7b595abc0e18c16ea46e7ee91f3c412972c6bb",
+  "title": "Soft Fabric Coffers",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 77.0,
+  "blur": 366.3,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 23,
+  "key": "picture:item:f08c0d5c-6749-5e16-b0d1-d568f0cffe0b",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "746eb8cd-9e99-51ec-817f-fd7df6b56f99",
+  "sha": "524103604a4aaf19e342a87a177d59a1616f8545fa2e175b1296529b016e93a1",
+  "title": "Linear Sky Corridor",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 77.0,
+  "blur": 731.9,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 24,
+  "key": "picture:item:c252f224-8081-55d8-94c5-378730520cb0",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "603afbb1-08c9-5f03-bcdd-9f6c80c820f7",
+  "sha": "782e22932d06378f1d84e4dd18f0d1a80b956078b1b9a2447fb1cb05035f9650",
+  "title": "Stained Glass Lotus",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 77.0,
+  "blur": 831.2,
+  "text": 0.0,
+  "short": 480,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 25,
+  "key": "picture:pic:6abe574f3610",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "6cc96579-dd46-53d1-aa9f-7f0cb9cd6d96",
+  "sha": "30dfb4b967519befec17136a706f05a4891d1b2475c087fbfdb05072db2eb86f",
+  "title": "hall, apartment, interior, design, modern, home, room, white, luxury, building, light, contemporary, residential, living, clean, architecture, hall, hall, apartment, apartment, apartment, apartment, a",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 77.7,
+  "blur": 918.6,
+  "text": 0.0029,
+  "short": 594,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 26,
+  "key": "picture:pic:86907e2ea9cd",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "47e1a1a1-8d95-5da8-9f22-42e24af216d6",
+  "sha": "d50ce0b6b81ee62dc5104cb397d08fa7e3e894cbb462d7c05d63d756bd66f9b2",
+  "title": "living room, interior, house, real estate, luxury, sofa, table, floor, wooden, chair, decor, pillow, cabinet, view, window, art, design, hallway, lamp, carpet, home",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 79.5,
+  "blur": 899.3,
+  "text": 0.0091,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 27,
+  "key": "picture:pic:08bd69aaa9b0",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "be8453ca-9f4d-5377-9860-a95aa2b1e397",
+  "sha": "ddf57584ea35348c9210b77717509a2ff9a0c0eeea7af224a9e4aca2fa9d7576",
+  "title": "Jaisalmer - Patwa Haveli 28.jpg",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 80.1,
+  "blur": 3342.1,
+  "text": 0.0199,
+  "short": 2571,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 28,
+  "key": "picture:pic:5a028d73239c",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "c964a5bf-648a-5868-9b06-1566ed63dd9e",
+  "sha": "9996d2a9f3a15664a15405ab13d48d319063020886b424078d491571e670c896",
+  "title": "interior, bag, chair, desk, fan, brown desk, brown interior, fan, fan, fan, fan, fan",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 80.4,
+  "blur": 2440.7,
+  "text": 0.0035,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 29,
+  "key": "picture:pic:8ee50aaa5e63",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "9c4af8e9-435f-59e1-ac0a-7ff07fadffef",
+  "sha": "daf566d08e17858d91a3694e59e1ede9c461b6dde198e6f2e337a685aa23a269",
+  "title": "interior design, modern, luxury, home, house, apartment, contemporary, interior design, interior design, interior design, interior design, interior design, home",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.0,
+  "blur": 3654.0,
+  "text": 0.0,
+  "short": 640,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 30,
+  "key": "picture:pic:d1691fbdfc64",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "0b49009e-d692-580c-994b-44c081a112e4",
+  "sha": "0a32a75078ab1ada7570c85701bfba17486e30f62fb47a9bb5362b63f3e934d3",
+  "title": "loft, design, replacement lamp, piece, modern, fashionable, the interior of the, architecture, concrete, work desk, table, luxury, loft, loft, loft, luxury, luxury, luxury, luxury, luxury",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.0,
+  "blur": 1437.0,
+  "text": 0.0026,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 31,
+  "key": "picture:pic:3c0c96f33c68",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "8dd44a2f-be30-5180-995f-30fac0eee09f",
+  "sha": "1a964cd81536fa12bc9ace7331ebb068167f7675b536a8c01a2e14394e3abdbe",
+  "title": "living room, interior design, modern, luxury, home, house, apartment, contemporary, living room, living room, living room, living room, living room",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.1,
+  "blur": 1767.2,
+  "text": 0.0014,
+  "short": 687,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 32,
+  "key": "picture:pic:4c36e566683a",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "2dc3aa57-a486-5818-a4f9-94b67aa8c60a",
+  "sha": "765b2f1a6935a34ed7686478945f7dd38a9809b707656f1d0ab34894a175fbff",
+  "title": "living room, modern design, interior, white couch, hanging lights, marble table, built-in tv, luxury furniture, minimalist style, decorative trees, industrial lighting, open plan, tv screen, comfortab",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.1,
+  "blur": 1167.6,
+  "text": 0.0042,
+  "short": 768,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 33,
+  "key": "picture:pic:aa1d3a3090fe",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "d52a5e61-6368-507c-9f55-5d34880ac451",
+  "sha": "beda26f1c41a2ce5a87878c678cd6adef85862ad00c30419ec31e9b660aeb6d4",
+  "title": "mahrous, houses, living room, sofa, home, room, apartment, interior, furniture, couch, design, decor, modern, architecture, chair, table, luxury, floor, lifestyle, love, women, girl, romance, men, wor",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.2,
+  "blur": 1014.0,
+  "text": 0.0068,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 34,
+  "key": "picture:pic:819eb9311aa0",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "9641cf0c-0ad5-5078-9fae-64053672325b",
+  "sha": "794199bc0a08de776b6c4a2c19673da7f91a310e6e6cedce424d50fd7a3143cd",
+  "title": "clothes, cabinet, interior, sofa, carpet, bag, shoes, lamp, brown clothes, brown shoes, brown interior, brown lamp, cabinet, cabinet, cabinet, cabinet, cabinet",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.3,
+  "blur": 1657.0,
+  "text": 0.0023,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 35,
+  "key": "picture:pic:dbdd99d0ebb1",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "c8127c4d-8e3e-500b-a91b-2e0478dc706c",
+  "sha": "5e649f14518662994abda0809351c76f664f380accdc2dbcf6fcb84962cbfa25",
+  "title": "baby boy, interior, room, inside, lamp, furniture, apartment, design, modern, minimalism, soft furniture, sofa, armchair, family, light furniture, furniture, furniture, sofa, sofa, sofa, sofa, sofa",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.4,
+  "blur": 848.9,
+  "text": 0.0025,
+  "short": 730,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 36,
+  "key": "picture:pic:424f65881c2e",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "ae8baa84-d3ff-5218-aac2-d564678e135b",
+  "sha": "88f6d7584a9d0becaa63f8b657f4ab003e6bce66cac3a3c68317857100215240",
+  "title": "living room, apartment, house, home, visual design, digital art, architecture, building, living room, living room, living room, living room, living room",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.5,
+  "blur": 2250.5,
+  "text": 0.002,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 37,
+  "key": "picture:pic:8fc16388f7d9",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "1030e859-9de6-5f45-9a19-619d28b46f32",
+  "sha": "14fa886dd4c38505f263faccbb7169e0abf005fbe31e623ce3123173cb4bdb1f",
+  "title": "dining room, modern interiors, interior design, natural interior, wall paneling, furniture, elm, seating, decorative laminate, clean design, plant container, window, chair, neutral colors, low lightin",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.6,
+  "blur": 1893.7,
+  "text": 0.0019,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 38,
+  "key": "picture:pic:ad1dd550fdd9",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "67070bde-ed81-5e7d-8b48-f06425909dde",
+  "sha": "446d35c9446c65766f8ded18be6e93d7df0d66588bd2f404dff69183cb655607",
+  "title": "Modern bathroom, house interior",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 81.8,
+  "blur": 408.6,
+  "text": 0.0004,
+  "short": 684,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 39,
+  "key": "picture:pic:c5c37a75e71b",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "1ee190d7-cfaf-5d92-8aa8-bcf082ec7729",
+  "sha": "485947e31ecc8b4a2af1d063a707de9abd6f1d4a074c6652b168e0b43f8d06ae",
+  "title": "interior design, living room, render, sofa, interior, furniture, apartment, design, contemporary, modern, residential, 3d, white, living, room, brown room, interior design, living room, living room, l",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 82.0,
+  "blur": 596.7,
+  "text": 0.0014,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 40,
+  "key": "picture:pic:b9ab081daad5",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "cf965f3e-ee30-5630-b255-5664659cf3b8",
+  "sha": "d285afb2754298076c76fabf3efbfa6071f4be1ccb4bd5ec5d0c6a6444614458",
+  "title": "bed, kid's bedroom, children bedroom, art, wardrobe, ceiling, stars, ceiling lights",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 82.4,
+  "blur": 2829.1,
+  "text": 0.0053,
+  "short": 853,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 41,
+  "key": "picture:pic:37971c8701a2",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "7594da87-1325-5634-a832-ffd8830e3a76",
+  "sha": "3c74c5e8f43b1257b63e31bb1aaafbcbc00ba77e0b0dc7a3e4f75e7b9c631432",
+  "title": "office, home office, interior design, modern office interior, modern office design, office, office, home office, home office, home office, home office, home office, interior design",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 82.5,
+  "blur": 803.7,
+  "text": 0.0004,
+  "short": 712,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 42,
+  "key": "picture:pic:5f54b45a125b",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "c08a0c94-3e49-58d2-b9b2-41886a2dec73",
+  "sha": "f71967d22fd0ee7c3c617e2b02e55c4eddb73e1f26e07596386a2f3d03fa545c",
+  "title": "marble, chair, kitchen, modern, lighting, staircase, the current, luxury, island, design, furniture, room, be, white, decoration, interior, clear, architecture, marble, marble, kitchen, kitchen, kitch",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 82.7,
+  "blur": 1636.2,
+  "text": 0.0004,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 43,
+  "key": "picture:pic:577d1bc80184",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "33cdbe0b-c305-5842-b644-9e9883c0b379",
+  "sha": "3fedcab0ee0499bf2e333fd93d88cc78553f62e5460483810149d0426a0a3273",
+  "title": "interior, living room, furniture, neoclassical, design, luxury, room, home, architecture, interior design, interior decoration, home furniture, render, 3d, interior, living room, living room, living r",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 83.0,
+  "blur": 677.3,
+  "text": 0.0,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 44,
+  "key": "picture:pic:68ea7747d712",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "c0c1fe41-9146-5a40-8905-5bd3eafb1e29",
+  "sha": "66103872e2a1e55341141451e8feb8f2c50e9de46192e2ee22a668750c37714e",
+  "title": "room, lighting, interior, be, sofa, furniture, decoration, architecture, design, chair, modern, bed, table, light, carpet, carpet, carpet, carpet, carpet, carpet",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 83.0,
+  "blur": 1925.0,
+  "text": 0.0,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 45,
+  "key": "picture:pic:594723dd40f8",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "58a7b8e0-8fbf-57d8-a987-a2882275721d",
+  "sha": "a86a5c2147acdc66793563c6b0a9d36694bfa5d42a073650f40c07ff5a5a114b",
+  "title": "kitchen, food, interior design, home decor, plant, nature, wall design, mirror",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 83.0,
+  "blur": 1454.6,
+  "text": 0.0,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 46,
+  "key": "picture:pic:d1b000f7c43b",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "82ec02f5-3e0b-5ce8-bb23-e28e49b3e8cf",
+  "sha": "c8d57061ae1892d714ce5403d6bba91209000498d317d9b71a3bde6f1f88a311",
+  "title": "bedroom, room, youth, design, home interior, bedroom, bedroom, bedroom, bedroom, bedroom, home interior",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 83.0,
+  "blur": 491.6,
+  "text": 0.0,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 47,
+  "key": "picture:pic:cbe849a51788",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "e8938946-b518-59f6-8d04-935e82c54a70",
+  "sha": "22bf001e2050331848c185d4b81a34b1e1fed78ac05f5a146aa96dbaf4a82c11",
+  "title": "room, bed, decor, interior decoration, tapestry, 3d, room, room, room, bed, bed, bed, bed, bed, tapestry, tapestry, tapestry, tapestry",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 83.0,
+  "blur": 356.9,
+  "text": 0.0,
+  "short": 720,
+  "score": null,
+  "dup": null
+ },
+ {
+  "tile": 48,
+  "key": "picture:pic:6b0b55dd60f9",
+  "kind": "picture",
+  "item_id": null,
+  "asset_id": "ccc1df95-abfd-51b3-83c1-3f00a19bc28d",
+  "sha": "3d0c82a734df9c16e72192afa2696b0b10e02c740e2952d112034dfbfa5c8195",
+  "title": "living room modern tv, living room, modern, apartment, couch, interior, mobile, architecture, comfortable, design, space, home, decoration, furniture, art, construction, chairs, residential, graphic m",
+  "source": "Pool",
+  "group": "False ceiling",
+  "tabs": [
+   "woa"
+  ],
+  "q": 83.1,
+  "blur": 1138.1,
+  "text": 0.0014,
+  "short": 766,
+  "score": null,
+  "dup": null
+ }
+]

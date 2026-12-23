@@ -1,0 +1,962 @@
+[
+ {
+  "tile": 1,
+  "key": "jewel:c4be09a0107a43f48b4dddd5261e7a5c",
+  "kind": "jewel",
+  "item_id": "c4be09a0107a43f48b4dddd5261e7a5c",
+  "asset_id": "43083b40-716e-58f4-bbc6-15687257e579",
+  "sha": "5782a0041f700bfac53dbe8f8d9e7b122dd2847b2ecd9bb600890d0df75e3501",
+  "title": "exposed brick, loft, light, space, lifestyle, decor, modern, exposed brick, exposed brick, loft, loft, loft, loft, loft",
+  "source": "pixabay",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.3,
+  "blur": 540.0,
+  "text": 0.0,
+  "short": 853,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 2,
+  "key": "jewel:24262429f13c4a16a13f5b692636e9c2",
+  "kind": "jewel",
+  "item_id": "24262429f13c4a16a13f5b692636e9c2",
+  "asset_id": "b13663a0-3bbd-5620-b1b4-2b617aaedb00",
+  "sha": "2db7dfa3d6907667d4dea7c3277faad99485aa23c4e86f2266205d2a1ccac7ff",
+  "title": "sailboat, deco, decoration, ship, boat, sail, vacations",
+  "source": "pixabay",
+  "group": "bookends",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.3,
+  "blur": 392.1,
+  "text": 0.0,
+  "short": 853,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 3,
+  "key": "jewel:cf27e7a45eb34a14aba11dc862585ef4",
+  "kind": "jewel",
+  "item_id": "cf27e7a45eb34a14aba11dc862585ef4",
+  "asset_id": "79b70c34-e6a7-505c-8ffa-2e95d39d7bc9",
+  "sha": "5447e3994a565bc615bc5f836cac1fe51ad1a2bb63f454c431b3ccbcb2e1ae1f",
+  "title": "silver, candlestick, pink, beautiful flowers, flower wallpaper, flower background, peonies, home, decor, interior, flower, flowers, nature, candle",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.3,
+  "blur": 1099.8,
+  "text": 0.0,
+  "short": 853,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 4,
+  "key": "jewel:2c7544e7364e4517b0e622c768409685",
+  "kind": "jewel",
+  "item_id": "2c7544e7364e4517b0e622c768409685",
+  "asset_id": "82b0a8b9-492b-504e-8586-7c0f5b47ae00",
+  "sha": "16998b4f7c004a4453d7d14afec013abf24f4d291c483649da01e3bb98697d85",
+  "title": "lavender, lavender bouquet, dried lavender, purple flowers, rustic, herbal, aromatherapy, essential oil, provence, nature, floral, vintage tray, lace ribbon, summer, healing herbs, wood background, fr",
+  "source": "pixabay",
+  "group": "trays",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.3,
+  "blur": 2059.0,
+  "text": 0.0,
+  "short": 853,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 5,
+  "key": "jewel:ff1380d85f70497e9ab80e69a1188926",
+  "kind": "jewel",
+  "item_id": "ff1380d85f70497e9ab80e69a1188926",
+  "asset_id": "368923cf-b18c-593d-8804-326a7fa51d0e",
+  "sha": "44b1cc885ec53b3000cf5ff9d724d7c20f5ad455f668fd9480cb7a810fb1396e",
+  "title": "A wall clock casting a shadow on a wall",
+  "source": "unsplash",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.3,
+  "blur": 251.4,
+  "text": 0.0,
+  "short": 1123,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 6,
+  "key": "jewel:54a7dbe6c56a4d00accf9ecd2a0a0e62",
+  "kind": "jewel",
+  "item_id": "54a7dbe6c56a4d00accf9ecd2a0a0e62",
+  "asset_id": "ca4c3fa4-5a99-5f52-b198-56692fe7ea1b",
+  "sha": "6f9dd0e25695314772cb995e38c289ee88722a597299ae80f3b4e0d7d84c48a0",
+  "title": "a candle that is sitting in a bowl",
+  "source": "unsplash",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.4,
+  "blur": 254.7,
+  "text": 0.0006,
+  "short": 1124,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 7,
+  "key": "jewel:48e985bcdeef4ee0b559e245e7d558be",
+  "kind": "jewel",
+  "item_id": "48e985bcdeef4ee0b559e245e7d558be",
+  "asset_id": "be138c37-b468-5cc9-9c77-80597daf354f",
+  "sha": "f446723d48dfaa7785c5eceac7df43733ea3f97059d44ecdd1b1f2a978fb55ef",
+  "title": "diya, light, hope, peace, lamp, india, festival, spiritual, culture, religion, diwali, deepawali, decoration, diya, diya, diwali, diwali, diwali, diwali, diwali",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.6,
+  "blur": 524.2,
+  "text": 0.0039,
+  "short": 960,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 8,
+  "key": "jewel:cebf171ab08f4fe2b353378c41775dee",
+  "kind": "jewel",
+  "item_id": "cebf171ab08f4fe2b353378c41775dee",
+  "asset_id": "253bad9c-1023-5310-896a-4574c57dd009",
+  "sha": "a7632a1858f690b9854147e9a8ca663d9081e4d8d2427e6254cffc1c6ce125d8",
+  "title": "Coffee table books and picture frames on wall shelves with potted hydrangea (18691253511).jpg",
+  "source": "wikimedia",
+  "group": "frames",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.6,
+  "blur": 863.6,
+  "text": 0.001,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 9,
+  "key": "jewel:323ee92bc91b490d9f00712a8c0fdf49",
+  "kind": "jewel",
+  "item_id": "323ee92bc91b490d9f00712a8c0fdf49",
+  "asset_id": "a3bc7ed0-3542-5c8f-927a-77ab7bade52a",
+  "sha": "34d7707e5edaa9068b5dfcfb00dff0653ab37d3c811f7ccfedaad77651669c2e",
+  "title": "clock, wall-clock, roman-numeral, vintage, antique, rustic, time, dial, hand, hour-hand, minute-hand, wood, wooden-wall, home-decor, interior, round, retro, weathered, brown, beige",
+  "source": "pixabay",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 834.8,
+  "text": 0.0,
+  "short": 851,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 10,
+  "key": "jewel:1b60c1a86a344f7b9714801f77b2b571",
+  "kind": "jewel",
+  "item_id": "1b60c1a86a344f7b9714801f77b2b571",
+  "asset_id": "a15081f9-354b-5f59-9758-9281b854269e",
+  "sha": "49a845f189a907544c23d27d959a0c1cc879f056aee76aa8b284a122bcee190d",
+  "title": "pendant-light, ceiling-lamp, lighting, interior, minimal, modern, lamp, fixture, hanging, white, gray, navy, home, decor, scandinavian, contemporary, wall, plant, indoor, copy-space",
+  "source": "pixabay",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 314.2,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 11,
+  "key": "jewel:0d12b047ce3f45d9bf214c3a095f9fe2",
+  "kind": "jewel",
+  "item_id": "0d12b047ce3f45d9bf214c3a095f9fe2",
+  "asset_id": "8118f9a7-e92b-5492-9c39-cb02790a85ca",
+  "sha": "6f444abd3b8db60e776afebb921ab91ffec59001b8e379aef4a4547c1603d723",
+  "title": "succulent, jade-plant, houseplant, potted, terracotta, windowsill, indoor, interior, botany, green, leaf, branch, cactus, plant, home, decor, natural, closeup, wooden, sunlight",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 412.9,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 12,
+  "key": "jewel:77cb695ca215425e81c6d128deaf151d",
+  "kind": "jewel",
+  "item_id": "77cb695ca215425e81c6d128deaf151d",
+  "asset_id": "96357005-b679-5b30-8240-4afb47a35c46",
+  "sha": "dafa71b5ce7276f8652e95ed3afa22c85db2655f3df2d1e222afa032ef04e690",
+  "title": "candlestick, candle, wrought-iron, forged, metal, holder, flame, burning, decorative, ornamental, handmade, craft, blacksmith, rustic, vintage, interior, home-decor, warm, elegant, scrollwork",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 322.0,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 13,
+  "key": "jewel:b69c6e71b9324b82bd62372461b1ff47",
+  "kind": "jewel",
+  "item_id": "b69c6e71b9324b82bd62372461b1ff47",
+  "asset_id": "47464b8e-8616-54b7-8b47-2b5afcb06dd0",
+  "sha": "54254e6f4eb5a3941cf51171bafa51c96eb0720cdd36b9f642b3fa44365150d7",
+  "title": "decoration, flower background, shell, blossom, bloom, flower wallpaper, flower, vase, nature, spring, natural, season, pink, summer, floral arrangement, arrangement, fresh, lovely, petal, plant, colou",
+  "source": "pixabay",
+  "group": "brass_urli",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 1775.4,
+  "text": 0.0,
+  "short": 851,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 14,
+  "key": "jewel:57c60a0cb73646bd885cbcc4a12c2048",
+  "kind": "jewel",
+  "item_id": "57c60a0cb73646bd885cbcc4a12c2048",
+  "asset_id": "39100c9c-6202-5b7a-9f5b-92e452ff2877",
+  "sha": "fc4c4e5bc288ab901ea7d517c255ac41b8627f22d8983fe4033be96cd2aa124e",
+  "title": "decoration, bottles, blue glass, beautiful, bottle, perfume, glass, vintage, zen, aromatherapy, colorful, vase, retro, interior",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 405.9,
+  "text": 0.0,
+  "short": 854,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 15,
+  "key": "jewel:c5546d3038a145c1bcb3c6e3e04c65b3",
+  "kind": "jewel",
+  "item_id": "c5546d3038a145c1bcb3c6e3e04c65b3",
+  "asset_id": "174631ce-1979-5bda-80c3-2c22227251bf",
+  "sha": "d2c21d3a7029414371d144226a0e7122354a40475215091f8fb7553a4c299d94",
+  "title": "beautiful, home, decoration, levander, bee, family, interior, lifestyle, room, attractive, levander, levander, levander, levander, levander",
+  "source": "pixabay",
+  "group": "trays",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 1392.8,
+  "text": 0.0,
+  "short": 854,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 16,
+  "key": "jewel:ba5149969c014c7eb49389590af1bbb0",
+  "kind": "jewel",
+  "item_id": "ba5149969c014c7eb49389590af1bbb0",
+  "asset_id": "47450778-ed2d-507d-8f19-bccb6ef4afe7",
+  "sha": "5c6b85bf5a8f72584d3e20f6601376dff33029bd8b11542a954f3dd1178a323b",
+  "title": "cactus, houseplants, houseplant, plant, green, succulent, thorn, cacti, indoor, decoration, prickly, nature, decorative, pot, design",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 875.6,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 17,
+  "key": "jewel:c04bbdcb61694f91914b4845e21581b9",
+  "kind": "jewel",
+  "item_id": "c04bbdcb61694f91914b4845e21581b9",
+  "asset_id": "257cf54f-604a-5a95-a4bd-481b7b61e3ce",
+  "sha": "4f976bd40c793d601c5792f32251f3b7d4f570fdad444cc8217ce6233896b8bd",
+  "title": "shelf, vase, flower, beautiful flowers, beautiful, home, bouquet, beautiful wallpaper, floral background, background, flower background, bloom, blossom, cozy, romantic, set, provence, minimal, summer,",
+  "source": "pixabay",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 636.1,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 18,
+  "key": "jewel:06006a1676fb43eeab616c4b55777d2f",
+  "kind": "jewel",
+  "item_id": "06006a1676fb43eeab616c4b55777d2f",
+  "asset_id": "2b7a5a27-355e-519c-8b10-4915bf81da4c",
+  "sha": "f8e8b4da3afb446e5ac05ebf2b3619e349ad1c25cd30f148a5167dbbdcecf960",
+  "title": "jewelry box, silver jewelry box, antique, old, vintage, box, container",
+  "source": "pixabay",
+  "group": "boxes",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 3241.2,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 19,
+  "key": "jewel:aeb8ff47d6f44a5093c4a9bbe34d938f",
+  "kind": "jewel",
+  "item_id": "aeb8ff47d6f44a5093c4a9bbe34d938f",
+  "asset_id": "de1da6b3-bbb9-5ee6-85aa-074511e7da09",
+  "sha": "64ec87481fde6edf86bb2975727d6c12169dca049b4791c91229bc55b2ffba50",
+  "title": "clock, picture frame, flowers, decoration, time, wall clock, modern, decorative, closeup",
+  "source": "pixabay",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 365.9,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 20,
+  "key": "jewel:b6a62c22953e443eab3a45941d12e6c8",
+  "kind": "jewel",
+  "item_id": "b6a62c22953e443eab3a45941d12e6c8",
+  "asset_id": "5c76a2d7-8b7a-535f-a3a1-0928cde0b0d6",
+  "sha": "de7c8fe42e4b8fd41c50b809abc096425abc1bd10407bcc267b7e019ee1b9c88",
+  "title": "chest, storage, container, old chest, vintage, antique, antique chest, decorative, pandora's box, pandora's box, pandora's box, pandora's box, pandora's box, pandora's box",
+  "source": "pixabay",
+  "group": "boxes",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 445.6,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 21,
+  "key": "jewel:097b88978f194b258a6f3b8b67807bf7",
+  "kind": "jewel",
+  "item_id": "097b88978f194b258a6f3b8b67807bf7",
+  "asset_id": "c8c86dbf-a95d-5859-abd6-359c171850c7",
+  "sha": "f35b11cd7862d2423e105620cd6c894fa672be07d349624b93a13d415fcc63e1",
+  "title": "orchids, candle, relaxation, candlelight, wellness, spa, spa, spa, spa, spa, spa",
+  "source": "pixabay",
+  "group": "baskets",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 1884.1,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 22,
+  "key": "jewel:dadaaba9973e49568e073b77cba3a33f",
+  "kind": "jewel",
+  "item_id": "dadaaba9973e49568e073b77cba3a33f",
+  "asset_id": "16b1b955-7798-51f2-940b-26dcbef7be7b",
+  "sha": "a9fe0236955e1d30175d5c5d45704263364b840b4e9523544bb664c6bbc07eed",
+  "title": "nature, green, decoration, botany, houseplant",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 1750.8,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 23,
+  "key": "jewel:bb11033f6adc46a196de2cacbf2d241a",
+  "kind": "jewel",
+  "item_id": "bb11033f6adc46a196de2cacbf2d241a",
+  "asset_id": "fec50a2b-f41f-56a7-ad93-0b8dcf0688c6",
+  "sha": "794fff8fe36ce97090ab68ab19db17ff6a0f3b9c8022dc2b7e2445dcf0e6fc14",
+  "title": "lavender, bouquet, vase, shadow, decoration, bouquet, vase, vase, vase, shadow, shadow, shadow, shadow, shadow",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 448.2,
+  "text": 0.0,
+  "short": 851,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 24,
+  "key": "jewel:ab19e8804d8544bbbdb6064bc38f5f1b",
+  "kind": "jewel",
+  "item_id": "ab19e8804d8544bbbdb6064bc38f5f1b",
+  "asset_id": "b1d9e410-1b2c-5711-8074-59820f5df688",
+  "sha": "8592e783aad54114374356a42569f6590901e501dff2e8c0f06788b12f46ac48",
+  "title": "candle, tealight, lantern, glass, jar, holder, candleholder, wire, wooden, rustic, tabletop, decoration, decor, interior, home, cozy, minimal, arrangement, overhead, brown",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 566.9,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 25,
+  "key": "jewel:b29f47e7d2fe42109e4e41cc2a47cb94",
+  "kind": "jewel",
+  "item_id": "b29f47e7d2fe42109e4e41cc2a47cb94",
+  "asset_id": "8057f257-610f-5547-9e84-11c589250909",
+  "sha": "f378f387dbcb02b154fb2d6c1ca0d88d59d0d23876fe3a3f6cc5cc5a370941db",
+  "title": "flowers, bouquet, vase, flower wallpaper, arrangement, flower background, nature, petals, beautiful flowers, bloom, display",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 462.0,
+  "text": 0.0007,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 26,
+  "key": "jewel:c042799123874728834f1c1220de348f",
+  "kind": "jewel",
+  "item_id": "c042799123874728834f1c1220de348f",
+  "asset_id": "e8173823-09c4-5e7f-bdb0-42459b2d31f9",
+  "sha": "ec063c64419701c3e157cf09c0412d73fa643a787a2c719591b2a711c02972ea",
+  "title": "elephant, figurine, ceramic, ornament, decoration, souvenir, sculpture, statuette, animal, white, gold, pattern, painted, artisan, craft, interior, shelf, pair, closeup, collectible",
+  "source": "pixabay",
+  "group": "bookends",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 544.4,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 27,
+  "key": "jewel:8b242c4059334d5daf53aa30942a393d",
+  "kind": "jewel",
+  "item_id": "8b242c4059334d5daf53aa30942a393d",
+  "asset_id": "eb532e9a-2cd1-52fb-82f0-17cb74315c6c",
+  "sha": "6b0b820189c8545711498aa1a9ea0d72f3ad9d575f6e14c3fec3eef04f90581b",
+  "title": "plant, potted-plant, grass, ornamental-grass, foliage, leaf, green, indoor, houseplant, pot, black-pot, minimal, decor, botanical, isolated, interior, home, fresh, nature, closeup",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 630.0,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 28,
+  "key": "jewel:cb5855ff472d482a947cf232b2eb94b5",
+  "kind": "jewel",
+  "item_id": "cb5855ff472d482a947cf232b2eb94b5",
+  "asset_id": "9c795c7b-cb7e-5f87-a64e-28c45b2d1610",
+  "sha": "7d2f5c124196dafd21563491cf09ae2143efe0231f5749f795f44b3c2fe34f7a",
+  "title": "hyacinth, bulb, sprout, plant, glass, jar, basket, wire-basket, indoor, home, gardening, botanical, green, leaf, soil, decoration, still-life, spring, grow, flower",
+  "source": "pixabay",
+  "group": "baskets",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.8,
+  "blur": 991.0,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 29,
+  "key": "jewel:9822882d62514614b8d9e97624bf3103",
+  "kind": "jewel",
+  "item_id": "9822882d62514614b8d9e97624bf3103",
+  "asset_id": "7f4800dc-b176-560d-aee0-e55a8f372b9a",
+  "sha": "bb40b9d0c0fa6cdaff336ff2ec335ecfe42a454c30263a1bbb6127d33b50fe61",
+  "title": "dried flowers, beautiful flowers, landscapes, gentle simplicity",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.0,
+  "blur": 795.4,
+  "text": 0.0,
+  "short": 862,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 30,
+  "key": "jewel:1ff389827f314834b41b08992c495f9f",
+  "kind": "jewel",
+  "item_id": "1ff389827f314834b41b08992c495f9f",
+  "asset_id": "e954bf33-1148-5dff-9904-50a1abb9ba68",
+  "sha": "269f5954eb8077dbcff49a5893de77dce707cbe9529e88cdb934b6c5b63ce6d2",
+  "title": "Three decorative clocks hanging on a white wall",
+  "source": "unsplash",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.2,
+  "blur": 241.5,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 31,
+  "key": "jewel:c5e203aafae2416696b10f839efd3842",
+  "kind": "jewel",
+  "item_id": "c5e203aafae2416696b10f839efd3842",
+  "asset_id": "60db9f26-573f-5966-8681-9096ed245ca5",
+  "sha": "0c28836b0bd19a34278be3d6558922481fe76b1a93c6556b804f39ee92808ea3",
+  "title": "book, bookend, globe, vintage, antique, map, geography, education, study, travel, exploration, navigation, library, desk, wooden, interior, decor, knowledge, earth, learning",
+  "source": "pixabay",
+  "group": "bookends",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.3,
+  "blur": 620.1,
+  "text": 0.0,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 32,
+  "key": "jewel:e594d96a12b34b82a1d5e39a87d56490",
+  "kind": "jewel",
+  "item_id": "e594d96a12b34b82a1d5e39a87d56490",
+  "asset_id": "f369ae8d-4159-540b-a07b-d2476e2fd4f9",
+  "sha": "f83d24e632816c6356a3e6d65290f441770e5328747b83c6a01879c0b90ef0f9",
+  "title": "lantern, light, candle, flame, lighting, glass, transparent, decoration, the shade, hot, burn, white, rustic",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.3,
+  "blur": 375.5,
+  "text": 0.0,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 33,
+  "key": "jewel:d8ddfe83984a48a188b2dd97f8f273b4",
+  "kind": "jewel",
+  "item_id": "d8ddfe83984a48a188b2dd97f8f273b4",
+  "asset_id": "9f10b32b-e076-5644-b086-7001bdfe54f7",
+  "sha": "1631ac33ecb25d9d0c83d165cb4c8034658202f6838788f32ef6d138ba831f0f",
+  "title": "vintage, still life, self-care, beautiful flowers, yellow, nature, gold mirror, flower background, dahlia, writer, nostalgia, flower, old, negative space, flatlay, romantic, reflection, frame, style, ",
+  "source": "pixabay",
+  "group": "mirrors",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.3,
+  "blur": 560.0,
+  "text": 0.0,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 34,
+  "key": "jewel:9ec9a29d4aee4980ae3b3bcb66700a81",
+  "kind": "jewel",
+  "item_id": "9ec9a29d4aee4980ae3b3bcb66700a81",
+  "asset_id": "d535ba6b-852f-5850-a833-6159a91d0ea7",
+  "sha": "923c39fed0797386205973c95a3ae32d9f07f5dd6ae618562aabf52b422835a6",
+  "title": "decor, furniture, interior design, interior, home, decorative, decoration",
+  "source": "pixabay",
+  "group": "bookends",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.3,
+  "blur": 572.0,
+  "text": 0.0,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 35,
+  "key": "jewel:f2be4c0e97f14cba8d3a209efbaa53ba",
+  "kind": "jewel",
+  "item_id": "f2be4c0e97f14cba8d3a209efbaa53ba",
+  "asset_id": "8158626f-e694-59d6-934f-b9c45afe0f36",
+  "sha": "584a8b42b14e5320095e717cbcc48c4644e7fb321fb1314d127711bd1e78f452",
+  "title": "frame, design, wall, background, poster, interior, decoration, photo, modern, art, room, mockup, scandinavian, furniture, space, gallery, living room, minimalist, border, decorative, wood, furniture, ",
+  "source": "pixabay",
+  "group": "wall_art",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.3,
+  "blur": 1120.9,
+  "text": 0.0,
+  "short": 854,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 36,
+  "key": "jewel:5d07250f4bee42a8be20f088844ada33",
+  "kind": "jewel",
+  "item_id": "5d07250f4bee42a8be20f088844ada33",
+  "asset_id": "545390f6-126d-56ff-b16e-3a4cae76ac8f",
+  "sha": "7d011027d567198e3039aa6ca4a6c4cfc3c9957e0fbc80b182b71a72a42b8ded",
+  "title": "pots, planter, metal pot, indoor planter, metal planter, indoor, decor",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.3,
+  "blur": 723.2,
+  "text": 0.0,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 37,
+  "key": "jewel:24ff0cadeff14dca89424ec81dc8b00f",
+  "kind": "jewel",
+  "item_id": "24ff0cadeff14dca89424ec81dc8b00f",
+  "asset_id": "bf6fb5d5-645a-5d55-b55e-6c4c19f328a4",
+  "sha": "ffc7c692810a9b7a33b7aef55cb57495695c6087a2457cf1e9ec4a74d919ca66",
+  "title": "candle, lit candle, ceramic candle, flame, wax, eucalyptus, eucalyptus branch, linen cloth, wooden tray, still life, minimalist, home decor, relaxation, wellness, spa, neutral tone, natural light, sof",
+  "source": "pixabay",
+  "group": "trays",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.3,
+  "blur": 720.9,
+  "text": 0.0,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 38,
+  "key": "jewel:ba7aa582ca094e648af258df0fa43d70",
+  "kind": "jewel",
+  "item_id": "ba7aa582ca094e648af258df0fa43d70",
+  "asset_id": "b3cca488-56f0-5d9f-9c60-0ca2ea8d9c42",
+  "sha": "db4883f66117d85d8d900258cd33dbfc7ec478cce8e46746732070a12aec06fd",
+  "title": "flower, thessaloniki, flowers, plants, forever-roses, plant, pink, spring, petals, beautiful flowers, flower background, flora, blooming, floral, nature, white, flower wallpaper, anthos, decorative",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.4,
+  "blur": 515.7,
+  "text": 0.0007,
+  "short": 879,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 39,
+  "key": "jewel:516b208c9cf845f3bcbd9a4e38af60ee",
+  "kind": "jewel",
+  "item_id": "516b208c9cf845f3bcbd9a4e38af60ee",
+  "asset_id": "7792a112-492f-5c83-9039-e86ac85d26e2",
+  "sha": "5480d2d3125c977ada1362e68c06d7ab50c92670ee8781126aa9f95d8cfd782c",
+  "title": "cactus, succulent, plant, potted, pot, planter, indoor, houseplant, green, ceramic, concrete, minimal, minimalism, modern, tabletop, wooden, decor, interior, still-life, copy-space",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.5,
+  "blur": 379.7,
+  "text": 0.0005,
+  "short": 853,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 40,
+  "key": "jewel:14d708355c484ea18bdb4a05f8b271d5",
+  "kind": "jewel",
+  "item_id": "14d708355c484ea18bdb4a05f8b271d5",
+  "asset_id": "d12c4987-547a-5b27-95a7-3806fa8ed3cd",
+  "sha": "3dd4952eff92ea87567609815003dcf1ad1a6bee3e3d16bcc7b206194ad62542",
+  "title": "cacti, pots, plant, prickly, houseplant, nature, decorative, decoration, pink, gray, pastel",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.5,
+  "blur": 322.2,
+  "text": 0.0,
+  "short": 842,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 41,
+  "key": "jewel:07ee051d6641457c9f18839fc9a6b865",
+  "kind": "jewel",
+  "item_id": "07ee051d6641457c9f18839fc9a6b865",
+  "asset_id": "17571b7a-9b87-58c6-9b8e-f9d13f63c442",
+  "sha": "ce885b1f2a02613b4f3473b7f1b8bd1f1a253399987dbdaadec0196049e8c1cb",
+  "title": "houseplant, monstera, peace-lily, ivy, leaf, foliage, green, indoor, interior, pot, basket, woven, decor, minimal, white-background, shelf, tropical, potted, plant, home",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.6,
+  "blur": 869.1,
+  "text": 0.0003,
+  "short": 853,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 42,
+  "key": "jewel:8f0f781a43b84f13b55844b113004d6c",
+  "kind": "jewel",
+  "item_id": "8f0f781a43b84f13b55844b113004d6c",
+  "asset_id": "0682fdb7-faba-5cb2-9530-797e2b76b5b2",
+  "sha": "5bab943b7445b2e21d921187d29b94bd25c36ea16dad9fdb99546565cb23eb15",
+  "title": "black and white floral gift box on brown wooden table",
+  "source": "unsplash",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.7,
+  "blur": 241.2,
+  "text": 0.0,
+  "short": 2000,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 43,
+  "key": "jewel:5237e3fa935d4a2fba438f29568c77ad",
+  "kind": "jewel",
+  "item_id": "5237e3fa935d4a2fba438f29568c77ad",
+  "asset_id": "3e98a103-24d5-5712-b8d4-c3a72d1c1018",
+  "sha": "7190e81dfb7e9a1a27c1d2125d3dd2f715484ebe9a864512f10c962ee47cc27a",
+  "title": "plant, pot, room, curtain, silent, nature, afternoon, pure",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.8,
+  "blur": 322.4,
+  "text": 0.0,
+  "short": 854,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 44,
+  "key": "jewel:03f26c8d6ecd446d8a4c2229ef7254e1",
+  "kind": "jewel",
+  "item_id": "03f26c8d6ecd446d8a4c2229ef7254e1",
+  "asset_id": "0c879f67-e2c2-5417-af29-90e742231390",
+  "sha": "0cf1eada106d7ef994af591ae245d2bc7f57cd41affdf0b532e9046b0ed18547",
+  "title": "flowers, window, house, vase, design, flower wallpaper, deco, plant, decoration, floral, bloom, nature, blossom, decorative, flora, botanical, curtains, blooming, colorful, season, flower background, ",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.8,
+  "blur": 1310.5,
+  "text": 0.0,
+  "short": 853,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 45,
+  "key": "jewel:acc9578692214437bcb4ab7ec3176da2",
+  "kind": "jewel",
+  "item_id": "acc9578692214437bcb4ab7ec3176da2",
+  "asset_id": "b9df8fa4-e03d-5680-9586-00e9a000103c",
+  "sha": "0d8c087e9ac60958bac228ace8ad9ed63dc8acca8019d8692f521fb8aef41aa3",
+  "title": "decoration, vase, nature, flower wallpaper, beautiful flowers, flower, flower background, dried",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.8,
+  "blur": 304.5,
+  "text": 0.0,
+  "short": 853,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 46,
+  "key": "jewel:e7fe664f37d6499f8324ada133c3da66",
+  "kind": "jewel",
+  "item_id": "e7fe664f37d6499f8324ada133c3da66",
+  "asset_id": "6df0bc6f-37fc-54ce-af98-26fc358f8d9a",
+  "sha": "539751f93a264ad4a2eb7022dece9870144a02a8ae8ee95c3e4b86e4ecbcac17",
+  "title": "candle, decoration, display, design, luxury",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.8,
+  "blur": 527.0,
+  "text": 0.0005,
+  "short": 908,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 47,
+  "key": "jewel:54786d371df94695a997d11bb1ea96f7",
+  "kind": "jewel",
+  "item_id": "54786d371df94695a997d11bb1ea96f7",
+  "asset_id": "f7c09292-4903-5074-bab1-e015d2c957ef",
+  "sha": "61c88b048569816cc099e6ed9f54b53d324225b8c5d01436ef7b65c47160b9c3",
+  "title": "cactus, botanical, plant, houseplant, nature",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.8,
+  "blur": 1441.5,
+  "text": 0.0,
+  "short": 853,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 48,
+  "key": "jewel:b48f1f9a9b4a4835a9a3a81d0355da93",
+  "kind": "jewel",
+  "item_id": "b48f1f9a9b4a4835a9a3a81d0355da93",
+  "asset_id": "6ac10445-9a14-58ca-8cc7-61c897e96b54",
+  "sha": "1800503e98a4161be4871a9d1f595100ad39ba3a37dca8709627901302839342",
+  "title": "dried-flower, bouquet, vase, ceramic, table, wooden, rustic, minimal, still-life, interior, home-decor, plant, botanical, green, brown, soft-focus, copy-space, natural-light, arrangement, closeup",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 90.8,
+  "blur": 675.9,
+  "text": 0.0,
+  "short": 850,
+  "score": 19,
+  "dup": null
+ }
+]

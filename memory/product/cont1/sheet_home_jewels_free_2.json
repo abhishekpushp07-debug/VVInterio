@@ -1,0 +1,962 @@
+[
+ {
+  "tile": 1,
+  "key": "jewel:376c716d3cf640bcb750ef2e0a9cc1f6",
+  "kind": "jewel",
+  "item_id": "376c716d3cf640bcb750ef2e0a9cc1f6",
+  "asset_id": "1da21663-6ef0-584b-b712-de54b96a6f26",
+  "sha": "d780f35eadd63fa566517b21ed20b8b076f682f06f59926f9c9587885bbe5c3b",
+  "title": "a chandelier hanging from a ceiling in a room",
+  "source": "unsplash",
+  "group": "jhoomar",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 75.5,
+  "blur": 146.4,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 2,
+  "key": "jewel:88ef866119a4469f96b0e13b74dfe974",
+  "kind": "jewel",
+  "item_id": "88ef866119a4469f96b0e13b74dfe974",
+  "asset_id": "9febc3f1-331d-5407-ac1c-df4f06e35300",
+  "sha": "7a75c5feb43a44112a7df2f81bfbef79142f42640da4afb7852caa12afd1b549",
+  "title": "flower, blossom, cherry-blossom, branch, vase, ceramic, table, chair, indoor, interior, minimal, minimalism, pastel, pink, white, blue, wood, centerpiece, decor, spring",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 76.1,
+  "blur": 223.6,
+  "text": 0.0023,
+  "short": 853,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 3,
+  "key": "jewel:d3e698a3c19a48089ce560d4e7c3e57e",
+  "kind": "jewel",
+  "item_id": "d3e698a3c19a48089ce560d4e7c3e57e",
+  "asset_id": "927a46e9-dd4e-52f5-8931-0676c912ec37",
+  "sha": "363ce3e2fb956254df68c0268df901cfc289a1f649005f50f1d512878464d54f",
+  "title": "Modern white lamp, open magazine, and red beaded mirror",
+  "source": "unsplash",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 76.6,
+  "blur": 150.7,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 4,
+  "key": "jewel:650a0a1b556d4f5cbd0ce529a7ca2ae9",
+  "kind": "jewel",
+  "item_id": "650a0a1b556d4f5cbd0ce529a7ca2ae9",
+  "asset_id": "415dcede-5b50-5da4-9b0b-cc73962ea940",
+  "sha": "0a2aeb631b128ba753825ad16ef4ed7adfe13d73489606c9180ee89597d7bd0a",
+  "title": "brown throw pillow on white couch",
+  "source": "unsplash",
+  "group": "frames",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 76.7,
+  "blur": 169.0,
+  "text": 0.0035,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 5,
+  "key": "jewel:3d309f76e426489a96e662b98d4c93a9",
+  "kind": "jewel",
+  "item_id": "3d309f76e426489a96e662b98d4c93a9",
+  "asset_id": "24f390ca-73bc-5c67-bb73-0fe17569b0aa",
+  "sha": "342260f6d384a4547463ddd5297f17a3660647abd48662026d4ea22aa2702245",
+  "title": "flower, red, vase, wooden, table, shadow, still-life, bouquet, blossom, petal, interior, minimal, home, decor, sunlight, copy-space, arrangement, wall, ceramic, modern",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 77.1,
+  "blur": 215.3,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 6,
+  "key": "jewel:0f83615960da490ebdd92f93983bb708",
+  "kind": "jewel",
+  "item_id": "0f83615960da490ebdd92f93983bb708",
+  "asset_id": "48b582cc-261d-574d-a8fa-f0892cdd29f3",
+  "sha": "f5fe00ae0adc72eb608aee0de85277ede8a39a809a1ad1858b340e9ba1006b68",
+  "title": "light-bulb, lamp, pendant-light, hanging, glowing, filament, edison, interior, decor, modern, rustic, wood, ceiling, window, warm, illumination, electric, design, minimal, home",
+  "source": "pixabay",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 77.6,
+  "blur": 221.8,
+  "text": 0.0,
+  "short": 853,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 7,
+  "key": "jewel:03e2c173df8a40739f206d084e30a9e7",
+  "kind": "jewel",
+  "item_id": "03e2c173df8a40739f206d084e30a9e7",
+  "asset_id": "b7bb771f-c655-5ac1-a928-5866616f88b7",
+  "sha": "aa6d3b3b51247c6a7376a876951b007924c094262dcc29e9406bbb8e3e655d32",
+  "title": "kitchen, plant, plant pot, beautiful wallpaper, table, floral background, background, wood, cook, leaf, nature, iphone wallpaper",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 78.0,
+  "blur": 189.2,
+  "text": 0.0,
+  "short": 1003,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 8,
+  "key": "jewel:948a4ec4d920419d8d7fe8b7e5a23926",
+  "kind": "jewel",
+  "item_id": "948a4ec4d920419d8d7fe8b7e5a23926",
+  "asset_id": "d6d47e03-5acd-5556-82d0-adc084a20b45",
+  "sha": "327b750a949232865b5b678fc29c2ee64e64944a4f98f687d721936c9a433308",
+  "title": "a vase with dried flowers in it sitting on a table",
+  "source": "unsplash",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 78.2,
+  "blur": 161.6,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 9,
+  "key": "jewel:8651629a43dd44ad9c4982420fba2abd",
+  "kind": "jewel",
+  "item_id": "8651629a43dd44ad9c4982420fba2abd",
+  "asset_id": "31bf124e-15aa-5653-906c-c95ce457f814",
+  "sha": "c510598767bc6d856587694925f2efad11105f9b44ee2825db23ae8f4ab63f36",
+  "title": "a clock on a wall with a shadow on it",
+  "source": "unsplash",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 78.7,
+  "blur": 170.9,
+  "text": 0.0012,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 10,
+  "key": "jewel:8509790126a8459083096ebc1e29b2fe",
+  "kind": "jewel",
+  "item_id": "8509790126a8459083096ebc1e29b2fe",
+  "asset_id": "5635da49-67a2-5d54-8f6c-d6e05d54c22c",
+  "sha": "b46450f5bf5df262227236c9560a53702c152ee95863ad257c87d993a68e3c84",
+  "title": "a gold bowl sitting on top of a table next to a potted plant",
+  "source": "unsplash",
+  "group": "brass_urli",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 78.7,
+  "blur": 170.6,
+  "text": 0.0005,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 11,
+  "key": "jewel:9091cddf66e04995b893135cb7e19854",
+  "kind": "jewel",
+  "item_id": "9091cddf66e04995b893135cb7e19854",
+  "asset_id": "b91573d0-08bd-556e-bc8b-8635c4129b8b",
+  "sha": "05b80764bcd089b60d3703f953e4b2f81294ef6954b15694a366307927e17ce3",
+  "title": "A black pendant lamp with a warm gold interior and a glowing light bulb",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 79.5,
+  "blur": 173.6,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 12,
+  "key": "jewel:9d445c49f1b24d8e83d86abf1d446bbf",
+  "kind": "jewel",
+  "item_id": "9d445c49f1b24d8e83d86abf1d446bbf",
+  "asset_id": "1793181f-c6a3-592e-8740-2b755673234f",
+  "sha": "24e7ee2f20953783cbabf9bbe8178e6ddcde0c578c03da95c8e16c5b24fc13b6",
+  "title": "painting, flower, bouquet, vase, still-life, floral, artwork, canvas, frame, museum, gallery, impressionist, oil-painting, blossom, petal, colorful, yellow, interior, decor, wall-art",
+  "source": "pixabay",
+  "group": "wall_art",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 79.8,
+  "blur": 1679.7,
+  "text": 0.0315,
+  "short": 1074,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 13,
+  "key": "jewel:eaecb750bdf44d98a53f94ff25d9a342",
+  "kind": "jewel",
+  "item_id": "eaecb750bdf44d98a53f94ff25d9a342",
+  "asset_id": "a175c99d-9448-52a7-a67d-13325662e858",
+  "sha": "e115a24a058817cf3b4a5407a3169ef4785d93c78e122dcef53acc7bd7c9c6cf",
+  "title": "a wooden tray with a cutting board and two mugs",
+  "source": "unsplash",
+  "group": "trays",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 79.8,
+  "blur": 172.0,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 14,
+  "key": "jewel:e60662be97ec42f1867e3e339d9b53df",
+  "kind": "jewel",
+  "item_id": "e60662be97ec42f1867e3e339d9b53df",
+  "asset_id": "b0370071-bcc0-581c-b4cb-0ca18e7da233",
+  "sha": "1b6ce8c5c980d5283857dccc09023b1ecca83d74671c55b30a1ae11b1fca09f7",
+  "title": "white wooden table with white wooden frame",
+  "source": "unsplash",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 80.6,
+  "blur": 177.6,
+  "text": 0.0,
+  "short": 1399,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 15,
+  "key": "jewel:5f2c3fd9f2db494b84d85d9292e83543",
+  "kind": "jewel",
+  "item_id": "5f2c3fd9f2db494b84d85d9292e83543",
+  "asset_id": "ec5c3817-d29c-5c92-81ba-075380866332",
+  "sha": "2c0c296020990b81b8327e538230794a44bf86063b24e0d2e97f889241bd5187",
+  "title": "A brown sofa with a throw blanket below an abstract painting in a living room",
+  "source": "unsplash",
+  "group": "wall_art",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 81.2,
+  "blur": 181.4,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 16,
+  "key": "jewel:82171a401f0c4cde95a59bad18e20b47",
+  "kind": "jewel",
+  "item_id": "82171a401f0c4cde95a59bad18e20b47",
+  "asset_id": "6cc05bab-c75f-5789-af85-3dd343bf36a9",
+  "sha": "31f7fe51e090be9281e9d55ed938ffb18d47861394b093fd5b554e0d845e2f22",
+  "title": "clock, wall-clock, time, butterfly, clock-face, hand, minute-hand, second-hand, hour-hand, twelve, six, white, black, wooden, interior, decor, design, modern, square, home",
+  "source": "pixabay",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 81.4,
+  "blur": 1227.9,
+  "text": 0.0112,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 17,
+  "key": "jewel:0683e2ebed584767a3d94a6fe00782a4",
+  "kind": "jewel",
+  "item_id": "0683e2ebed584767a3d94a6fe00782a4",
+  "asset_id": "60f19782-d1ed-57c2-ace0-78b1c8f2ecf5",
+  "sha": "257b477ed0a25342c9b9c71bc21ce9a42fb3c63144d26bbc8757d5d8be5879ab",
+  "title": "owl, figure, ceramic, decoration, animal",
+  "source": "pixabay",
+  "group": "bookends",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 81.4,
+  "blur": 240.4,
+  "text": 0.0,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 18,
+  "key": "jewel:3ab2c8d94e144ae49a86314b80a2a487",
+  "kind": "jewel",
+  "item_id": "3ab2c8d94e144ae49a86314b80a2a487",
+  "asset_id": "2a6d5dc1-208c-5dd6-9265-e9b9e3edea4a",
+  "sha": "8c1d97810e4989cffde57f20c3d29cfa196a84cbdec1be23bd3d7388f753d44e",
+  "title": "a small box with some flowers inside of it",
+  "source": "unsplash",
+  "group": "boxes",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 81.8,
+  "blur": 195.1,
+  "text": 0.0,
+  "short": 2000,
+  "score": 15,
+  "dup": null
+ },
+ {
+  "tile": 19,
+  "key": "jewel:417f12ec37e14dd89c22e745d19a71f5",
+  "kind": "jewel",
+  "item_id": "417f12ec37e14dd89c22e745d19a71f5",
+  "asset_id": "4db4c996-05b1-5b44-ac43-23dca3b5715d",
+  "sha": "6b019f0b4a4a247e29a3750b57922e7ae0122021e5b0b3dbc722643edc57ca0d",
+  "title": "a living room filled with furniture and a white couch",
+  "source": "unsplash",
+  "group": "wall_hangings",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 82.1,
+  "blur": 190.8,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 20,
+  "key": "jewel:25c8dc784b7444fbbd1c3b6bb3dc954c",
+  "kind": "jewel",
+  "item_id": "25c8dc784b7444fbbd1c3b6bb3dc954c",
+  "asset_id": "47b2a5bb-316d-5df1-959f-1affa2f3310e",
+  "sha": "8068c9bedb889b51f7caf8a4132245d5036d2246186eead200ece3c0baafa92f",
+  "title": "black and gold sconce",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 82.3,
+  "blur": 191.8,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 21,
+  "key": "jewel:c9ccccfe706a4a499b2ce5d778520326",
+  "kind": "jewel",
+  "item_id": "c9ccccfe706a4a499b2ce5d778520326",
+  "asset_id": "a800f8fc-9c2b-550a-b83f-d3600f4f7331",
+  "sha": "5b3b53493c565778b8055a91cb7b07ce6c27cbfa7231fe6efc667e09999a6b31",
+  "title": "clock, wall-clock, station-clock, double-sided, time, dial, hand, minute-hand, hour-hand, hanging, vintage, retro, interior, decor, fixture, round, beige, pastel, new-york, terminal",
+  "source": "pixabay",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 82.4,
+  "blur": 260.8,
+  "text": 0.0021,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 22,
+  "key": "jewel:72ab4ab4edd54b3da9621e83a558cc48",
+  "kind": "jewel",
+  "item_id": "72ab4ab4edd54b3da9621e83a558cc48",
+  "asset_id": "f1ad7c29-e84a-5510-bc14-deacc998b208",
+  "sha": "7b5c298b0f7c4f48a04b119145aef025b44840a689e15f6dbc31daaf8b6f9463",
+  "title": "red heart shaped ornament on white and blue paisley textile",
+  "source": "unsplash",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 82.4,
+  "blur": 192.7,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 23,
+  "key": "jewel:e16080898c3041b387293c9b5cddaed7",
+  "kind": "jewel",
+  "item_id": "e16080898c3041b387293c9b5cddaed7",
+  "asset_id": "87f3e9aa-3a18-544c-823a-de89e36bf803",
+  "sha": "43e6096efd2a42f3a36f34eda28a6dce8b263b86b5b1c37d8daba34c680592fa",
+  "title": "singing bowl, meditation, sound therapy, sound bath, bowl, brass, metal, golden, handcrafted, hammered, musical instrument, percussion, mindfulness, relaxation, wellness, wooden surface, sunlight, sha",
+  "source": "pixabay",
+  "group": "brass_urli",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 83.6,
+  "blur": 255.5,
+  "text": 0.0007,
+  "short": 853,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 24,
+  "key": "jewel:441ee53723e043a9bd59c27a6c22b0a3",
+  "kind": "jewel",
+  "item_id": "441ee53723e043a9bd59c27a6c22b0a3",
+  "asset_id": "ec98a07a-7eb3-5fcd-9071-1fda7f539feb",
+  "sha": "93e9aedc44779150bae87eeb242c13b5d3fa6a036bacdea7abbcbd89929074f0",
+  "title": "flowers, flower background, nature, plant, beautiful flowers, flower wallpaper, pot, leaves, white pot, vase, bloom, blossom, yellow flowers, decoration, beautiful, beauty, bunch, decorative, bokeh",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 83.6,
+  "blur": 258.2,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 25,
+  "key": "jewel:7909d7c47c674e50a235e22ff5a811f0",
+  "kind": "jewel",
+  "item_id": "7909d7c47c674e50a235e22ff5a811f0",
+  "asset_id": "d7fc10d3-d694-55ae-8c3b-6ef4d4d9a0b9",
+  "sha": "7e62280eef11e14cd8d44a65c91663db98917d8c179fae82a13ce7da1443be3c",
+  "title": "A glowing lamp sits next to a vase and books",
+  "source": "unsplash",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 83.7,
+  "blur": 230.6,
+  "text": 0.004,
+  "short": 1125,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 26,
+  "key": "jewel:30a48dd71c02425fbc021ba3cd60c8ef",
+  "kind": "jewel",
+  "item_id": "30a48dd71c02425fbc021ba3cd60c8ef",
+  "asset_id": "6d4cfab7-cbbf-524b-ba1c-c7452fa496d9",
+  "sha": "00b5a6f3b359059f50cb4f2231bbef096c6c580a4202b587181622c5e50ec2c2",
+  "title": "brown wooden framed mirror on brown wooden shelf",
+  "source": "unsplash",
+  "group": "mirrors",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 84.0,
+  "blur": 1579.7,
+  "text": 0.0529,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 27,
+  "key": "jewel:616ea4186df8495e83c055f5dc7f32e0",
+  "kind": "jewel",
+  "item_id": "616ea4186df8495e83c055f5dc7f32e0",
+  "asset_id": "e77dfa14-99ab-5db7-a9a6-b9a9b97d4cad",
+  "sha": "1be9a441ee771a2f53471d938a80b7bb694e985b41e08779a9f27b6ee34af13b",
+  "title": "Decorative objects on a shelf with books",
+  "source": "unsplash",
+  "group": "boxes",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 84.0,
+  "blur": 1193.2,
+  "text": 0.0431,
+  "short": 1333,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 28,
+  "key": "jewel:51f1c952ee38483ba76eaf5dbda1f797",
+  "kind": "jewel",
+  "item_id": "51f1c952ee38483ba76eaf5dbda1f797",
+  "asset_id": "9a4b5a4c-22bb-58ec-a907-59b81d072787",
+  "sha": "f2994a30dfa1c769544b50009ebcebb645ae6f4df88fe16a5e0cae71abb65392",
+  "title": "green plant on brown woven basket",
+  "source": "unsplash",
+  "group": "baskets",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 84.8,
+  "blur": 269.5,
+  "text": 0.0128,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 29,
+  "key": "jewel:51482b28ec7046e58bea2060dbc74d0b",
+  "kind": "jewel",
+  "item_id": "51482b28ec7046e58bea2060dbc74d0b",
+  "asset_id": "fdf8b9f7-a2c9-53c1-bf07-988c2a9a97a7",
+  "sha": "58e52a3bcb4b48dfc218f9610f3000b94585273be51ca361b1f668e45cd46e7a",
+  "title": "yellow knit v neck shirt",
+  "source": "unsplash",
+  "group": "wall_hangings",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 84.9,
+  "blur": 209.6,
+  "text": 0.0,
+  "short": 1335,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 30,
+  "key": "jewel:59173d3c4c274327bd3c22cfd406d650",
+  "kind": "jewel",
+  "item_id": "59173d3c4c274327bd3c22cfd406d650",
+  "asset_id": "dfdc36ab-3552-5407-93e3-f609fcb96523",
+  "sha": "fe23a700619517b5c839b40dc4c2c4ba84062600164a1578cdf6e91f5dd0d439",
+  "title": "lights, light bulbs, vintage, vintage lights",
+  "source": "pixabay",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 86.2,
+  "blur": 276.0,
+  "text": 0.0,
+  "short": 854,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 31,
+  "key": "jewel:bcd4dd91f3f449d89af01d94e3518ef5",
+  "kind": "jewel",
+  "item_id": "bcd4dd91f3f449d89af01d94e3518ef5",
+  "asset_id": "2b76aba7-bb71-5791-89bc-2d0131826a3a",
+  "sha": "6476e21831f8688e46025a8fbb78d4516e3aa5f5744bafbf3b3a790ca4bb913f",
+  "title": "rectangular brown wooden box on table",
+  "source": "unsplash",
+  "group": "boxes",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 86.4,
+  "blur": 219.3,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 32,
+  "key": "jewel:37131b1ecef24150902c48465f65acf3",
+  "kind": "jewel",
+  "item_id": "37131b1ecef24150902c48465f65acf3",
+  "asset_id": "5ef00287-b5f4-5f4a-912b-74332a12f48f",
+  "sha": "da821e2a08de7eb0bfcf8a1812fa0501b4ba7c20ca763e80e9836e078cea58dd",
+  "title": "a picture of a hand hanging on a wall",
+  "source": "unsplash",
+  "group": "wall_hangings",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 86.8,
+  "blur": 475.7,
+  "text": 0.015,
+  "short": 1331,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 33,
+  "key": "jewel:f313b11cfd104ad188789c7284516324",
+  "kind": "jewel",
+  "item_id": "f313b11cfd104ad188789c7284516324",
+  "asset_id": "4c952d18-3edc-533b-a3e0-7adef1e5adf2",
+  "sha": "bc145d81ac8de8036f1f352ec51b819c5b898bf6eced752b3f85eba6e6f4208f",
+  "title": "white table lamp",
+  "source": "unsplash",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 87.2,
+  "blur": 225.0,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 34,
+  "key": "jewel:1966ffc9a1a8490581d33da943b4a3af",
+  "kind": "jewel",
+  "item_id": "1966ffc9a1a8490581d33da943b4a3af",
+  "asset_id": "69bbb9ce-bb90-5378-8c11-b8ae09e8c6e2",
+  "sha": "453ddb6696a676253ba80dbee2a9672a4164f5b89674ef59f63404710615bd2e",
+  "title": "candle, flame, glass, holder, wreath, twig, wood, whitewashed, rustic, decoration, centerpiece, cozy, warm, glow, burning, winter, holiday, still-life, closeup, natural",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 87.3,
+  "blur": 791.8,
+  "text": 0.002,
+  "short": 853,
+  "score": 15,
+  "dup": null
+ },
+ {
+  "tile": 35,
+  "key": "jewel:13709e8f6f054f09be8fec5cb9a4a426",
+  "kind": "jewel",
+  "item_id": "13709e8f6f054f09be8fec5cb9a4a426",
+  "asset_id": "72339136-1292-5462-ba71-937fb6c24319",
+  "sha": "c6160aa6c842de3813e72654c0f5919cb90d1da5c33bb43adec03e61d7df4691",
+  "title": "oval brown wooden frame wall mirror",
+  "source": "unsplash",
+  "group": "mirrors",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 87.9,
+  "blur": 229.6,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 36,
+  "key": "jewel:437559a73e324d85a22b5b058bd3b2dd",
+  "kind": "jewel",
+  "item_id": "437559a73e324d85a22b5b058bd3b2dd",
+  "asset_id": "e56d4331-9f27-5d1d-98de-d98a68d18582",
+  "sha": "108c7118fdb3c6664f3512cd47eecb364f616dc635bb9efbd74a7ca4c9592a5a",
+  "title": "dahlia, still life, romantic, atmospheric, blossoms, growth, blossom, wellness, hope, floral, vase, blue danube pottery, gray hope, happy mothers day, gray life, gray growth, gray wellness",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.0,
+  "blur": 368.0,
+  "text": 0.0031,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 37,
+  "key": "jewel:ba1da461db0b49c89eaadb753a20d3f3",
+  "kind": "jewel",
+  "item_id": "ba1da461db0b49c89eaadb753a20d3f3",
+  "asset_id": "c0916e6c-79f2-5625-8fe4-2729121a9e34",
+  "sha": "fc2d9ba832a5be2b177dbb4ab2e7ddf00d0974c6125286e0af35f710a9fe1d35",
+  "title": "white and brown wooden wall mounted rack",
+  "source": "unsplash",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.4,
+  "blur": 239.4,
+  "text": 0.0013,
+  "short": 1500,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 38,
+  "key": "jewel:011343d64566483492833caa4a42f54c",
+  "kind": "jewel",
+  "item_id": "011343d64566483492833caa4a42f54c",
+  "asset_id": "8c0a749b-aa05-549d-a6e7-6f1c1a19d9a2",
+  "sha": "239c0c9d4edec430e2b7378bfc01ed505ba08f08dbe7fa607e89fe1e98c83df2",
+  "title": "treasure-chest, wooden-chest, storage-box, wooden-box, trunk, casket, container, rustic, vintage, antique, brown, wood, metal, lock, latch, handle, ring-handle, isolated, white-background, closed",
+  "source": "pixabay",
+  "group": "boxes",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.6,
+  "blur": 665.6,
+  "text": 0.001,
+  "short": 874,
+  "score": 15,
+  "dup": null
+ },
+ {
+  "tile": 39,
+  "key": "jewel:d8a06d1e8fd042989090a54addd04481",
+  "kind": "jewel",
+  "item_id": "d8a06d1e8fd042989090a54addd04481",
+  "asset_id": "4567981b-95ec-5eb3-aacd-36519de1c460",
+  "sha": "c9823cbcf3afe1563a8aeb914d08b403b9dcff019a63644ecdbad439030c66eb",
+  "title": "silver round analog wall clock at 10 00",
+  "source": "unsplash",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.6,
+  "blur": 230.5,
+  "text": 0.0006,
+  "short": 2000,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 40,
+  "key": "jewel:ba54350fbbe947d9b8a3597bd2d44bb9",
+  "kind": "jewel",
+  "item_id": "ba54350fbbe947d9b8a3597bd2d44bb9",
+  "asset_id": "9d1147dd-16ca-59d2-b491-cc3784dd9fae",
+  "sha": "f67dc2302c48821df7d984b8ffaa1997102ac62d48188c68808b351ffc06f43d",
+  "title": "a light fixture with a black circle",
+  "source": "unsplash",
+  "group": "jhoomar",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.7,
+  "blur": 234.5,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 41,
+  "key": "jewel:c40f6341977947249766ff2dc59be49f",
+  "kind": "jewel",
+  "item_id": "c40f6341977947249766ff2dc59be49f",
+  "asset_id": "0976e9ab-e024-5a2e-aa1f-dbc7f267460a",
+  "sha": "10965decde25fcdd810c702a3b15e27465678257b744d11e9bbf57e1f238ed7c",
+  "title": "Two abstract paintings with gold frames on wall",
+  "source": "unsplash",
+  "group": "wall_art",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.8,
+  "blur": 231.9,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 42,
+  "key": "jewel:8876887d5749485ea90104ff7eb04ede",
+  "kind": "jewel",
+  "item_id": "8876887d5749485ea90104ff7eb04ede",
+  "asset_id": "e5e86c9d-ad22-51b9-ac11-a0886c221de4",
+  "sha": "d7667585d2bbdc653ff77111c9d3c811d26adb50f3a927e4dda86bb0d045dc50",
+  "title": "black talbe lamp",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.8,
+  "blur": 239.0,
+  "text": 0.0,
+  "short": 1334,
+  "score": 16,
+  "dup": null
+ },
+ {
+  "tile": 43,
+  "key": "jewel:15305f60ef9c43e4a3d6390170728673",
+  "kind": "jewel",
+  "item_id": "15305f60ef9c43e4a3d6390170728673",
+  "asset_id": "f0662b2a-f604-5643-b0d2-8383a423a8b9",
+  "sha": "97f41c6b7a15167e64b3308d094e5e0f2d9c72e723a983dced62b64faef5ef6d",
+  "title": "room, cool backgrounds, 4k wallpaper 1920x1080, floral background, flower, laptop wallpaper, 4k wallpaper, white, free wallpaper, cabinet, beautiful flowers, plant, vase, desktop backgrounds, table, h",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.9,
+  "blur": 445.1,
+  "text": 0.0007,
+  "short": 837,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 44,
+  "key": "jewel:82bbb7f881ca4311a41a4454678db03b",
+  "kind": "jewel",
+  "item_id": "82bbb7f881ca4311a41a4454678db03b",
+  "asset_id": "2ba8c787-7dd7-5526-9f72-2521bac2be24",
+  "sha": "e8818defd37a889ee6eaeaa25800a532d925e0ad86983eba4294127d27ce46e4",
+  "title": "a wall hanging on a white wall next to a potted plant",
+  "source": "unsplash",
+  "group": "wall_hangings",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.9,
+  "blur": 229.3,
+  "text": 0.0,
+  "short": 2000,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 45,
+  "key": "jewel:1766e3435da241659c72cb247e4791fd",
+  "kind": "jewel",
+  "item_id": "1766e3435da241659c72cb247e4791fd",
+  "asset_id": "d640b03f-3f7a-5dc4-8cf0-40eafe626870",
+  "sha": "b238c105c8fc9191dab62f4943d8689ab518e75ff6ab64d8ef40119334041a76",
+  "title": "D\u00fclmen, Kreuzkapelle, Wandleuchte -- 2021 -- 7376-80.jpg",
+  "source": "wikimedia",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 88.9,
+  "blur": 236.3,
+  "text": 0.0,
+  "short": 3840,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 46,
+  "key": "jewel:c2250023a84a4ad582f7b1ca58678cbf",
+  "kind": "jewel",
+  "item_id": "c2250023a84a4ad582f7b1ca58678cbf",
+  "asset_id": "442bd9d2-42ae-5645-94a5-898bc90b96d6",
+  "sha": "48448b3a8459ae17a96ad5d7bb21fe71f84be83b3858e4ec0fc1de2a76b24d05",
+  "title": "A clock casts a shadow in golden light",
+  "source": "unsplash",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.0,
+  "blur": 236.9,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 47,
+  "key": "jewel:179c1b30bceb498294593ccf3f3d6089",
+  "kind": "jewel",
+  "item_id": "179c1b30bceb498294593ccf3f3d6089",
+  "asset_id": "cdccc893-efa2-5649-946f-8878025a85d1",
+  "sha": "bc40e4b64855270d23daa1f731fa4346be44981c90dbef8918c3ee6e0becd331",
+  "title": "candle, light, candlelight, flame, fire, brass, decorative, decoration",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.1,
+  "blur": 333.2,
+  "text": 0.0,
+  "short": 823,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 48,
+  "key": "jewel:4ba9625726814ff28cb0da070a8583f7",
+  "kind": "jewel",
+  "item_id": "4ba9625726814ff28cb0da070a8583f7",
+  "asset_id": "f697c4ef-5b13-5342-8a72-2af4b9904f33",
+  "sha": "1f5f3858f033aca6a70e4352565d49f9bb22dcc41d3dad562331b3d420457c9f",
+  "title": "flowers, beautiful flowers, vase, gift, plant, flower background, ceramic, decor, nature, decoration, flower wallpaper, still life, minimalist",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 89.2,
+  "blur": 597.4,
+  "text": 0.0022,
+  "short": 853,
+  "score": 19,
+  "dup": null
+ }
+]

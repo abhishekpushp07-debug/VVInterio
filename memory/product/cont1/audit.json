@@ -1,0 +1,188 @@
+{
+ "false_ceiling_inspirational": {
+  "shown": 448,
+  "test_fixtures": 0,
+  "missing_picture": 0,
+  "sources": {
+   "World of Aesthetics": 448
+  },
+  "groups": {
+   "False ceiling": 448
+  },
+  "tabs": {
+   "inspirational": 448
+  },
+  "q_min": 45.3,
+  "q_median": 77.0,
+  "q_under_50": 2,
+  "blurry_under_60": 1,
+  "small_under_800": 349,
+  "texty": 5,
+  "dup_groups": 0,
+  "in_dup_groups": 0,
+  "sheets": [
+   "sheet_false_ceiling_inspirational_1",
+   "sheet_false_ceiling_inspirational_2",
+   "sheet_false_ceiling_inspirational_3",
+   "sheet_false_ceiling_inspirational_4",
+   "sheet_false_ceiling_inspirational_5",
+   "sheet_false_ceiling_inspirational_6",
+   "sheet_false_ceiling_inspirational_7",
+   "sheet_false_ceiling_inspirational_8",
+   "sheet_false_ceiling_inspirational_9",
+   "sheet_false_ceiling_inspirational_10"
+  ]
+ },
+ "false_ceiling_woa": {
+  "shown": 137,
+  "test_fixtures": 0,
+  "missing_picture": 0,
+  "sources": {
+   "Pool": 137
+  },
+  "groups": {
+   "False ceiling": 137
+  },
+  "tabs": {
+   "woa": 137
+  },
+  "q_min": 45.3,
+  "q_median": 85.7,
+  "q_under_50": 1,
+  "blurry_under_60": 1,
+  "small_under_800": 42,
+  "texty": 5,
+  "dup_groups": 0,
+  "in_dup_groups": 0,
+  "sheets": [
+   "sheet_false_ceiling_woa_1",
+   "sheet_false_ceiling_woa_2",
+   "sheet_false_ceiling_woa_3"
+  ]
+ },
+ "bedside_tables": {
+  "shown": 50,
+  "test_fixtures": 0,
+  "missing_picture": 0,
+  "sources": {
+   "World of Aesthetics": 32,
+   "Pool": 18
+  },
+  "groups": {
+   "Bedside Tables": 32,
+   "Bedside table": 18
+  },
+  "tabs": {
+   "woa": 32,
+   "inspirational,woa": 18
+  },
+  "q_min": 54.4,
+  "q_median": 75.5,
+  "q_under_50": 0,
+  "blurry_under_60": 0,
+  "small_under_800": 50,
+  "texty": 2,
+  "dup_groups": 1,
+  "in_dup_groups": 2,
+  "sheets": [
+   "sheet_bedside_tables_1",
+   "sheet_bedside_tables_2"
+  ]
+ },
+ "beds": {
+  "shown": 647,
+  "test_fixtures": 1,
+  "missing_picture": 0,
+  "sources": {
+   "Pool": 395,
+   "World of Aesthetics": 252
+  },
+  "groups": {
+   "Bed": 395,
+   "Bed Frames": 174,
+   "Headboards": 55,
+   "Beds": 23
+  },
+  "tabs": {
+   "woa": 252,
+   "inspirational,woa": 395
+  },
+  "q_min": 34.0,
+  "q_median": 79.5,
+  "q_under_50": 31,
+  "blurry_under_60": 3,
+  "small_under_800": 352,
+  "texty": 11,
+  "dup_groups": 20,
+  "in_dup_groups": 65,
+  "sheets": [
+   "sheet_beds_1",
+   "sheet_beds_2",
+   "sheet_beds_3",
+   "sheet_beds_4",
+   "sheet_beds_5",
+   "sheet_beds_6",
+   "sheet_beds_7",
+   "sheet_beds_8",
+   "sheet_beds_9",
+   "sheet_beds_10",
+   "sheet_beds_11",
+   "sheet_beds_12",
+   "sheet_beds_13",
+   "sheet_beds_14"
+  ]
+ },
+ "home_jewels_free": {
+  "shown": 372,
+  "test_fixtures": 13,
+  "missing_picture": 0,
+  "sources": {
+   "unsplash": 259,
+   "pixabay": 102,
+   "wikimedia": 11
+  },
+  "groups": {
+   "lamps": 24,
+   "vases": 23,
+   "diyas": 22,
+   "wall_shelves": 22,
+   "planters": 22,
+   "wall_hangings": 22,
+   "pendant": 21,
+   "trays": 20,
+   "clocks": 20,
+   "boxes": 20,
+   "sconces": 19,
+   "baskets": 19,
+   "wall_art": 18,
+   "mirrors": 17,
+   "frames": 17,
+   "wall_plates": 16,
+   "jhoomar": 15,
+   "rugs": 15,
+   "bookends": 14,
+   "brass_urli": 6
+  },
+  "tabs": {
+   "home_jewels": 372
+  },
+  "q_min": 51.2,
+  "q_median": 95.4,
+  "q_under_50": 0,
+  "blurry_under_60": 8,
+  "small_under_800": 0,
+  "texty": 6,
+  "dup_groups": 0,
+  "in_dup_groups": 0,
+  "sheets": [
+   "sheet_home_jewels_free_1",
+   "sheet_home_jewels_free_2",
+   "sheet_home_jewels_free_3",
+   "sheet_home_jewels_free_4",
+   "sheet_home_jewels_free_5",
+   "sheet_home_jewels_free_6",
+   "sheet_home_jewels_free_7",
+   "sheet_home_jewels_free_8"
+  ]
+ }
+}

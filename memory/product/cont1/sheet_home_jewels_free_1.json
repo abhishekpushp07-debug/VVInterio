@@ -1,0 +1,962 @@
+[
+ {
+  "tile": 1,
+  "key": "jewel:24dcaa2e2d794790a7116bb8cdefd172",
+  "kind": "jewel",
+  "item_id": "24dcaa2e2d794790a7116bb8cdefd172",
+  "asset_id": "4f436d3b-6426-55c1-944c-d7e43f3c6488",
+  "sha": "fc7bcec69269f081340ce21928139164d7cb09eedf714bfefb8cf236120419db",
+  "title": "wall-lamp, sconce, lamp, light, lighting, interior, home, room, minimal, modern, contemporary, wall, glow, white, glass, fixture, decor, apartment, chair, window",
+  "source": "pixabay",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 51.2,
+  "blur": 35.0,
+  "text": 0.0,
+  "short": 896,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 2,
+  "key": "jewel:20ba5ebfc67e42bd99178ab75db59f40",
+  "kind": "jewel",
+  "item_id": "20ba5ebfc67e42bd99178ab75db59f40",
+  "asset_id": "aa1bfce3-acee-5ea3-9a66-a6607b176fdb",
+  "sha": "b31b713ad963fe3db5da3250599edd436f5884ee27672d35b2f1a40d1fe32a34",
+  "title": "a single white flower in a gold vase",
+  "source": "unsplash",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 56.0,
+  "blur": 13.2,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 3,
+  "key": "jewel:4c69f95b6f0240dc8229b05eef712ba8",
+  "kind": "jewel",
+  "item_id": "4c69f95b6f0240dc8229b05eef712ba8",
+  "asset_id": "2860c067-b222-5fd2-a47f-cf8fa5022972",
+  "sha": "e468b9660616260b8bfc324c2bdc639db0ac24f3b5cc0bfc44bddf4624529cdd",
+  "title": "lamp, light, bulb, pendant, hanging, fixture, edison, filament, vintage, industrial, interior, decor, lighting, metal, black, wood, warm, rustic, ceiling, design",
+  "source": "pixabay",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 56.8,
+  "blur": 76.6,
+  "text": 0.0,
+  "short": 853,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 4,
+  "key": "jewel:6a5b076ed7184ea8943f36987640dbfa",
+  "kind": "jewel",
+  "item_id": "6a5b076ed7184ea8943f36987640dbfa",
+  "asset_id": "84d7638d-5746-5301-a950-9c3d858386d1",
+  "sha": "f48b370ff600079b045497eddaf2c43356d3279bcd885da1793272c9ecdd0fcf",
+  "title": "vase, nature, flower vase, flower wallpaper, pink flower, flower, flower background, beautiful flowers, still life",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 58.9,
+  "blur": 87.5,
+  "text": 0.0,
+  "short": 851,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 5,
+  "key": "jewel:3eba5e2ae5cc4bd8b9ac25debe1b8b81",
+  "kind": "jewel",
+  "item_id": "3eba5e2ae5cc4bd8b9ac25debe1b8b81",
+  "asset_id": "bc7be268-f0c8-568b-b044-784f231b2695",
+  "sha": "9aa793424a53a2aa23a5584e31e53b749a66bfca710f955307eac9315c0e043c",
+  "title": "Diwali Diya 2.jpg",
+  "source": "wikimedia",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 59.1,
+  "blur": 33.8,
+  "text": 0.0,
+  "short": 2560,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 6,
+  "key": "jewel:55400b0359ae40b388ba5c915758d4f3",
+  "kind": "jewel",
+  "item_id": "55400b0359ae40b388ba5c915758d4f3",
+  "asset_id": "1b551f52-9780-59fd-8d0d-41bf11c6ce2b",
+  "sha": "a6d2a5e02c10efd86776bbb3758b46a345b8a5936c91f328841912b8eb6f4efe",
+  "title": "A round white marble coaster on a white surface",
+  "source": "unsplash",
+  "group": "trays",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 59.2,
+  "blur": 38.1,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 7,
+  "key": "jewel:085bf42c6a914400a7be4d44401f6b17",
+  "kind": "jewel",
+  "item_id": "085bf42c6a914400a7be4d44401f6b17",
+  "asset_id": "a0f56cfa-eeb7-537e-97a1-4733c2b5a983",
+  "sha": "c488522aebdc4df6476b6544615505fec719427d45e45848498f9cba045347cf",
+  "title": "antique singing bowls, ancient singing bowls, buddhism, symbol, energy, sound, antiques, tibet, meditation, antique, ancient, the culture, bronze, chakra, esoteric, sacred, thadobati, harmony",
+  "source": "pixabay",
+  "group": "brass_urli",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 59.7,
+  "blur": 99.2,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 8,
+  "key": "jewel:2b5526a910cc44bb9454b4126da05b5f",
+  "kind": "jewel",
+  "item_id": "2b5526a910cc44bb9454b4126da05b5f",
+  "asset_id": "c8bd4c66-8b23-563f-9e1a-fa6d69a885fe",
+  "sha": "9eeb46f9ea61ed28a90aeff2111548e6ef81d172b9d191fae7224d62210cb8c8",
+  "title": "Shelves with decorative items and plants on wall",
+  "source": "unsplash",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 60.3,
+  "blur": 48.1,
+  "text": 0.0006,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 9,
+  "key": "jewel:1e40a8a4e21343b3932203631590a3d1",
+  "kind": "jewel",
+  "item_id": "1e40a8a4e21343b3932203631590a3d1",
+  "asset_id": "cf06f082-21a2-5fa4-be1a-e4d92c398870",
+  "sha": "17c21535f4deeb47b0d1c6271ecb7bdb87b098fac6292626c27473a56c3f9738",
+  "title": "white and gold balloons on ceiling",
+  "source": "unsplash",
+  "group": "jhoomar",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 60.3,
+  "blur": 45.1,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 10,
+  "key": "jewel:04ae70892745430a9fbe8b522f9aa9d9",
+  "kind": "jewel",
+  "item_id": "04ae70892745430a9fbe8b522f9aa9d9",
+  "asset_id": "acd4194d-2a60-571f-9aa1-fd70329daa1d",
+  "sha": "d77ed7c5db66dd949859bfa872f33f877b5da7926576c73238a2db33a2ab9037",
+  "title": "interior, lamp, table-lamp, console, furniture, wall, textured-wall, lighting, illumination, symmetry, classic, elegant, decor, home, ambient, warm, beige, vintage, wooden, copy-space",
+  "source": "pixabay",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 60.9,
+  "blur": 107.3,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 11,
+  "key": "jewel:39eb679c15ce45e8b50c5ac9d7ad7f0e",
+  "kind": "jewel",
+  "item_id": "39eb679c15ce45e8b50c5ac9d7ad7f0e",
+  "asset_id": "4cd35b15-0a35-50b3-8b11-b20a9009554f",
+  "sha": "2481868a6b1d41b06b62ac8c84b1d8c22a81ba44b57cda25603fae49fab96e7d",
+  "title": "A round mirror reflecting a spherical lamp with a rainbow light refraction on the wall",
+  "source": "unsplash",
+  "group": "mirrors",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 62.0,
+  "blur": 50.1,
+  "text": 0.0,
+  "short": 1333,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 12,
+  "key": "jewel:ceedc98eb0074f11988cc2bafea4ec7e",
+  "kind": "jewel",
+  "item_id": "ceedc98eb0074f11988cc2bafea4ec7e",
+  "asset_id": "6ec4fe07-d5db-5ece-a4f1-a55322ac5bbe",
+  "sha": "71734ebf23f280c1d1a3d84211f2ff5879d1bac97d22080851087d96c76cabe0",
+  "title": "A pendant lamp hangs from the ceiling in a room",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 63.0,
+  "blur": 60.2,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 13,
+  "key": "jewel:b2923d8aab3543e0a351b645e989dddf",
+  "kind": "jewel",
+  "item_id": "b2923d8aab3543e0a351b645e989dddf",
+  "asset_id": "1a803e12-0592-53d0-9751-32292e6b4114",
+  "sha": "b54f3573799a207a6ca0fa4667e343df642c5be642c7113c28178938af29b218",
+  "title": "A white lamp sits on a wooden nightstand",
+  "source": "unsplash",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 63.1,
+  "blur": 57.6,
+  "text": 0.0,
+  "short": 2000,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 14,
+  "key": "jewel:23166ccbbf0a46799a5756d4a0a01e7f",
+  "kind": "jewel",
+  "item_id": "23166ccbbf0a46799a5756d4a0a01e7f",
+  "asset_id": "3b769285-5998-506d-9415-9f026fa0223c",
+  "sha": "0f30135b6ee54cc3e0dc6e074fc787e0028187b6909c8978d3127bdc0a25d103",
+  "title": "library, pet, books, cat, animal, kitty, pounce, brown library",
+  "source": "pixabay",
+  "group": "bookends",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 63.7,
+  "blur": 135.9,
+  "text": 0.0021,
+  "short": 854,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 15,
+  "key": "jewel:3ae43374f7fd42a58b0c400959c8636f",
+  "kind": "jewel",
+  "item_id": "3ae43374f7fd42a58b0c400959c8636f",
+  "asset_id": "15717f8a-c6c7-5b08-aa3f-aa7310afd3ef",
+  "sha": "4cabaaf16cf3b196933ef0c9b8a9dc30c6d74b9c4e217af9ddb912a677b0e873",
+  "title": "white pendant lamp",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 63.9,
+  "blur": 65.8,
+  "text": 0.0,
+  "short": 1333,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 16,
+  "key": "jewel:10d8ec7b7944414680c3d62aa1550626",
+  "kind": "jewel",
+  "item_id": "10d8ec7b7944414680c3d62aa1550626",
+  "asset_id": "b954ffe1-e84d-5e7d-806c-490cd080f8be",
+  "sha": "e86ac1b2ba007d2edac9c13e2345380595ed2f1fec09e5f1cb9925cb8c2ab660",
+  "title": "A white room with two lamps on the wall",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 64.0,
+  "blur": 66.5,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 17,
+  "key": "jewel:709a6dfab2d4468e81742dc7aabfed8a",
+  "kind": "jewel",
+  "item_id": "709a6dfab2d4468e81742dc7aabfed8a",
+  "asset_id": "d981ec65-3517-5fa8-b2bc-d47a016c7bf8",
+  "sha": "21583e0199b26320986eaa31c9a4db4a361a2df0d0c5d5dfd1996480a8bb0884",
+  "title": "a light fixture on a wall",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 64.0,
+  "blur": 66.6,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 18,
+  "key": "jewel:4a54703871db46d682958ed21d8e803e",
+  "kind": "jewel",
+  "item_id": "4a54703871db46d682958ed21d8e803e",
+  "asset_id": "cc6a696b-7d6b-594b-a3d6-eca2a3f0d14e",
+  "sha": "5d9c2199bedf59a8bb7aadfb56bdec73432fd9686304bba3ec0968e32d5e3268",
+  "title": "a light fixture from a ceiling",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 64.6,
+  "blur": 74.3,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 19,
+  "key": "jewel:6fd6e0bd59fc4601aed7106bb2996cbe",
+  "kind": "jewel",
+  "item_id": "6fd6e0bd59fc4601aed7106bb2996cbe",
+  "asset_id": "3a3c3567-cb6d-54a3-9ed7-e09b1a7ebe27",
+  "sha": "b4612e69aa184c7307df881c7920ad180b7beea69cdee36856496d4ecfda96ee",
+  "title": "candle, flame, candlelight, lotus, pray, candle, candle, candle, candle, candle, candlelight, lotus, lotus, lotus, pray",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 64.9,
+  "blur": 133.4,
+  "text": 0.0,
+  "short": 855,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 20,
+  "key": "jewel:386a840535dd48ecb630f0598eb90d78",
+  "kind": "jewel",
+  "item_id": "386a840535dd48ecb630f0598eb90d78",
+  "asset_id": "eee7496a-d074-5a73-8fe6-b381740e30fd",
+  "sha": "e7e5f1fcf442464892da561dc98915c1f9f5085fb958bc4f31696990fcc38e04",
+  "title": "poppy, flower wallpaper, vase, decoration, flower background, nature, pottery, beautiful flowers, flowers",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 64.9,
+  "blur": 140.2,
+  "text": 0.0,
+  "short": 853,
+  "score": 15,
+  "dup": null
+ },
+ {
+  "tile": 21,
+  "key": "jewel:675f2289888a4a4498638a2355021bf3",
+  "kind": "jewel",
+  "item_id": "675f2289888a4a4498638a2355021bf3",
+  "asset_id": "308b633f-420b-50a1-976e-f629e2e0592d",
+  "sha": "269cb23651600bec9dca4952d6a68549e3dbaae911525194cd21e9cf7f288f29",
+  "title": "glass, pink, flamingo, nature, deco, vase, decoration, transparent, summer, fragile",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 65.1,
+  "blur": 135.3,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 22,
+  "key": "jewel:c1e8190780c141e9928adb9950f2f73b",
+  "kind": "jewel",
+  "item_id": "c1e8190780c141e9928adb9950f2f73b",
+  "asset_id": "2943fd35-5553-5b48-b306-fb8e061bfd81",
+  "sha": "cc948450a9cf59e51ffc3ba54179ad8d0d761882e7ec9215f1da5eb88c414e87",
+  "title": "lighting, incandescent light, lights, electricity, atmosphere, thoughts, quiet, gray, gray lights",
+  "source": "pixabay",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 65.1,
+  "blur": 135.4,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 23,
+  "key": "jewel:ba602981feb24d55a09a65211c1feee7",
+  "kind": "jewel",
+  "item_id": "ba602981feb24d55a09a65211c1feee7",
+  "asset_id": "509c7ff0-e386-5e8a-b79f-c6da2ae83b7e",
+  "sha": "ccc7e6d71433d8cbd88797d4c448960961ea86feb7379bbd5255fb40095ecac7",
+  "title": "analog clock",
+  "source": "unsplash",
+  "group": "clocks",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 65.8,
+  "blur": 82.1,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 24,
+  "key": "jewel:f70c3ebe062f46af89664f71bfdf2a80",
+  "kind": "jewel",
+  "item_id": "f70c3ebe062f46af89664f71bfdf2a80",
+  "asset_id": "0307a433-a94c-5882-9ccc-94c820e14efa",
+  "sha": "a3cb5bdadcfb58500b5887c489eff8b9ac6c5265ac6c9f43889082b638b94593",
+  "title": "Modern wooden vanity with round mirror in minimalistic interior design.jpg",
+  "source": "wikimedia",
+  "group": "mirrors",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 65.8,
+  "blur": 101.2,
+  "text": 0.0039,
+  "short": 3840,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 25,
+  "key": "jewel:dd7e3fd2bf47410aa7ea435a042d537e",
+  "kind": "jewel",
+  "item_id": "dd7e3fd2bf47410aa7ea435a042d537e",
+  "asset_id": "b39c675d-86e0-54ee-b5e6-f0b6aeb036bd",
+  "sha": "3afbd67480b99684192809e353cd582b496cb3f2807e045f78d2a5ebcdf2a29e",
+  "title": "houseplant, pothos, plant, pot, planter, leaf, foliage, green, variegated, indoor, interior, minimal, minimalism, decor, home, table, ceramic, sprout, nature, copy-space",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 66.7,
+  "blur": 154.9,
+  "text": 0.0,
+  "short": 800,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 26,
+  "key": "jewel:006e5666d58141c093d04ab3cffe2067",
+  "kind": "jewel",
+  "item_id": "006e5666d58141c093d04ab3cffe2067",
+  "asset_id": "39db78ec-0167-5f47-b392-a731a0a230bc",
+  "sha": "88da6d894fee39f816d1f97c1d48753424af919d8b45d7a8f0454a08b9d424da",
+  "title": "spring flowers, small pots, ratan phone, small flower, korean flower, pink flower, small flower pots, rattan flower pots, small flowers, korean flowers, pink flowers",
+  "source": "pixabay",
+  "group": "baskets",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 66.9,
+  "blur": 148.8,
+  "text": 0.0005,
+  "short": 857,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 27,
+  "key": "jewel:7eb3560c037d48f3b3024cb65124ca9c",
+  "kind": "jewel",
+  "item_id": "7eb3560c037d48f3b3024cb65124ca9c",
+  "asset_id": "52c8d4be-f2b4-566e-8078-b9ff9f716e15",
+  "sha": "8a0d9c7ad387903367b5c83ac0b9280a0a51d82ff6cc1b9c1fc7086f2b1e6b44",
+  "title": "a brass bell on a wall",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 67.1,
+  "blur": 90.9,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 28,
+  "key": "jewel:ee0b4b948a1a4b8ea3b61356b0a38f9b",
+  "kind": "jewel",
+  "item_id": "ee0b4b948a1a4b8ea3b61356b0a38f9b",
+  "asset_id": "79cc989e-4955-5321-b27d-91f4aaa43fd6",
+  "sha": "7a6be6cc212087e5b3e913f61af755f28c614642c9b1fdd06cf49a5708a1c293",
+  "title": "a light fixture from a ceiling",
+  "source": "unsplash",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 67.5,
+  "blur": 93.3,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 29,
+  "key": "jewel:dd4e8008f5e747bda55a148f26640b98",
+  "kind": "jewel",
+  "item_id": "dd4e8008f5e747bda55a148f26640b98",
+  "asset_id": "25ff3bac-c097-59ef-b60b-ec1fbe32aeb4",
+  "sha": "28d97e8d5b8ae9ccce0b62c4192d02da5bc8e3d1de86ddc52635e381ead4106d",
+  "title": "Three pale pink tulips in a brass vase",
+  "source": "unsplash",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 67.5,
+  "blur": 105.8,
+  "text": 0.0031,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 30,
+  "key": "jewel:52b8af422bb24ecb81f58204fda2434d",
+  "kind": "jewel",
+  "item_id": "52b8af422bb24ecb81f58204fda2434d",
+  "asset_id": "b73bf8ca-e697-509b-b017-86b53d0f75b1",
+  "sha": "313a305ddf311565494b2a6361b16c563cfbcde2bada24977fc73c7cd51703e9",
+  "title": "brown photo frame beside wall",
+  "source": "unsplash",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 67.8,
+  "blur": 95.4,
+  "text": 0.0,
+  "short": 1333,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 31,
+  "key": "jewel:e5a4fa2ae89345f8bc4fe8645a437e51",
+  "kind": "jewel",
+  "item_id": "e5a4fa2ae89345f8bc4fe8645a437e51",
+  "asset_id": "e7aa0bf0-3565-5ab1-9097-0bb5ec404bba",
+  "sha": "78419822fab3a08659793eacb04034d5210f9295e529a3af50872a3f2269c334",
+  "title": "clear glass light bulb with white background",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 67.8,
+  "blur": 95.4,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 32,
+  "key": "jewel:86530ac27c384b038be58eb1ab8f3d7a",
+  "kind": "jewel",
+  "item_id": "86530ac27c384b038be58eb1ab8f3d7a",
+  "asset_id": "bf17b6d6-5528-5fd0-8119-14c4ff5a950e",
+  "sha": "a580fad154e094c497cac57977b9fa4fd101cc1cb0ca38b641dca913936b05cc",
+  "title": "a group of small candles sitting on top of a table",
+  "source": "unsplash",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 67.8,
+  "blur": 91.7,
+  "text": 0.0,
+  "short": 1333,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 33,
+  "key": "jewel:6fb1902c17a74f048b9537c23da6b071",
+  "kind": "jewel",
+  "item_id": "6fb1902c17a74f048b9537c23da6b071",
+  "asset_id": "b872d37d-f6d8-5f19-8c37-0387d8d742db",
+  "sha": "544318643516fa6de01f51e25898d1de3faa4f4cc16ef2f8da9458241d3953ba",
+  "title": "wall-lamp, sconce, lighting, interior, minimal, modern, vertical, glowing, warm, illuminated, fixture, decor, design, wall, home, ambient, soft-light, contemporary, mounted, rectangle",
+  "source": "pixabay",
+  "group": "sconces",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 68.0,
+  "blur": 154.3,
+  "text": 0.0,
+  "short": 854,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 34,
+  "key": "jewel:d6206884d96f40ea9fa47dd809ab790c",
+  "kind": "jewel",
+  "item_id": "d6206884d96f40ea9fa47dd809ab790c",
+  "asset_id": "b6f93b3c-7de3-5895-a5f5-5e086d0aec24",
+  "sha": "f1a9a37b5abefde6555fe145b67c4f568e9e8fc39eaa96aadb0d493731157c6f",
+  "title": "Lamp with a lampshade illuminated by sunlight.jpg",
+  "source": "wikimedia",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 68.2,
+  "blur": 97.8,
+  "text": 0.0,
+  "short": 3840,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 35,
+  "key": "jewel:7c6dea665878408ca6ab633d5662e3f7",
+  "kind": "jewel",
+  "item_id": "7c6dea665878408ca6ab633d5662e3f7",
+  "asset_id": "7e32ad57-767f-5cdd-8387-64daf59f12b8",
+  "sha": "0e70d6f4146ac9f3584049014a98600a946c9bf4f483d57ba31d53ba06678bc6",
+  "title": "A lamp rests beside books and dried flowers",
+  "source": "unsplash",
+  "group": "lamps",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 68.3,
+  "blur": 91.7,
+  "text": 0.0,
+  "short": 2000,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 36,
+  "key": "jewel:7799aafa59e448d2bb3769d2bef4bd3b",
+  "kind": "jewel",
+  "item_id": "7799aafa59e448d2bb3769d2bef4bd3b",
+  "asset_id": "14ffe46a-23af-50fe-8b60-d0687edf8a09",
+  "sha": "2802d81387e9fc1b71b791c487cf1a892da35a9dd1d407f80647ac08b9ca7f99",
+  "title": "greenery, plant, green, decor, growth, indoor plant, nature, concrete, gray plant, gray growth, gray plants",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 70.4,
+  "blur": 163.7,
+  "text": 0.0,
+  "short": 853,
+  "score": 19,
+  "dup": null
+ },
+ {
+  "tile": 37,
+  "key": "jewel:4e5658cd2024486e8be0390145f74483",
+  "kind": "jewel",
+  "item_id": "4e5658cd2024486e8be0390145f74483",
+  "asset_id": "00d479cd-bd3e-545a-b37b-7b85129f34a8",
+  "sha": "66f2e5b57422acfedd95be1e29834de3df81da5455e75385ae4dfeb9b4273d3f",
+  "title": "cactus, plant, nature, potted plant, flora, cactus, cactus, cactus, cactus, cactus, potted plant, potted plant, potted plant",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 70.5,
+  "blur": 176.6,
+  "text": 0.0,
+  "short": 820,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 38,
+  "key": "jewel:50703b2e855846e9bd0dfd5f671fe8f5",
+  "kind": "jewel",
+  "item_id": "50703b2e855846e9bd0dfd5f671fe8f5",
+  "asset_id": "a48fe928-be3c-5637-bf62-04e0748a7cf1",
+  "sha": "e51ad79390d4e63c67d8d63a3ce92d4bc10a78a790d8a23fe57c06b9c4d9f813",
+  "title": "a light bulb with several bulbs",
+  "source": "unsplash",
+  "group": "jhoomar",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 71.2,
+  "blur": 118.0,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 39,
+  "key": "jewel:970cd2fa19b547dc906a36374576012f",
+  "kind": "jewel",
+  "item_id": "970cd2fa19b547dc906a36374576012f",
+  "asset_id": "884422a8-17af-541c-900f-f267b90b7f33",
+  "sha": "8f40e6bce7971a0319c45c1370d8a7a6299e9923700b7a54f374acf5d59b2503",
+  "title": "A modern pendant light fixture with blue accents",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 71.8,
+  "blur": 118.8,
+  "text": 0.0,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 40,
+  "key": "jewel:e3b6cfb25d1d44bdb2598834afe58a0e",
+  "kind": "jewel",
+  "item_id": "e3b6cfb25d1d44bdb2598834afe58a0e",
+  "asset_id": "493a6b0d-9f65-5ceb-bd09-ad7dba417b47",
+  "sha": "67592976c5a9b803224c24fd0daf3e260bd623c635acf78fb714f17103b0af8c",
+  "title": "Two framed wall art pieces featuring beige fiber art and wooden accents on a white wall",
+  "source": "unsplash",
+  "group": "wall_art",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 71.9,
+  "blur": 122.8,
+  "text": 0.0,
+  "short": 2000,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 41,
+  "key": "jewel:d8e60825659b428fab17eeb83272d864",
+  "kind": "jewel",
+  "item_id": "d8e60825659b428fab17eeb83272d864",
+  "asset_id": "916a83f3-ef90-5e20-9369-815870c6a65b",
+  "sha": "dee5f56334cdb39aadab50be7458ccde36c73d21687981a125a6710ff6fa1f73",
+  "title": "a couple of shelves that have vases on them",
+  "source": "unsplash",
+  "group": "wall_shelves",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 72.3,
+  "blur": 128.6,
+  "text": 0.0013,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 42,
+  "key": "jewel:01bcde5846014642a1c08340a6e60a38",
+  "kind": "jewel",
+  "item_id": "01bcde5846014642a1c08340a6e60a38",
+  "asset_id": "720e08c8-fd0d-52cb-aaeb-58aa55ec8f62",
+  "sha": "db7a3543b1cf6909083bcb9c40fd83277d000819a49d272b1c7965b3575ec701",
+  "title": "flowers, petals, roses, candle, bloom, blossom, bouquet, bright, card, decoration, fire, leaf, nature, pink, plant, romance, spring, summer, valentine, vintage",
+  "source": "pixabay",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 73.2,
+  "blur": 189.5,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 43,
+  "key": "jewel:bfae7749884242979be7c6e611afce5b",
+  "kind": "jewel",
+  "item_id": "bfae7749884242979be7c6e611afce5b",
+  "asset_id": "880fd06b-aec2-5e7b-89a5-5f86f24dff90",
+  "sha": "78d233fa12b88e6ef2fc9cd12e17121a57e46917ac082e37c689d1a1f653bc21",
+  "title": "cactus, plant, nature, thorn, potted plant",
+  "source": "pixabay",
+  "group": "planters",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 73.3,
+  "blur": 187.9,
+  "text": 0.0,
+  "short": 864,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 44,
+  "key": "jewel:213a315c28ba476fba38b014c7364a06",
+  "kind": "jewel",
+  "item_id": "213a315c28ba476fba38b014c7364a06",
+  "asset_id": "b3a40f85-7909-52ec-a8cb-89522c6408ef",
+  "sha": "7ef53b7963757ba82013073ed7835cb3969dd350fcf9319fe582feabbaa66780",
+  "title": "lamps, lights, light bulbs, warm, soft",
+  "source": "pixabay",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 73.4,
+  "blur": 190.7,
+  "text": 0.0,
+  "short": 853,
+  "score": 17,
+  "dup": null
+ },
+ {
+  "tile": 45,
+  "key": "jewel:c5bdd581dcc14693a1418b1b9fc11dde",
+  "kind": "jewel",
+  "item_id": "c5bdd581dcc14693a1418b1b9fc11dde",
+  "asset_id": "13ad04da-2118-5028-9ad8-0dfcbc8b50c0",
+  "sha": "8acd303f67281a7c8ca7d04455c828d3703c34d3be1cf9a5f712f98458394a3a",
+  "title": "A woven rattan pendant light hanging above a modern staircase with glass railings",
+  "source": "unsplash",
+  "group": "pendant",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 73.5,
+  "blur": 129.8,
+  "text": 0.0,
+  "short": 1333,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 46,
+  "key": "jewel:c34e285121504159b4ec54978d8da92a",
+  "kind": "jewel",
+  "item_id": "c34e285121504159b4ec54978d8da92a",
+  "asset_id": "982a1e42-775b-59f6-b0ff-b4d59950faa8",
+  "sha": "bb1b608b5d81adedfaca60c84225c09a60716bc1f363a4c1705ba55ad0f2dd87",
+  "title": "wood-anemone, anemone-nemorosa, anemone, wildflower, spring-flower, blossom, white-flower, flower, bouquet, vase, ceramic-vase, botanical, floral, still-life, close-up, copy-space, negative-space, del",
+  "source": "pixabay",
+  "group": "vases",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 73.7,
+  "blur": 188.7,
+  "text": 0.0,
+  "short": 855,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 47,
+  "key": "jewel:6725378689644c10b71bd84156f1f178",
+  "kind": "jewel",
+  "item_id": "6725378689644c10b71bd84156f1f178",
+  "asset_id": "a32abcbd-45ea-58a6-b178-af05dbf95edb",
+  "sha": "b72599cf70ed7d0ac4e166ee8c705dd7b7300834f39fea66f40ab799b3210876",
+  "title": "a white chair and a white chair with a magazine rack on the floor",
+  "source": "unsplash",
+  "group": "baskets",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 74.6,
+  "blur": 138.7,
+  "text": 0.0003,
+  "short": 2000,
+  "score": 18,
+  "dup": null
+ },
+ {
+  "tile": 48,
+  "key": "jewel:07713a5ae7224688b499fa5210fa0343",
+  "kind": "jewel",
+  "item_id": "07713a5ae7224688b499fa5210fa0343",
+  "asset_id": "2f82ca49-38b1-5a8e-b0ed-2f2f8f5f4321",
+  "sha": "0fb4407e5d2ec89d18a2e6fbb5bee8c3e020e3f4406bfd4bfb6adb96cf2104df",
+  "title": "A couple of candles sitting on top of a table",
+  "source": "unsplash",
+  "group": "diyas",
+  "tabs": [
+   "home_jewels"
+  ],
+  "q": 75.3,
+  "blur": 142.0,
+  "text": 0.0,
+  "short": 1500,
+  "score": 18,
+  "dup": null
+ }
+]
