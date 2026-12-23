@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 
+import { ftin } from "@/src/format";
 import { api, errMsg, mediaUrl } from "@/src/api";
 import { AuthImage } from "@/src/AuthImage";
 import { fromYourFlat, MediaList, type MediaCard } from "@/src/MediaList";
@@ -45,7 +46,7 @@ export function YourHome({ f, flat }: { f: any; flat: any }) {
         {(flat?.rooms || []).filter((r: any) => r.scope !== "out").map((r: any, i: number) => (
           <View key={r.room_id} style={[s.room, r.scope === "deferred" && s.roomLater]} testID={`stage-room-${i}`}>
             <View style={s.row}><Text style={s.roomName}>{r.name}</Text>{r.scope === "deferred" && <Pill label="Later" tone="neutral" testID={`stage-room-later-${i}`} />}</View>
-            <Text style={s.muted}>{r.L} × {r.W} ft · {Math.round(r.L * r.W)} sq ft</Text>
+            <Text style={s.muted}>{ftin(r.L)} × {ftin(r.W)} · {Math.round(r.L * r.W)} sq ft</Text>
             {r.retained ? <Text style={s.muted}>Yours (retained): {r.retained}</Text> : null}
           </View>
         ))}
@@ -95,7 +96,7 @@ export function ChooseItems({ fid, unitId }: { fid: string; unitId?: string }) {
     <View style={{ gap: 16 }} testID="chapter-customise">
       {d.rooms.map((r: any) => (
         <View key={r.room_id} style={{ gap: 10 }} testID={`customise-room-${r.room_id}`}>
-          <Text style={s.title}>{r.name} <Text style={s.muted}>{r.L} × {r.W} ft</Text></Text>
+          <Text style={s.title}>{r.name} <Text style={s.muted}>{ftin(r.L)} × {ftin(r.W)}</Text></Text>
           {r.lines.map((l: any) => (
             <View key={l.key} style={[s.line, l.off && { opacity: 0.45 }]} testID={`customise-line-${l.key}`}>
               <AuthImage uri={mediaUrl(l.item?.hero_asset, "thumb")} style={s.thumb} alt={l.item?.title} />

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 
+import { ftin } from "@/src/format";
 import { abs, api, errMsg, mediaUrl, picUri } from "@/src/api";
 import { AuthImage } from "@/src/AuthImage";
 import { makeStyles } from "@/src/theme";
@@ -39,7 +40,7 @@ function StyleCard({ st, open, onOpen, vibe }: { st: any; open: boolean; onOpen:
       {open && st.rooms.map((r: any) => (
         <View key={r.room_id} style={s.tourRoom} testID={`tour-room-${r.room_id}`}>
           <AuthImage uri={r.picture ? picUri(r.picture, "card") : mediaUrl(r.cover?.products?.[0], "card")} style={s.roomPic} alt={r.name} />
-          <Text style={s.roomName}>{r.name} <Text style={s.muted}>{r.L} × {r.W} ft</Text></Text>
+          <Text style={s.roomName}>{r.name} <Text style={s.muted}>{ftin(r.L)} × {ftin(r.W)}</Text></Text>
           {r.retained ? <Text style={s.muted}>Yours (retained): {r.retained}</Text> : null}
           {(r.items || []).map((i: any) => <Text key={i.slot} style={s.item}>· {i.title} <Text style={s.muted}>({i.slot})</Text></Text>)}
         </View>

@@ -7,6 +7,7 @@ import { api, ApiError, errMsg, OFFLINE, upload } from "@/src/api";
 import { AuthImage } from "@/src/AuthImage";
 import { useAuth } from "@/src/auth";
 import { pickPhotos } from "@/src/files";
+import { FtIn } from "@/src/components/FtIn";
 import { ftin, join, today } from "@/src/format";
 import type { Home } from "@/src/profile/Home";
 import { Screen, TopBar } from "@/src/screen";
@@ -17,22 +18,6 @@ import type { LocalFile } from "@/src/utils/upload";
 
 type Size = { lf?: string; li?: string; wf?: string; wi?: string; hf?: string; hi?: string };
 type Photo = { local: LocalFile; id?: string };
-const num = (v: string) => v.replace(/[^\d]/g, "").slice(0, 3);
-
-function FtIn({ label, ft, inch, onFt, onIn, ids }: { label: string; ft?: string; inch?: string; onFt: (v: string) => void; onIn: (v: string) => void; ids: [string, string] }) {
-  const s = useStyles();
-  const { colors } = useTheme();
-  return (
-    <View style={s.ftin}>
-      <Text style={s.dim}>{label}</Text>
-      <TextInput testID={ids[0]} value={ft || ""} onChangeText={(v) => onFt(num(v))} keyboardType="number-pad" placeholder="ft" placeholderTextColor={colors.muted} style={s.box} accessibilityLabel={`${label} feet`} />
-      <Text style={s.unit}>′</Text>
-      <TextInput testID={ids[1]} value={inch || ""} onChangeText={(v) => onIn(num(v))} keyboardType="number-pad" placeholder="in" placeholderTextColor={colors.muted} style={s.box} accessibilityLabel={`${label} inches`} />
-      <Text style={s.unit}>″</Text>
-    </View>
-  );
-}
-
 // components/cus/ProfileSections.jsx MeasureForm → POST /cus/families/{fid}/measurements; photos via POST /cus/families/{fid}/docs (Object Storage)
 export default function Measure() {
   const s = useStyles();
@@ -49,7 +34,7 @@ export default function Measure() {
   useEffect(() => { api(`/cus/families/${id}/homes`).then((r) => { setHomes(r.homes); setUnit(r.homes[0]?.unit_id || ""); }).catch((e) => { setHomes([]); setErr(errMsg(e)); }); }, [id]);
   const h = homes?.find((x) => x.unit_id === unit);
   const leave = () => (router.canGoBack() ? router.back() : router.replace(`/families/${id}`));
-  const up = (rid: string, k: keyof Size, x: string) => setSizes((p) => ({ ...p, [rid]: { ...(p[rid] || {}), [k]: x } }));
+  const up2 = (rid: string, kf: keyof Size, f: string, ki: keyof Size, i: string) => setSizes((p) => ({ ...p, [rid]: { ...(p[rid] || {}), [kf]: f, [ki]: i } }));
 
   const sendPhoto = async (p: Photo): Promise<Photo> => (p.id ? p : { ...p, id: (await upload(`/cus/families/${id}/docs`, p.local, { category: "Photos" })).id });
   const addPhotos = async (src: "camera" | "gallery") => {
@@ -98,9 +83,9 @@ export default function Measure() {
             return (
               <Card key={`${unit}-${r.room_id}`} testID={`measure-room-${r.room_id}`}>
                 <View><Text style={s.room}>{r.name}</Text><Text style={s.plan}>plan {ftin(r.plan_L)} × {ftin(r.plan_W)}</Text></View>
-                <FtIn label="Length" ft={z.lf} inch={z.li} onFt={(x) => up(r.room_id, "lf", x)} onIn={(x) => up(r.room_id, "li", x)} ids={[`measure-${r.room_id}-lft`, `measure-${r.room_id}-lin`]} />
-                <FtIn label="Width" ft={z.wf} inch={z.wi} onFt={(x) => up(r.room_id, "wf", x)} onIn={(x) => up(r.room_id, "wi", x)} ids={[`measure-${r.room_id}-wft`, `measure-${r.room_id}-win`]} />
-                <FtIn label="Height" ft={z.hf} inch={z.hi} onFt={(x) => up(r.room_id, "hf", x)} onIn={(x) => up(r.room_id, "hi", x)} ids={[`measure-${r.room_id}-hft`, `measure-${r.room_id}-hin`]} />
+                <FtIn label="Length" ft={z.lf} inch={z.li} onChange={(f, i) => up2(r.room_id, "lf", f, "li", i)} ids={[`measure-${r.room_id}-lft`, `measure-${r.room_id}-lin`]} />
+                <FtIn label="Width" ft={z.wf} inch={z.wi} onChange={(f, i) => up2(r.room_id, "wf", f, "wi", i)} ids={[`measure-${r.room_id}-wft`, `measure-${r.room_id}-win`]} />
+                <FtIn label="Height" ft={z.hf} inch={z.hi} onChange={(f, i) => up2(r.room_id, "hf", f, "hi", i)} ids={[`measure-${r.room_id}-hft`, `measure-${r.room_id}-hin`]} />
                 <Text style={s.plan}>Height is optional</Text>
               </Card>
             );
@@ -134,10 +119,6 @@ const useStyles = makeStyles((c) => ({
   row2: { flexDirection: "row", gap: 10 },
   room: { fontFamily: F.serif, fontSize: 22, color: c.onSurface },
   plan: { fontFamily: F.sans, fontSize: 12, color: c.muted },
-  ftin: { flexDirection: "row", alignItems: "center", gap: 6 },
-  dim: { width: 64, fontFamily: F.semi, fontSize: 14, color: c.onSurfaceSecondary },
-  box: { width: 64, minHeight: 48, borderRadius: 12, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, textAlign: "center", fontFamily: F.semi, fontSize: 17, color: c.onSurface },
-  unit: { fontFamily: F.semi, fontSize: 16, color: c.muted, width: 12 },
   photos: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   photo: { width: 104, alignItems: "center", gap: 4 },
   photoImg: { width: 104, height: 80, borderRadius: 12, backgroundColor: c.surfaceTertiary },

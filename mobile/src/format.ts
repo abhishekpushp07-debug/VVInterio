@@ -15,6 +15,15 @@ export const ftin = (x?: number | null) => {
   return `${f || 0}′${i ? ` ${i}″` : ""}`;
 };
 
+// MEAS1 (lib/ftin.js + components/FtIn.jsx): typed boxes keep digits and one decimal point; inches of 12+ roll into feet on blur
+export const decimal = (v: string) => { const t = v.replace(/[^\d.]/g, ""); const i = t.indexOf("."); return (i < 0 ? t : `${t.slice(0, i + 1)}${t.slice(i + 1).replace(/\./g, "")}`).slice(0, 6); };
+export const rollIn = (ft: string | number | undefined, inch: string | number | undefined): [string, string] => {
+  const n = Number(inch) || 0;
+  if (n < 12) return [String(ft ?? ""), String(inch ?? "")];
+  const i = Math.round((n % 12) * 100) / 100;
+  return [String((Number(ft) || 0) + Math.floor(n / 12)), i ? String(i) : ""];
+};
+
 export const inr = (p?: number | null) => {
   const n = Math.round(p || 0);
   const neg = n < 0;
