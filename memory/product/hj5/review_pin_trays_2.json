@@ -1,0 +1,88 @@
+[
+ {
+  "tile": 1,
+  "item_id": "7d667fc45e3d4d8dbf13586f8ea69a70",
+  "pin": "1003106517041425385",
+  "link": "https://www.pinterest.com/pin/1003106517041425385/",
+  "board": "VV \u00b7 Trays",
+  "category": "trays",
+  "status": "rejected",
+  "reason": "beauty",
+  "fit": 8,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Dining"
+  ]
+ },
+ {
+  "tile": 2,
+  "item_id": "7fa26b0473884ff5a370c06c7e5507ea",
+  "pin": "1003106517041423723",
+  "link": "https://www.pinterest.com/pin/1003106517041423723/",
+  "board": "VV \u00b7 Trays",
+  "category": "trays",
+  "status": "rejected",
+  "reason": "mockup",
+  "fit": 8,
+  "beauty": 8,
+  "suggested_rooms": [
+   "Master bedroom",
+   "Bedroom 2",
+   "Living room",
+   "Dining"
+  ]
+ },
+ {
+  "tile": 3,
+  "item_id": "04c33ea2478e4fdd91bc6a04fae0cabd",
+  "pin": "1003106517041423701",
+  "link": "https://www.pinterest.com/pin/1003106517041423701/",
+  "board": "VV \u00b7 Trays",
+  "category": "trays",
+  "status": "rejected",
+  "reason": "people",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Bedroom 2",
+   "Study",
+   "Dining"
+  ]
+ },
+ {
+  "tile": 4,
+  "item_id": "b626f9134d1c4e288419e704b696c18c",
+  "pin": "1003106517041423116",
+  "link": "https://www.pinterest.com/pin/1003106517041423116/",
+  "board": "VV \u00b7 Trays",
+  "category": "trays",
+  "status": "rejected",
+  "reason": "people",
+  "fit": 9,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Dining"
+  ]
+ },
+ {
+  "tile": 5,
+  "item_id": "5b2fe2595b824366ae749a5e95580baa",
+  "pin": "1003106517041410983",
+  "link": "https://www.pinterest.com/pin/1003106517041410983/",
+  "board": "VV \u00b7 Trays",
+  "category": "trays",
+  "status": "rejected",
+  "reason": "food",
+  "fit": 8,
+  "beauty": 8,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Dining"
+  ]
+ }
+]

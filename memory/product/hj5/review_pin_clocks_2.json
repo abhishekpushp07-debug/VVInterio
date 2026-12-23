@@ -1,0 +1,375 @@
+[
+ {
+  "tile": 1,
+  "item_id": "da4b31c41ab94cd6b9b3818643577128",
+  "pin": "1003106517041410871",
+  "link": "https://www.pinterest.com/pin/1003106517041410871/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "ready",
+  "reason": null,
+  "fit": 8,
+  "beauty": 8,
+  "suggested_rooms": [
+   "Living room",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 2,
+  "item_id": "4021618144a6479ba2cec44e513f66bc",
+  "pin": "1003106517041410865",
+  "link": "https://www.pinterest.com/pin/1003106517041410865/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "ready",
+  "reason": null,
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 3,
+  "item_id": "a1b9ad63a9ed44d28886d6d68aeb3e45",
+  "pin": "1003106517041439629",
+  "link": "https://www.pinterest.com/pin/1003106517041439629/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "wrong_category",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Bedroom 2",
+   "Study",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 4,
+  "item_id": "496ebc4cc6944d04b94d087f8c462924",
+  "pin": "1003106517041437795",
+  "link": "https://www.pinterest.com/pin/1003106517041437795/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "wrong_category",
+  "fit": 7,
+  "beauty": 8,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 5,
+  "item_id": "54bce4ca03794be19ebeefdc4e6165ca",
+  "pin": "1003106517041437794",
+  "link": "https://www.pinterest.com/pin/1003106517041437794/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "wrong_category",
+  "fit": 7,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Study",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 6,
+  "item_id": "ccebc50629a04f19ae4084ad9ab8d3f9",
+  "pin": "1003106517041436581",
+  "link": "https://www.pinterest.com/pin/1003106517041436581/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "wrong_category",
+  "fit": 7,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 7,
+  "item_id": "0bcadb0377bd4c6e8238610c120b2a71",
+  "pin": "1003106517041436579",
+  "link": "https://www.pinterest.com/pin/1003106517041436579/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "wrong_category",
+  "fit": 7,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Study",
+   "Master bedroom",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 8,
+  "item_id": "bb302c95f16b43ad83ee46ca30523844",
+  "pin": "1003106517041436576",
+  "link": "https://www.pinterest.com/pin/1003106517041436576/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "wrong_category",
+  "fit": 7,
+  "beauty": 8,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Study",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 9,
+  "item_id": "abc0f1ff33634a72a3a7238e698a77a1",
+  "pin": "1003106517041436574",
+  "link": "https://www.pinterest.com/pin/1003106517041436574/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "wrong_category",
+  "fit": 7,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Study",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 10,
+  "item_id": "357602105f494fac88d4555fb6df3f8e",
+  "pin": "1003106517041434091",
+  "link": "https://www.pinterest.com/pin/1003106517041434091/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "cgi",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 11,
+  "item_id": "e8f1f2863a1a499a89200e27bab23f46",
+  "pin": "1003106517041432941",
+  "link": "https://www.pinterest.com/pin/1003106517041432941/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "cgi",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 12,
+  "item_id": "814222a519fc451bae263edea0d6d99a",
+  "pin": "1003106517041430247",
+  "link": "https://www.pinterest.com/pin/1003106517041430247/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "mockup",
+  "fit": 7,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Study",
+   "Bedroom 2",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 13,
+  "item_id": "de3e5b6e299249d480d96e7e73580500",
+  "pin": "1003106517041428553",
+  "link": "https://www.pinterest.com/pin/1003106517041428553/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "beauty",
+  "fit": 8,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 14,
+  "item_id": "d4561d489b8c45779c5267f43be6c33a",
+  "pin": "1003106517041427069",
+  "link": "https://www.pinterest.com/pin/1003106517041427069/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "beauty",
+  "fit": 7,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Study",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 15,
+  "item_id": "207aeda4a8af46dd8a4c63a7a2ec748d",
+  "pin": "1003106517041423669",
+  "link": "https://www.pinterest.com/pin/1003106517041423669/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "cgi",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Study",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 16,
+  "item_id": "ff99bd6fa38b483e9a68f5c86bd3370e",
+  "pin": "1003106517041423657",
+  "link": "https://www.pinterest.com/pin/1003106517041423657/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "cgi",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Study",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 17,
+  "item_id": "a13b129316bd4417bc0b5b0f801d8ace",
+  "pin": "1003106517041423641",
+  "link": "https://www.pinterest.com/pin/1003106517041423641/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "cgi",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Study",
+   "Kitchen"
+  ]
+ },
+ {
+  "tile": 18,
+  "item_id": "951fb838271548c9b8ff24ee0865b2d6",
+  "pin": "1003106517041423244",
+  "link": "https://www.pinterest.com/pin/1003106517041423244/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "cgi",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 19,
+  "item_id": "ee05c2e214704253bcf91332d4d999b8",
+  "pin": "1003106517041410878",
+  "link": "https://www.pinterest.com/pin/1003106517041410878/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "beauty",
+  "fit": 7,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 20,
+  "item_id": "acf565c4ea904eb381b0d7d67bd80dda",
+  "pin": "1003106517041410861",
+  "link": "https://www.pinterest.com/pin/1003106517041410861/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "cgi",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Kitchen",
+   "Study"
+  ]
+ },
+ {
+  "tile": 21,
+  "item_id": "bca897af7ebb4e0888897f168efbb6f4",
+  "pin": "1003106517041410857",
+  "link": "https://www.pinterest.com/pin/1003106517041410857/",
+  "board": "VV \u00b7 Clocks",
+  "category": "clocks",
+  "status": "rejected",
+  "reason": "cgi",
+  "fit": 8,
+  "beauty": 8,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Kitchen",
+   "Study"
+  ]
+ }
+]

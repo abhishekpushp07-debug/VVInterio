@@ -1,0 +1,168 @@
+[
+ {
+  "tile": 1,
+  "item_id": "a3cd6891af6f422c879f8cadff10b5f2",
+  "pin": "1003106517041430488",
+  "link": "https://www.pinterest.com/pin/1003106517041430488/",
+  "board": "VV \u00b7 Wall Art",
+  "category": "wall_art",
+  "status": "rejected",
+  "reason": "beauty",
+  "fit": 8,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Bedroom 2",
+   "Dining"
+  ]
+ },
+ {
+  "tile": 2,
+  "item_id": "e115d0dca7c3460191fa1dd87da9ba1f",
+  "pin": "1003106517041430478",
+  "link": "https://www.pinterest.com/pin/1003106517041430478/",
+  "board": "VV \u00b7 Wall Art",
+  "category": "wall_art",
+  "status": "rejected",
+  "reason": "people",
+  "fit": 8,
+  "beauty": 8,
+  "suggested_rooms": [
+   "Living room",
+   "Study",
+   "Bedroom 2",
+   "Dining",
+   "Master bedroom"
+  ]
+ },
+ {
+  "tile": 3,
+  "item_id": "19372e0dd3f94c61a3df0f298f0e549b",
+  "pin": "1003106517041428857",
+  "link": "https://www.pinterest.com/pin/1003106517041428857/",
+  "board": "VV \u00b7 Wall Art",
+  "category": "wall_art",
+  "status": "rejected",
+  "reason": "beauty",
+  "fit": 7,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Bedroom 2",
+   "Study",
+   "Dining"
+  ]
+ },
+ {
+  "tile": 4,
+  "item_id": "bdfc3485ed184091a5780a63d3835b3e",
+  "pin": "1003106517041428839",
+  "link": "https://www.pinterest.com/pin/1003106517041428839/",
+  "board": "VV \u00b7 Wall Art",
+  "category": "wall_art",
+  "status": "rejected",
+  "reason": "mockup",
+  "fit": 8,
+  "beauty": 8,
+  "suggested_rooms": [
+   "Living room",
+   "Study",
+   "Bedroom 2",
+   "Dining",
+   "Master bedroom"
+  ]
+ },
+ {
+  "tile": 5,
+  "item_id": "e6e4d67240ff448aa8137a89532c774f",
+  "pin": "1003106517041427229",
+  "link": "https://www.pinterest.com/pin/1003106517041427229/",
+  "board": "VV \u00b7 Wall Art",
+  "category": "wall_art",
+  "status": "rejected",
+  "reason": "people",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Bedroom 2",
+   "Dining"
+  ]
+ },
+ {
+  "tile": 6,
+  "item_id": "fc01caa0da3441de86f8514b5d369094",
+  "pin": "1003106517041427201",
+  "link": "https://www.pinterest.com/pin/1003106517041427201/",
+  "board": "VV \u00b7 Wall Art",
+  "category": "wall_art",
+  "status": "rejected",
+  "reason": "people",
+  "fit": 7,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Bedroom 2",
+   "Study",
+   "Dining",
+   "Master bedroom"
+  ]
+ },
+ {
+  "tile": 7,
+  "item_id": "ac01cf9e07c54741af67b71e8946006d",
+  "pin": "1003106517041421829",
+  "link": "https://www.pinterest.com/pin/1003106517041421829/",
+  "board": "VV \u00b7 Wall Art",
+  "category": "wall_art",
+  "status": "rejected",
+  "reason": "food",
+  "fit": 8,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Study",
+   "Bedroom 2",
+   "Dining",
+   "Master bedroom"
+  ]
+ },
+ {
+  "tile": 8,
+  "item_id": "324dc6d0e1904cb5ac3f140f4799898e",
+  "pin": "1003106517041421813",
+  "link": "https://www.pinterest.com/pin/1003106517041421813/",
+  "board": "VV \u00b7 Wall Art",
+  "category": "wall_art",
+  "status": "rejected",
+  "reason": "mockup",
+  "fit": 9,
+  "beauty": 9,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Bedroom 2",
+   "Dining"
+  ]
+ },
+ {
+  "tile": 9,
+  "item_id": "6af6ec122afa489f989f09a4b4377916",
+  "pin": "1003106517041411163",
+  "link": "https://www.pinterest.com/pin/1003106517041411163/",
+  "board": "VV \u00b7 Wall Art",
+  "category": "wall_art",
+  "status": "rejected",
+  "reason": "mockup",
+  "fit": 7,
+  "beauty": 7,
+  "suggested_rooms": [
+   "Living room",
+   "Master bedroom",
+   "Dining"
+  ]
+ }
+]

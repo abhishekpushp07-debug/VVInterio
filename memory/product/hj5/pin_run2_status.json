@@ -1,0 +1,260 @@
+{
+ "new": 984,
+ "duplicate": 30,
+ "small": 166,
+ "boards": [
+  {
+   "id": "1003106585693513145",
+   "name": "VV \u00b7 Brass Urli",
+   "category": "brass_urli",
+   "new": 110,
+   "duplicate": 4,
+   "small": 19,
+   "run": {
+    "id": "pin-77c0e3f6",
+    "kind": "hj5_pinterest",
+    "state": "done",
+    "queued": 110,
+    "board": "VV \u00b7 Brass Urli",
+    "by": "CEO sheet 2+ (script)",
+    "at": "2026-12-23T09:16:34.623652+00:00",
+    "fetch": 0,
+    "ready": 31,
+    "rejected": 79,
+    "at_end": "2026-12-23T09:19:26.880180+00:00",
+    "spent_inr": 5.25,
+    "stopped": null
+   },
+   "sheets": [
+    "review_pin_brass_urli_1",
+    "review_pin_brass_urli_2"
+   ],
+   "on_sheets": 61
+  },
+  {
+   "id": "1003106585693513146",
+   "name": "VV \u00b7 Candles",
+   "category": "candles",
+   "new": 117,
+   "duplicate": 3,
+   "small": 10,
+   "run": {
+    "id": "pin-43a02f2a",
+    "kind": "hj5_pinterest",
+    "state": "done",
+    "queued": 117,
+    "board": "VV \u00b7 Candles",
+    "by": "CEO sheet 2+ (script)",
+    "at": "2026-12-23T09:19:35.472503+00:00",
+    "fetch": 0,
+    "ready": 54,
+    "rejected": 63,
+    "at_end": "2026-12-23T09:23:16.700589+00:00",
+    "spent_inr": 9.67,
+    "stopped": null
+   },
+   "sheets": [
+    "review_pin_candles_1",
+    "review_pin_candles_2"
+   ],
+   "on_sheets": 77
+  },
+  {
+   "id": "1003106585693513142",
+   "name": "VV \u00b7 Clocks",
+   "category": "clocks",
+   "new": 108,
+   "duplicate": 3,
+   "small": 17,
+   "run": {
+    "id": "pin-3ccabccb",
+    "kind": "hj5_pinterest",
+    "state": "done",
+    "queued": 108,
+    "board": "VV \u00b7 Clocks",
+    "by": "CEO sheet 2+ (script)",
+    "at": "2026-12-23T09:23:27.607967+00:00",
+    "fetch": 0,
+    "ready": 50,
+    "rejected": 58,
+    "at_end": "2026-12-23T09:27:07.125322+00:00",
+    "spent_inr": 14.04,
+    "stopped": null
+   },
+   "sheets": [
+    "review_pin_clocks_1",
+    "review_pin_clocks_2"
+   ],
+   "on_sheets": 78
+  },
+  {
+   "id": "1003106585693513137",
+   "name": "VV \u00b7 Lamps",
+   "category": "lamps",
+   "new": 108,
+   "duplicate": 4,
+   "small": 20,
+   "run": {
+    "id": "pin-0ba1d915",
+    "kind": "hj5_pinterest",
+    "state": "done",
+    "queued": 108,
+    "board": "VV \u00b7 Lamps",
+    "by": "CEO sheet 2+ (script)",
+    "at": "2026-12-23T09:27:20.409221+00:00",
+    "fetch": 0,
+    "ready": 61,
+    "rejected": 47,
+    "at_end": "2026-12-23T09:31:12.287137+00:00",
+    "spent_inr": 18.37,
+    "stopped": null
+   },
+   "sheets": [
+    "review_pin_lamps_1",
+    "review_pin_lamps_2"
+   ],
+   "on_sheets": 79
+  },
+  {
+   "id": "1003106585693513140",
+   "name": "VV \u00b7 Mirrors",
+   "category": "mirrors",
+   "new": 104,
+   "duplicate": 5,
+   "small": 23,
+   "run": {
+    "id": "pin-53c31ed6",
+    "kind": "hj5_pinterest",
+    "state": "done",
+    "queued": 104,
+    "board": "VV \u00b7 Mirrors",
+    "by": "CEO sheet 2+ (script)",
+    "at": "2026-12-23T09:31:26.098570+00:00",
+    "fetch": 0,
+    "ready": 61,
+    "rejected": 43,
+    "at_end": "2026-12-23T09:35:02.316189+00:00",
+    "spent_inr": 22.6,
+    "stopped": null
+   },
+   "sheets": [
+    "review_pin_mirrors_1",
+    "review_pin_mirrors_2"
+   ],
+   "on_sheets": 70
+  },
+  {
+   "id": "1003106585693513147",
+   "name": "VV \u00b7 Sculptures",
+   "category": "sculptures",
+   "new": 111,
+   "duplicate": 3,
+   "small": 17,
+   "run": {
+    "id": "pin-75f5594d",
+    "kind": "hj5_pinterest",
+    "state": "done",
+    "queued": 111,
+    "board": "VV \u00b7 Sculptures",
+    "by": "CEO sheet 2+ (script)",
+    "at": "2026-12-23T09:35:22.439404+00:00",
+    "fetch": 0,
+    "ready": 33,
+    "rejected": 78,
+    "at_end": "2026-12-23T09:38:09.682577+00:00",
+    "spent_inr": 25.85,
+    "stopped": null
+   },
+   "sheets": [
+    "review_pin_sculptures_1",
+    "review_pin_sculptures_2"
+   ],
+   "on_sheets": 57
+  },
+  {
+   "id": "1003106585693513143",
+   "name": "VV \u00b7 Trays",
+   "category": "trays",
+   "new": 111,
+   "duplicate": 2,
+   "small": 17,
+   "run": {
+    "id": "pin-e8a950c2",
+    "kind": "hj5_pinterest",
+    "state": "done",
+    "queued": 111,
+    "board": "VV \u00b7 Trays",
+    "by": "CEO sheet 2+ (script)",
+    "at": "2026-12-23T09:38:19.546484+00:00",
+    "fetch": 0,
+    "ready": 46,
+    "rejected": 65,
+    "at_end": "2026-12-23T09:41:55.196414+00:00",
+    "spent_inr": 30.27,
+    "stopped": null
+   },
+   "sheets": [
+    "review_pin_trays_1",
+    "review_pin_trays_2"
+   ],
+   "on_sheets": 58
+  },
+  {
+   "id": "1003106585693513138",
+   "name": "VV \u00b7 Vases",
+   "category": "vases",
+   "new": 107,
+   "duplicate": 3,
+   "small": 22,
+   "run": {
+    "id": "pin-746af3a5",
+    "kind": "hj5_pinterest",
+    "state": "done",
+    "queued": 107,
+    "board": "VV \u00b7 Vases",
+    "by": "CEO sheet 2+ (script)",
+    "at": "2026-12-23T09:42:05.742217+00:00",
+    "fetch": 0,
+    "ready": 65,
+    "rejected": 42,
+    "at_end": "2026-12-23T09:45:46.144369+00:00",
+    "spent_inr": 34.46,
+    "stopped": null
+   },
+   "sheets": [
+    "review_pin_vases_1",
+    "review_pin_vases_2"
+   ],
+   "on_sheets": 70
+  },
+  {
+   "id": "1003106585693513141",
+   "name": "VV \u00b7 Wall Art",
+   "category": "wall_art",
+   "new": 108,
+   "duplicate": 3,
+   "small": 21,
+   "run": {
+    "id": "pin-a3c0fccd",
+    "kind": "hj5_pinterest",
+    "state": "done",
+    "queued": 108,
+    "board": "VV \u00b7 Wall Art",
+    "by": "CEO sheet 2+ (script)",
+    "at": "2026-12-23T09:45:57.747943+00:00",
+    "fetch": 0,
+    "ready": 41,
+    "rejected": 67,
+    "at_end": "2026-12-23T09:49:15.276313+00:00",
+    "spent_inr": 38.55,
+    "stopped": null
+   },
+   "sheets": [
+    "review_pin_wall_art_1",
+    "review_pin_wall_art_2"
+   ],
+   "on_sheets": 65
+  }
+ ],
+ "done": true
+}

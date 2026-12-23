@@ -42,6 +42,7 @@ async def spent5():
 
 
 LET5 = re.compile(r"\b(hotels?|close-?ups?)\b", re.I)
+PIN_OK = re.compile(r"\b(abstract|buddha|ganesh|god|goddess|statue|idol)\b", re.I)
 
 
 def item_word(key, text):
@@ -86,6 +87,8 @@ def gate(row, img, title, known_sha, known_ph, sha, ph):
     if not 0.5 <= ow / oh <= 2.0:
         return "prefilter"
     t5 = LET5.sub(" ", title)  # CTO: "hotel" and "closeup" no longer reject in HJ5 (the premium check is the guard)
+    if pin:
+        t5 = PIN_OK.sub(" ", t5)  # CEO: deity gate off for Pinterest; these title words no longer block a pin (free sources keep the full list)
     food = hj1.FOOD.search(t5) and not item_word(row.get("hj_category"), t5)  # food words pass when the item itself (tray, bowl…) is tagged
     if hj1.BAD_WORDS.search(t5) or BAD5.search(t5) or food:
         return "prefilter"
