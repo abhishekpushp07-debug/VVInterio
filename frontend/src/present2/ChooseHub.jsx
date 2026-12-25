@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { CheckCircle2, Download, History } from "lucide-react";
-import { api, errMsg, errWithRef } from "../lib/api";
+import { api, errWithRef } from "../lib/api";
 import { src } from "./cards/Card";
 import { SafeImg } from "../components/SafeImg";
 
@@ -21,7 +21,7 @@ export const hubChanged = () => window.dispatchEvent(new Event(HUB_EVENT));
 
 export function useHub(sid) {
   const [d, setD] = useState(null);
-  const load = useCallback(() => api.get(`/card1/${sid}/hub`).then((r) => setD(r.data)).catch((e) => setD({ error: errMsg(e) })), [sid]);
+  const load = useCallback(() => api.get(`/card1/${sid}/hub`).then((r) => setD(r.data)).catch((e) => setD({ error: errWithRef(e, "Couldn't load Confirm") })), [sid]);  // CONF2: 502/504 without a Ref still says what to do
   useEffect(() => { load(); const on = () => load(); window.addEventListener(HUB_EVENT, on); return () => window.removeEventListener(HUB_EVENT, on); }, [load]);
   return { d, setD, load };
 }
@@ -40,7 +40,7 @@ export async function confirmNow(sid) {  // MEET3: Heart Confirm and Summary's F
 }
 
 // CONF2: ONE confirm control for Heart (header + bottom) and Summary — never hidden, never silently disabled
-export function ConfirmControl({ sid, hub, load, onConfirmed, size = "md", testid }) {
+export function ConfirmControl({ sid, hub, load, onConfirmed, onLinkFlat, size = "md", testid }) {
   const [sheet, setSheet] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
@@ -55,9 +55,10 @@ export function ConfirmControl({ sid, hub, load, onConfirmed, size = "md", testi
   };
   const wrap = (kids) => <div className={`flex flex-wrap items-center gap-3 ${big ? "justify-center" : ""}`} data-testid={`${testid}-row`}>{kids}</div>;
   if (!hub) return wrap(<button type="button" disabled className={btn} data-testid={testid}>Checking…</button>);
-  if (hub.error) return wrap(<>{line(`Couldn't load Confirm — ${hub.error}`, "text-[#A2384B]")}<button type="button" onClick={() => load?.()} className={btn} data-testid={`${testid}-retry`}>Retry</button></>);
+  if (hub.error) return wrap(<>{line(hub.error.startsWith("Couldn't load Confirm") ? hub.error : `Couldn't load Confirm — ${hub.error}`, "text-[#A2384B]")}<button type="button" onClick={() => load?.()} className={btn} data-testid={`${testid}-retry`}>Retry</button></>);
   if (hub.no_flat) return wrap(<>{line(hub.reason || "Link the family's flat to this meeting to confirm")}
-    <a href={hub.family_id ? `/families/${hub.family_id}` : "/families"} className={`${btn} inline-flex items-center`} data-testid={`${testid}-link-flat`}>Link flat</a></>);
+    {onLinkFlat ? <button type="button" onClick={onLinkFlat} className={btn} data-testid={`${testid}-link-flat`}>Bring the flat</button>
+      : <a href={hub.family_id ? `/families/${hub.family_id}` : "/families"} className={`${btn} inline-flex items-center`} data-testid={`${testid}-link-flat`}>Link flat</a>}</>);
   const done = hub.version && !hub.version.changed;
   return wrap(<>
     <button type="button" onClick={() => setSheet(true)} disabled={busy || done} className={`${btn} ${done || !big ? "" : "meet3-glow"}`} data-testid={testid}>
@@ -66,6 +67,18 @@ export function ConfirmControl({ sid, hub, load, onConfirmed, size = "md", testi
     {msg?.ok && line(msg.ok, "text-[#1E5B2E]")}
     {msg?.err && <>{line(msg.err, "text-[#A2384B]")}<button type="button" onClick={go} className="min-h-[44px] rounded-full border border-ink/25 px-4 text-sm font-semibold" data-testid={`${testid}-retry`}>Retry</button></>}
     {sheet && <ConfirmSheet d={hub} busy={busy} onConfirm={go} onClose={() => setSheet(false)} />}</>);
+}
+
+// CONF2: a meeting with no flat — Confirm still shows the plain reason and the in-meeting "Bring the flat" action
+export function NoFlatConfirm({ sid, chapter }) {
+  const { d, setD, load } = useHub(sid);
+  const bring = () => { const g = document.getElementById("link-flat-gate"); g?.scrollIntoView({ block: "center" }); g?.querySelector("button, [role=switch], input")?.focus(); };
+  const one = (testid, size) => <ConfirmControl sid={sid} hub={d} load={load} onConfirmed={setD} onLinkFlat={bring} size={size} testid={testid} />;
+  return <div className="space-y-5" data-testid="no-flat-confirm">
+    {one(chapter === "review" ? "summary-final-confirm" : "hub-confirm")}
+    <p className="text-sm text-ink/60" data-testid="no-flat-hearts">No hearts saved yet — hearts are kept with the flat, so bring the flat first and then tap ♥ on anything they love.</p>
+    {chapter === "customise" && one("hub-confirm-bottom", "lg")}
+  </div>;
 }
 
 export function FinalConfirm({ sid }) {

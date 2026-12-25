@@ -21,7 +21,7 @@ import { DreamPanel } from "../../present2/dream/DreamPanel";
 import BookChapter from "../book1/BookChapter";
 import { HeartHub, HeartTabs } from "../../present2/HeartHub";
 import { OlderVersion, VvSummary } from "../../present2/VvSummary";
-import { usePdfOn } from "../../present2/ChooseHub";
+import { NoFlatConfirm, usePdfOn } from "../../present2/ChooseHub";
 import { YourChoices } from "../../present2/BookDraft";
 import { useAuth } from "../../lib/auth";
 import YourFlat, { LinkFlat } from "./YourFlat";
@@ -92,7 +92,7 @@ export default function Present({ vv } = {}) {
   const patch = async (body) => { if (body.chapter) { live.current = body.chapter; setS((x) => ({ ...x, chapter: body.chapter, ...(body.sub !== undefined && { sub: body.sub }), ...(body.focus && { focus: body.focus }) })); } try {  // HRT1: sub + focus open with the chapter (deep links)  // REL1: the chapter opens at once; the PATCH confirms
     const d = (await api.patch(`/present/${sid}`, body)).data; if (!body.chapter || d.chapter === live.current) live.current = null; setS(d); } catch (e) { live.current = null; toast.error(errMsg(e)); } };
   if (!s || !f || film === undefined) return <div className="flex min-h-screen items-center justify-center"><div className="pearl h-16 w-16 animate-pulse rounded-full" /></div>;
-  const flat = f.flats.find((x) => x.unit_id === s.unit_id) || f.flats[0];
+  const flat = f.flats.find((x) => x.unit_id === s.unit_id) || f.flats[0] || (s.unit_id ? { unit_id: s.unit_id, rooms: [] } : null);  // CONF2: a meeting linked to a flat the family record doesn't list (VV / imported) still gets Heart + Summary
   const typed = flat?.flat_type ? flat : null;  // VV flats have no flat type: Choose items / Summary show the picks, never an error
   const untyped = flat && !flat.flat_type;
   const reloadAll = () => { loadFam(f.id); api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); };
@@ -128,7 +128,8 @@ export default function Present({ vv } = {}) {
       {!flat && ["customise", "moodboards", "review"].includes(s.chapter) && <main className="mx-auto mt-10 max-w-2xl space-y-4" data-testid={`chapter-${s.chapter}-no-flat`}>
         <h1 className="font-serif text-5xl text-ink">{CHAPTERS.find((c) => c.key === s.chapter)?.title}</h1>
         <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>
-        <LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></main>}
+        <div id="link-flat-gate"><LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></div>
+        {s.chapter !== "moodboards" && <NoFlatConfirm sid={sid} chapter={s.chapter} />}</main>}
       {s.chapter === "jewels" && <JewelStore sid={sid} patch={patch} initRoom={s.focus?.jewel_room} onFocus={focus} />}
       {untyped && s.chapter === "customise" && <HeartHub sid={sid} patch={patch} onRoom={heartRoom} />}
       {typed && s.chapter === "customise" && <HeartTabs tab={s.sub === "items" ? "items" : "hub"} onTab={(k) => patch({ sub: k })} />}
@@ -137,7 +138,7 @@ export default function Present({ vv } = {}) {
       {typed && s.chapter === "moodboards" && <main className="mt-8"><ColoursChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} /></main>}
       {untyped && s.chapter === "review" && <VvSummary sid={sid} onPage={bookFocus} onDraftPage={(n) => (n ? focus({ book_page: n, book_draft: true }) : focus(null))} fid={f.id} unitId={flat?.unit_id} family={f.family?.name} fallback={<Untyped sid={sid} k="summary" />} />}
       {typed && s.chapter === "review" && <main className="mt-8"><OlderVersion sid={sid} onPage={bookFocus} /><PicksStrip sid={sid} testid="p3-picks-summary" /><div className="mt-8"><YourChoices sid={sid} /></div>{pdfOn && <BookChapter fid={f.id} unitId={flat?.unit_id} onPage={bookFocus} listProps={{ showPrices: s.show_prices, isOwner: ["Owner", "Estimator"].includes(user?.role) }} />}</main>}
-      {s.chapter === "review" && sid && <div className="mx-auto mt-10 max-w-[1180px] space-y-6"><DreamPanel sid={sid} /><SummaryNotes sid={sid} /></div>}
+      {s.chapter === "review" && sid && flat && <div className="mx-auto mt-10 max-w-[1180px] space-y-6"><DreamPanel sid={sid} /><SummaryNotes sid={sid} /></div>}
       {s.chapter === "flat" && <main className="mt-8"><HomeDetails sid={sid} s={s} patch={patch} onWalk={setP2Walk} /><YourFlat hideWalk={p2Walk} f={f} flat={flat} sid={sid} setF={(x) => x?.flats && setF(x)} reload={reloadAll} focus={focus} /></main>}
       {!["indesign", "inspiration", "jewels", "customise", "moodboards", "review", "flat"].includes(s.chapter) && wrapWelcome(<main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
         <section className="min-w-0"><Stage s={state} onPlay={() => { if (film) { api.post(`/films/${film.id}/play`); focus({ welcome_playing: true }); } }} /></section>

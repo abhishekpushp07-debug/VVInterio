@@ -112,3 +112,16 @@ def test_older_family_customise_change_enables_confirm_again(o, fx):
     r = o.patch(f"/families/{f['family']}/selection", json={"unit_id": f["unit"], "version": cus.get("version"), "op": "custom_add", "room_id": f["living"], "value": "uitest CONF2 custom shelf"})
     assert r.status_code == 200, r.text
     assert o.get(f"/card1/{sid}/hub").json()["version"]["changed"] is True  # an InDesign change after Confirm → Confirm v(N+1)
+
+
+def test_keep_off_after_confirm_enables_confirm_again(o, fx):
+    sid, living = fx["vv"]["session"], fx["vv"]["living"]
+    n = o.post(f"/card1/{sid}/confirm", json={"anyway": True}).json()["version"]["n"]
+    assert o.get(f"/card1/{sid}/hub").json()["version"]["changed"] is False
+    rug = {"room_id": living, "category": "rug", "item_ref": "board:USEL1C2:2"}
+    assert o.post(f"/roomplan/{sid}/tick", json=rug).status_code == 200  # Keep the rug ON again
+    assert o.get(f"/card1/{sid}/hub").json()["version"]["changed"] is True
+    assert o.post(f"/card1/{sid}/confirm", json={"anyway": True}).json()["version"]["n"] == n + 1
+    assert o.post(f"/roomplan/{sid}/skip", json=rug).status_code == 200  # Keep OFF after Confirm
+    d = o.get(f"/card1/{sid}/hub").json()["version"]
+    assert d["changed"] is True and d["n"] == n + 1  # → Confirm · version n+2
