@@ -39,20 +39,38 @@ export async function confirmNow(sid) {  // MEET3: Heart Confirm and Summary's F
   return r;
 }
 
-export function FinalConfirm({ sid }) {
-  const { d, setD } = useHub(sid);
+// CONF2: ONE confirm control for Heart (header + bottom) and Summary — never hidden, never silently disabled
+export function ConfirmControl({ sid, hub, load, onConfirmed, size = "md", testid }) {
   const [sheet, setSheet] = useState(false);
   const [busy, setBusy] = useState(false);
-  if (!d || d.error || d.no_flat) return null;
-  const done = d.version && !d.version.changed;
+  const [msg, setMsg] = useState(null);
+  const big = size === "lg";
+  const btn = `${big ? "min-h-[56px] px-9 text-base" : "min-h-[44px] px-5 text-sm"} rounded-full bg-ink font-semibold text-white transition-opacity disabled:opacity-50`;
+  const line = (t, tone = "text-ink/60") => <span className={`text-sm ${tone}`} role="status" data-testid={`${testid}-status`}>{t}</span>;  // testids: <testid> = the button
   const go = async () => {
-    setBusy(true);
-    try { const r = await confirmNow(sid); setD(r.data); setSheet(false); toast.success(r.data.confirm_note || `v${r.data.version.n} confirmed`); } catch (e) { toast.error(errWithRef(e, "Couldn't confirm"), { duration: 15000 }); } finally { setBusy(false); }
+    setBusy(true); setMsg(null);
+    try { const r = await confirmNow(sid); onConfirmed?.(r.data); setSheet(false); setMsg({ ok: r.data.confirm_note || `Confirmed · version ${r.data.version.n}` }); toast.success(r.data.confirm_note || `v${r.data.version.n} confirmed`); }
+    catch (e) { setSheet(false); setMsg({ err: errWithRef(e, "Couldn't confirm") }); if (e?.response?.status === 409) load?.(); }
+    finally { setBusy(false); }
   };
-  return <div className="flex justify-center pt-4" data-testid="summary-final-row">
-    <button type="button" onClick={() => setSheet(true)} disabled={done} className={`min-h-[56px] rounded-full bg-ink px-9 text-base font-semibold text-white transition-shadow disabled:opacity-50 ${done ? "" : "meet3-glow"}`} data-testid="summary-final-confirm">
-      {done ? `v${d.version.n} confirmed` : d.version ? `Final confirmation · v${d.version.n + 1}` : "Final confirmation"}</button>
-    {sheet && <ConfirmSheet d={d} busy={busy} onConfirm={go} onClose={() => setSheet(false)} />}</div>;
+  const wrap = (kids) => <div className={`flex flex-wrap items-center gap-3 ${big ? "justify-center" : ""}`} data-testid={`${testid}-row`}>{kids}</div>;
+  if (!hub) return wrap(<button type="button" disabled className={btn} data-testid={testid}>Checking…</button>);
+  if (hub.error) return wrap(<>{line(`Couldn't load Confirm — ${hub.error}`, "text-[#A2384B]")}<button type="button" onClick={() => load?.()} className={btn} data-testid={`${testid}-retry`}>Retry</button></>);
+  if (hub.no_flat) return wrap(<>{line(hub.reason || "Link the family's flat to this meeting to confirm")}
+    <a href={hub.family_id ? `/families/${hub.family_id}` : "/families"} className={`${btn} inline-flex items-center`} data-testid={`${testid}-link-flat`}>Link flat</a></>);
+  const done = hub.version && !hub.version.changed;
+  return wrap(<>
+    <button type="button" onClick={() => setSheet(true)} disabled={busy || done} className={`${btn} ${done || !big ? "" : "meet3-glow"}`} data-testid={testid}>
+      {busy ? "Confirming…" : done ? `Confirmed · version ${hub.version.n}` : hub.version ? `Confirm · version ${hub.version.n + 1}` : "Confirm"}</button>
+    {done && !msg && line("Nothing new to confirm")}
+    {msg?.ok && line(msg.ok, "text-[#1E5B2E]")}
+    {msg?.err && <>{line(msg.err, "text-[#A2384B]")}<button type="button" onClick={go} className="min-h-[44px] rounded-full border border-ink/25 px-4 text-sm font-semibold" data-testid={`${testid}-retry`}>Retry</button></>}
+    {sheet && <ConfirmSheet d={hub} busy={busy} onConfirm={go} onClose={() => setSheet(false)} />}</>);
+}
+
+export function FinalConfirm({ sid }) {
+  const { d, setD, load } = useHub(sid);
+  return <div className="pt-4" data-testid="summary-final-row"><ConfirmControl sid={sid} hub={d} load={load} onConfirmed={setD} size="lg" testid="summary-final-confirm" /></div>;
 }
 
 export function Badge({ v }) {

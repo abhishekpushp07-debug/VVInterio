@@ -167,10 +167,17 @@ async def plan_record(fid, uid):
     return {"plan_sig": roomplan.sig(pl), "plan": pl["rooms"]}  # SEL1: the version keeps the room plan it was made from
 
 
+async def sel_sig(fid, uid):
+    rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
+    return hashlib.sha256(json.dumps(sorted(rows, key=lambda r: (r.get("key") or "", r.get("room_id") or "")), sort_keys=True, default=str).encode()).hexdigest()
+
+
 async def changed(last, fid, uid, cur):
     """'Changed since vN': the hearts (digest, as before) or the room plan's vibe rows / unticks (SEL1). Versions made before SEL1 carry no
     plan signature — for them only a tick / untick made after the version counts, so nothing shows as changed by this release alone."""
     if last["hash"] != cur:
+        return True
+    if "sel_sig" in last and last["sel_sig"] != await sel_sig(fid, uid):  # CONF2: a note, Keep / Rejected or any heart field change counts too
         return True
     if "plan_sig" in last:
         return last["plan_sig"] != await plan_sig(fid, uid)
@@ -191,11 +198,26 @@ async def hub_for(fid, uid, lst):
 @router.get("/{sid}/hub", summary="PRE5: Choose items — every space of this VV flat in model order: Look, Pattern, categories (♥ / Default / Not chosen), "
             "Inspirational / WoA picks with source; Whole home on top; '<n> to choose'; latest version + 'Changed since'. Non-VV flats → {vv: false}")
 async def hub(sid: str, user=Depends(front)):
-    s, fid, uid, lst = await flat_of(sid)
-    if not lst:  # SEL1: older families confirm too (a VV flat without a model still can't)
-        return {"vv": False, "no_flat": True} if not uid else await older_hub(fid, uid)  # MEET3: a VV flat without a model confirms too
-    import book2
-    return {**await hub_for(fid, uid, lst), "book_leaves_out": await book2.leaves_out(fid, uid)}  # BOOK2: shown on the Confirm sheet
+    try:
+        s, fid, uid, lst = await flat_of(sid)
+    except AppError as e:  # CONF2: no family / flat linked → a plain reason + one action, never a vanished button
+        if e.status != 400:
+            raise
+        sess = await card1.session(sid)
+        return {"vv": False, "no_flat": True, "reason": "Link the family's flat to this meeting to confirm", "family_id": sess.get("family_id")}
+    try:
+        if not lst:  # SEL1: older families confirm too (a VV flat without a model still can't)
+            return {"vv": False, "no_flat": True, "family_id": fid} if not uid else await older_hub(fid, uid)  # MEET3: a VV flat without a model confirms too
+        import book2
+        try:
+            lo = await book2.leaves_out(fid, uid)
+        except Exception:  # noqa: BLE001 — CONF2: the Confirm sheet's book note is optional; never let it hide Confirm
+            lo = []
+        return {**await hub_for(fid, uid, lst), "book_leaves_out": lo}  # BOOK2: shown on the Confirm sheet
+    except AppError:
+        raise
+    except Exception as e:  # noqa: BLE001 — CONF2: unexpected live data → plain message + Ref (the UI shows Retry), never a silent hide
+        raise failure("Couldn't load Confirm", "something went wrong — try again", e, "hub_failed")
 
 
 # ---------- the book (BOOK1 look) ----------
@@ -347,7 +369,7 @@ async def _confirm(sid, b, user):
     if snap["missing"] and not b.anyway:
         raise AppError(409, f"{len(snap['missing'])} to choose", fields=[f"{m['space']} · {m['category']}" for m in snap["missing"]])
     await db.pre5_versions.create_index([("family_id", 1), ("unit_id", 1), ("n", 1)], unique=True)
-    last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1, "hash": 1, "at": 1, "plan_sig": 1}, sort=[("n", -1)])
+    last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1, "hash": 1, "at": 1, "plan_sig": 1, "sel_sig": 1}, sort=[("n", -1)])
     h = digest(snap)
     if last and not await changed(last, fid, uid, h):  # a second tap / nothing new (hearts and room plan, as the badge): the same version, no duplicate
         out = await older_hub(fid, uid) if older else await hub_for(fid, uid, lst)
@@ -355,12 +377,15 @@ async def _confirm(sid, b, user):
         return out
     n, at = (last or {}).get("n", 0) + 1, now_iso()
     import book2
-    rich = None if older else await book2.rich_inputs(fid, uid)  # MEET3: the choices the VV book is built from, frozen with the version
+    try:
+        rich = None if older else await book2.rich_inputs(fid, uid)  # MEET3: the choices the VV book is built from, frozen with the version
+    except Exception:  # noqa: BLE001 — CONF2: the book can be built from current choices later; the freeze must still happen
+        rich = None
     counts = {"picked": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "picked"),
               "default": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "default"), "missing": len(snap["missing"])}
     v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user["name"], "counts": counts,
          "snapshot": snap, "hash": h, "lst": lst, "older": older, "rich": None if older else rich, "book": None, "pdf_path": None, "pdf_status": "to_make", "pdfs": [], "meet3": True,
-         **await plan_record(fid, uid)}
+         **await plan_record(fid, uid), "sel_sig": await sel_sig(fid, uid)}
     try:
         await db.pre5_versions.insert_one(v)
     except DuplicateKeyError:  # two taps at once: the unique (family, flat, n) index keeps one

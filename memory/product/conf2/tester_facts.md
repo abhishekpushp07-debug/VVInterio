@@ -1,0 +1,6 @@
+# CONF2 tester facts
+- One shared control `ConfirmControl` (present2/ChooseHub.jsx) on Heart header (`hub-confirm`), Heart bottom (`hub-confirm-bottom`) and Summary (`summary-final-confirm`); rows `<id>-row`, status `<id>-status`, retry `<id>-retry`, no-flat link `<id>-link-flat`.
+- States: "Checking…" (disabled, visible) · "Confirm · version N+1" · "Confirmed · version N" + "Nothing new to confirm" · hub error → message (with Ref) + Retry · no flat → plain reason + "Link flat" (family profile) · confirm error → inline message with Ref + Retry (selections untouched).
+- Backend: /card1/{sid}/hub no longer 400s when the meeting has no family/flat → 200 {no_flat, reason, family_id}; book "leaves out" failure → []; unexpected error → 500 "Couldn't load Confirm … Ref XXXXXXXX"; confirm survives rich-book input failure; versions now store sel_sig so any field change on a heart (e.g. NOTE2 notes) re-enables Confirm (older versions: previous digest rule).
+- Tests: e1_tests/test_tscheck_conf2.py (5, 0 AI) — production-shaped hearts written straight to DB (jewel, gap:<id> AI concept, CONT1-hidden, vanished board look, WoA item, custom with dead room, picture with no asset), older family + Customise change, no flat, failure injection; snapshot 0 selection changes outside fixtures.
+- Browser fixture: session 5de46e07c8b8 (tscheck Meas Family) — now at version 3.
