@@ -8,6 +8,8 @@ import { SafeImg } from "../components/SafeImg";
 import { PlanStrip, useRoomPlan } from "./RoomPlan";
 import { DreamPanel } from "./dream/DreamPanel";
 import { maskAmount } from "./notes/NumberedList";
+import { ItemNote, NoteText } from "./notes/ItemNote";
+import { askKeep } from "./notes/notes2";
 import { Badge, ConfirmControl, Versions, backKey, downloadVersion, pdfInMeeting, useHub } from "./ChooseHub";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "../components/ui/dropdown-menu";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../components/ui/alert-dialog";
@@ -57,9 +59,10 @@ function Tile({ it, name, t, a, onOpen, go }) {
     <figcaption className="mt-1.5 space-y-0.5">
       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/40">{name}</p>
       <p className="line-clamp-1 text-sm font-medium text-ink" data-testid={`${t}-title`}>{it.state === "missing" ? "Not chosen" : it.title}</p>
+      {it.key && it.state !== "missing" && <NoteText k={it.key} className="line-clamp-3 text-xs text-ink/70" testid={`${t}-note-text`} />}
       <div className="flex flex-wrap items-center gap-1">
         {go && <button type="button" onClick={go} className="min-h-[36px] pr-2 text-xs font-semibold text-[#17628D] underline-offset-4 hover:underline" data-testid={`${t}-${it.state === "missing" ? "choose" : "change"}`}>{it.state === "missing" ? "Choose" : "Change"}</button>}
-        <Actions it={it} t={t} a={a} tight={!!go} /></div>
+        <Actions it={it} t={t} a={a} tight={!!go} />{it.key && it.state !== "missing" && <ItemNote c={{ key: it.key, title: it.title, hearted: true }} room={it.room_id || undefined} variant="inline" testid={`${t}-note`} />}</div>
     </figcaption></figure>;
 }
 
@@ -139,7 +142,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
     jewels: jw ? (room) => patch({ chapter: "jewels", focus: { jewel_room: room } }) : null,  // HJ3
     go: (sub, space, cat) => { sessionStorage.setItem(backKey(sid), JSON.stringify({ space, cat, y: window.scrollY })); patch({ chapter: "inspiration", sub, focus: { p3_space: space, p3_cat: cat || null } }); },
     open: (list, i) => { if (i < 0) return; setView({ list: list.map(asCard), i }); patch({ viewer: { asset_id: list[i].asset_id, caption: list[i].description || list[i].title, key: list[i].key } }); },
-    remove: async (it) => { try { after(await api.post(`/hrt1/${sid}/remove`, { id: it.id }), `Removed ${it.title}`); } catch (e) { toast.error(e?.response?.status === 409 ? errMsg(e) : FAIL); } },
+    remove: async (it) => { try { after(await api.post(`/hrt1/${sid}/remove`, { id: it.id }), `Removed ${it.title}`); if (it.key) askKeep(sid, it.key); } catch (e) { toast.error(e?.response?.status === 409 ? errMsg(e) : FAIL); } },
     move: async (it, to, replace = false) => {
       try { after(await api.post(`/hrt1/${sid}/move`, { id: it.id, room_id: to.id, replace }), `Moved to ${to.name}`); } catch (e) {
         if (e?.response?.status === 409 && !replace) setAsk({ it, to, q: errMsg(e) }); else toast.error(FAIL);

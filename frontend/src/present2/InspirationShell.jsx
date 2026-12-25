@@ -135,7 +135,7 @@ function SpecificView({ sid, patch, onDone, init }) {
 
 export function InspirationShell({ sid, patch, fam, flatRooms, role, onViewing, init }) {
   const [tab, setTab] = useState(() => (TABS.some(([k]) => k === init?.sub) ? init.sub : "pattern"));  // reopening a meeting resumes its tab + space
-  const pick = (k) => setTab(k);
+  const pick = (k) => { setTab(k); if (k !== tab) patch?.({ sub: k }); };  // NOTE2: the step's Notes follow the tab
   useEffect(() => { api.get(`/card1/${sid}/inspirational`, { params: { warm: true } }).catch(() => {}); }, [sid]);  // PRE4: Inspirational opens fast
   const [legacy, setLegacy] = useState(false);
   const [back] = useState(() => !!sessionStorage.getItem(backKey(sid)));  // PRE5: came here from Choose items → "Options"

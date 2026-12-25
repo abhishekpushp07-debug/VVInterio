@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Heart, ImageOff, Info, X } from "lucide-react";
+import { ItemNote, NoteText } from "../notes/ItemNote";
 import { BASE } from "../../lib/api";
 import { around, ready, sized, warm } from "../../lib/imageCache";
 import { SafeImg } from "../../components/SafeImg";
@@ -44,6 +45,7 @@ export function Card({ c, chip, onOpen, onInfo, onHeart, big }) {
     {(chip || c.source) && <div className="pointer-events-none absolute left-2.5 right-2.5 top-2.5 flex flex-col items-start gap-1">
       {chip && <span className="max-w-full truncate rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:py-1 sm:text-[11px] text-ink shadow-sm" data-testid={`card-chip-${c.key}`}>{chip}</span>}
       {c.source && <span className="max-w-full truncate rounded-full bg-white/75 px-2 py-0.5 text-[10px] text-ink/70 backdrop-blur" data-testid={`card-source-${c.key}`} title={c.chip ? c.source : undefined}>{c.chip || c.source}</span>}</div>}
+    <div className="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2"><ItemNote c={c} /></div>{/* NOTE2: bottom-left, clear of ⓘ / ♥ (bottom-right) and the chips (top) */}
     <div className="absolute bottom-1.5 right-1.5 flex gap-1 sm:bottom-2 sm:right-2 sm:gap-1.5">
       <button type="button" onClick={onInfo} className={mini} aria-label="View details" data-testid={`card-info-${c.key}`}><Info className="h-3.5 w-3.5 sm:h-4 sm:w-4" /></button>
       <button type="button" onClick={onHeart} className={`${mini} ${c.hearted ? "text-[#A2384B]" : ""}`} aria-label={c.hearted ? "Loved — change rooms or remove" : "Heart"} aria-pressed={!!c.hearted} data-testid={`card-heart-${c.key}`}>
@@ -96,9 +98,11 @@ export function Viewer({ list, index, onIndex, onClose, chipOf, onHeart }) {
       <button type="button" onClick={() => go(1)} className={`${round} absolute right-3 top-1/2 -translate-y-1/2`} aria-label="Next" data-testid="card-viewer-next"><ChevronRight className="h-5 w-5" /></button></>}
     {(c.description || c.credit) && <div className="absolute left-5 top-20 max-w-md rounded-2xl bg-black/45 p-4 text-white backdrop-blur" data-testid="card-viewer-text">
       <p className="font-serif text-2xl" data-testid="card-viewer-title">{c.title}</p>{c.description && <p className="mt-1 text-sm text-white/85" data-testid="card-viewer-description">{c.description}</p>}
-      {c.credit && <p className="mt-2 text-[11px] text-white/65" data-testid="card-viewer-credit">{c.credit}</p>}</div>}
+      {c.credit && <p className="mt-2 text-[11px] text-white/65" data-testid="card-viewer-credit">{c.credit}</p>}<NoteText k={c.key} className="mt-2 text-sm text-white" testid="card-viewer-note-text" /></div>}
+    {!(c.description || c.credit) && <div className="absolute left-5 top-20 max-w-md empty:hidden"><NoteText k={c.key} className="rounded-2xl bg-black/45 p-4 text-sm text-white backdrop-blur" testid="card-viewer-note-text" /></div>}
     <div className="absolute bottom-5 flex items-center gap-2">
       {chip && <span className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink" data-testid="card-viewer-chip">{chip}</span>}
+      <ItemNote c={c} variant="dark" testid="card-viewer-note" />
       {onHeart && <button type="button" onClick={() => onHeart(c)} className={`${round} ${c.hearted ? "text-[#A2384B]" : ""}`} aria-label="Heart" data-testid="card-viewer-heart"><Heart className="h-4 w-4" fill={c.hearted ? "currentColor" : "none"} /></button>}
     </div>
   </div>;
@@ -119,6 +123,7 @@ export function Details({ c, onClose, staff, onRefile }) {
         <dd className="text-sm text-ink" data-testid={`card-detail-${k}`}>{c.details[k]}</dd></div>)}</dl>
         : <div data-testid="card-details-empty-wrap"><p className="text-sm text-ink/60" data-testid="card-details-empty">No details yet</p>
           {small.map(([k]) => <p key={k} className="mt-1 text-xs text-ink/45" data-testid={`card-detail-${k}`}>{c.details[k]}</p>)}</div>}
+      <div className="mt-4 space-y-2 empty:hidden"><NoteText k={c.key} className="rounded-xl bg-[#F4E3C7]/60 p-3 text-sm text-ink" testid="card-details-note" /><ItemNote c={c} variant="inline" testid="card-details-note-btn" /></div>
       {staff && c.hearted && <button type="button" onClick={onRefile} className="mt-5 min-h-[44px] rounded-full px-4 text-xs font-semibold text-ink/70 underline-offset-4 hover:underline" data-testid="card-refile">Re-file (staff)</button>}
     </div>
   </div>;

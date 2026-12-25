@@ -13,6 +13,7 @@ from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
 import card1
+import note2
 import present2
 from book1 import STUDIO_LINE, TITLE, TITLE_HI, clean_title
 from core import AppError, db, now_iso
@@ -168,8 +169,9 @@ async def plan_record(fid, uid):
 
 
 async def sel_sig(fid, uid):
-    rows = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})]
-    return hashlib.sha256(json.dumps(sorted(rows, key=lambda r: (r.get("key") or "", r.get("room_id") or "")), sort_keys=True, default=str).encode()).hexdigest()
+    rows = sorted([r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid}, {"_id": 0})], key=lambda r: (r.get("key") or "", r.get("room_id") or ""))
+    notes = await note2.sig_rows(fid, uid)  # NOTE2: any note change re-enables Confirm; no notes → the same hash as before
+    return hashlib.sha256(json.dumps([rows, notes] if notes else rows, sort_keys=True, default=str).encode()).hexdigest()
 
 
 async def changed(last, fid, uid, cur):
@@ -385,7 +387,7 @@ async def _confirm(sid, b, user):
               "default": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "default"), "missing": len(snap["missing"])}
     v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user["name"], "counts": counts,
          "snapshot": snap, "hash": h, "lst": lst, "older": older, "rich": None if older else rich, "book": None, "pdf_path": None, "pdf_status": "to_make", "pdfs": [], "meet3": True,
-         **await plan_record(fid, uid), "sel_sig": await sel_sig(fid, uid)}
+         **await plan_record(fid, uid), "sel_sig": await sel_sig(fid, uid), "notes2": await note2.grouped(fid, uid)}
     try:
         await db.pre5_versions.insert_one(v)
     except DuplicateKeyError:  # two taps at once: the unique (family, flat, n) index keeps one

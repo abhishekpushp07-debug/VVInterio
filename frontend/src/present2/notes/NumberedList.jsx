@@ -8,7 +8,7 @@ const MONEY = /(?:₹|\binr\b\.?|\brs\b\.?)\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:lakhs?|
 export const maskAmount = (t) => (t || "").replace(MONEY, "(amount discussed)");  // TV / viewer: like the book
 const clean = (t) => t.replace(/^\s*(?:[-*•–·]|\(?\d{1,3}[.)])\s+/, "").trim();
 
-export function NumberedList({ points, onChange, readOnly, testid, placeholder = "Type a note — Enter for the next one" }) {
+export function NumberedList({ points, onChange, readOnly, testid, placeholder = "Type a note — Enter for the next one", maxLen, maxPoints }) {  // NOTE2: optional limits
   const refs = useRef([]);
   const drag = useRef(null);
   const list = points.length ? points : [""];
@@ -27,6 +27,7 @@ export function NumberedList({ points, onChange, readOnly, testid, placeholder =
     const el = e.currentTarget;
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
+      if (maxPoints && list.length >= maxPoints) return;
       const a = el.value.slice(0, el.selectionStart), b = el.value.slice(el.selectionEnd);
       set([...list.slice(0, i), a, b, ...list.slice(i + 1)]);
       focus(i + 1, false);
@@ -51,7 +52,8 @@ export function NumberedList({ points, onChange, readOnly, testid, placeholder =
     e.preventDefault();
     const lines = t.split(/\r?\n/).map(clean).filter(Boolean);
     const cur = list[i] ? [list[i]] : [];
-    set([...list.slice(0, i), ...cur, ...lines, ...list.slice(i + 1)]);
+    const all = [...list.slice(0, i), ...cur, ...lines, ...list.slice(i + 1)];
+    set(maxPoints ? all.slice(0, maxPoints) : all);
     focus(i + cur.length + lines.length - 1);
   };
   const drop = (i) => {
@@ -72,7 +74,7 @@ export function NumberedList({ points, onChange, readOnly, testid, placeholder =
     draggable onDragStart={() => { drag.current = i; }} onDragOver={(e) => e.preventDefault()} onDrop={() => drop(i)} data-testid={`${testid}-point-${i + 1}`}>
     <span className="mt-2 hidden h-7 w-5 shrink-0 cursor-grab items-center justify-center text-ink/30 opacity-0 transition-opacity group-hover:opacity-100 sm:flex" aria-hidden><GripVertical className="h-4 w-4" /></span>
     <span className="w-7 shrink-0 pt-1.5 text-right font-serif text-[21px] font-bold leading-7 text-ink [font-variant-numeric:lining-nums_tabular-nums] sm:w-8" aria-hidden>{i + 1}</span>
-    <div className="min-w-0 flex-1"><textarea ref={(el) => { refs.current[i] = el; grow(el); }} rows={1} value={p} placeholder={i === 0 ? placeholder : ""} aria-label={`Point ${i + 1}`}
+    <div className="min-w-0 flex-1"><textarea ref={(el) => { refs.current[i] = el; grow(el); }} rows={1} value={p} maxLength={maxLen} placeholder={i === 0 ? placeholder : ""} aria-label={`Point ${i + 1}`}
       onChange={(e) => { grow(e.target); set(list.map((x, j) => (j === i ? e.target.value : x))); }} onKeyDown={(e) => key(e, i)} onPaste={(e) => paste(e, i)}
       style={{ outline: "none" }}
       className="min-h-[40px] w-full resize-none overflow-hidden rounded-lg border-0 bg-transparent px-2 py-1.5 text-[15px] leading-7 text-ink shadow-none ring-0 placeholder:text-ink/45 focus:bg-white focus:ring-2 focus:ring-[#5AB4E5]/45" data-testid={`${testid}-input-${i + 1}`} />

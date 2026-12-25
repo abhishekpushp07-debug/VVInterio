@@ -47,16 +47,20 @@ def _state(v, job):
     return "ready" if v.get("pdf_path") or v.get("pdfs") else "to_make"
 
 
+STAFF_NOTES = ("Owner", "Consultant", "Front desk", "Designer", "Estimator")
+
+
 @router.get("/families/{fid}/confirmed", summary="MEET3: the family's confirmed selections (meeting versions + Selection reviews) with their PDF state")
 async def confirmed(fid: str, user=Depends(current_user)):
     out = []
     jobs = {j["version_id"]: j async for j in db.meet3_pdf_jobs.find({"family_id": fid}, {"_id": 0}).sort("started_at", 1)}
-    async for v in db.pre5_versions.find({"family_id": fid}, {"_id": 0, "id": 1, "unit_id": 1, "n": 1, "at": 1, "by": 1, "counts": 1, "pdf_path": 1, "pdf_pages": 1, "pdfs": 1}).sort("n", -1):
+    async for v in db.pre5_versions.find({"family_id": fid}, {"_id": 0, "id": 1, "unit_id": 1, "n": 1, "at": 1, "by": 1, "counts": 1, "pdf_path": 1, "pdf_pages": 1, "pdfs": 1, "notes2": 1}).sort("n", -1):
         j = jobs.get(v["id"])
         revs = ([{"rev": 1, "at": v["at"], "pages": v.get("pdf_pages"), "original": True}] if v.get("pdf_path") else []) + \
                [{"rev": p["rev"], "at": p["at"], "by": p.get("by"), "pages": p.get("pages")} for p in v.get("pdfs") or []]
         out.append({"kind": "meeting", "id": v["id"], "unit_id": v["unit_id"], "label": f"Version {v['n']}", "n": v["n"], "at": v["at"], "by": v["by"], "counts": v.get("counts"),
-                    "pdf": _state(v, j), "revisions": revs, "job": j and {k: j.get(k) for k in ("id", "state", "stage", "ref", "error", "started_at")}})
+                    "pdf": _state(v, j), "revisions": revs, "job": j and {k: j.get(k) for k in ("id", "state", "stage", "ref", "error", "started_at")},
+                    **({"notes2": v["notes2"]} if v.get("notes2") and user["role"] in STAFF_NOTES else {})})  # NOTE2: the version's frozen notes (staff only)
     async for s in db.selections.find({"family_id": fid}, {"_id": 0, "unit_id": 1, "versions": 1}):
         for x in reversed(s.get("versions") or []):
             out.append({"kind": "selection", "id": x["ref"], "unit_id": s.get("unit_id"), "label": f"Selection {x['ref']}", "n": x.get("v"), "at": x["at"], "by": x.get("by"),

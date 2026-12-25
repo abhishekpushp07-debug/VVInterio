@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { FileText, Paperclip, Plus, Trash2, Unlink } from "lucide-react";
 import { ConfirmedSelections } from "../../components/cus/ConfirmedSelections";
+import { FamilyNotes } from "../../components/cus/NotesGroups";
 import { DocsFold, Fold, MeasureFold, MoneyFolds, QuoteFold, TimelineFold, useFamilyRecord } from "./custFamily";
 import { Books, Hearts, Meetings, NextStep, PresentButtons, Viewer, Visits } from "./custMeet";
 import { toast } from "sonner";
@@ -144,6 +145,7 @@ export default function VvCustomer() {
             </section>
             <Stage c={c} set={stage} />
             <NextStep key={c.next?.at || "none"} c={c} reload={load} />
+            <FamilyNotes fid={c.id} className={card} />
           </div>
           <div className="min-w-0"><Members c={c} save={save} /></div>
         </div>

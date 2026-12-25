@@ -3,6 +3,7 @@ import { Heart } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "../lib/api";
 import { Popover, PopoverContent, PopoverTrigger } from "../components/ui/popover";
+import { ItemNote } from "./notes/ItemNote";
 
 /* IND2 — one ♥ on every design, board, vibe and palette: tap → this flat's rooms + Whole home → one tap saves (CARD1 selection).
    The last room is remembered for the meeting; Undo for 10 s; earlier Love shows filled, Maybe as a tag (read, never rewritten). */
@@ -100,6 +101,7 @@ export function RoomHeart({ c, preset, presetName, legacy, className = "", testi
         </div>
       </PopoverContent>
     </Popover>
+    <ItemNote c={{ ...c, hearted: !!saved }} room={saved ? roomOf(saved) : undefined} variant="card" testid={`${tid}-note`} />
     {legacy === "maybe" && !saved && <button type="button" onClick={() => setOpen(true)} className="min-h-[32px] rounded-full bg-amber-100 px-2.5 text-[11px] font-semibold text-amber-900" data-testid={`${tid}-maybe`}>Maybe</button>}
   </div>;
 }

@@ -159,7 +159,8 @@ async def build(fid, unit_id, user):
                   "note": None if rest else "Hearts you add in the meeting appear here"})
     from pre5 import older_pages
     pages += await older_pages(fid, c["u"]["id"])  # PRE5 REQ-1941: only when the family has CARD1 selections
-    pages += note1.pages_of("Notes · Whole home", nts.get("whole") or []) + note1.pages_of("Remarks", rem)
+    import note2
+    pages += note1.pages_of("Notes · Whole home", nts.get("whole") or []) + note2.pages(await note2.for_book(fid, c["u"]["id"])) + note1.pages_of("Remarks", rem)  # NOTE2: step notes before Remarks
     st2 = await db.settings.find_one({"id": "cus2"}, {"_id": 0, "studio_phone": 1, "address": 1}) or {}  # the studio's own details from Settings, nothing invented
     pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": pages[0]["family"]})
     for i, p in enumerate(pages):

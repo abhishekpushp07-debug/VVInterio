@@ -158,4 +158,7 @@ def tv_safe(b, n):
     while n > 1 and b["pages"][n - 1]["kind"] in TV_KINDS:
         n -= 1
     pg = {k: v for k, v in b["pages"][n - 1].items() if k not in ("notes", "notes_more")}
+    for k in ("items", "hearts", "pieces"):  # NOTE2: item notes never reach the TV
+        if isinstance(pg.get(k), list):
+            pg[k] = [{a: v for a, v in it.items() if a != "note2"} if isinstance(it, dict) else it for it in pg[k]]
     return (pg if pg["kind"] not in TV_KINDS else {"kind": "pending", "title": "", "note": "", "n": n}), n

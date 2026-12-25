@@ -296,6 +296,8 @@ def page(c, b, p, cache):
             text(c, h.get("title") or "", x, y - 13, "BkSans", 7.5, MUTED, gw)
             if h.get("credit"):  # LIVE1 P38: Home Jewels carry their photo credit
                 text(c, h["credit"], x, y - 23, "BkSans", 6, MUTED, gw)
+            if h.get("note2"):  # NOTE2: the item's note under it (one line; the full text is in the step's Notes section)
+                text(c, f"Note: {h['note2']}", x, y - (31 if h.get("credit") else 23), "BkSans", 6.5, INK, gw, 8, 1)
         if p.get("more"):
             c.setFont("BkSerifIt", 11)
             c.setFillColorRGB(*MUTED)
@@ -332,7 +334,9 @@ def page(c, b, p, cache):
                 if it.get("label"):
                     yy = text(c, it["label"], x, yy - 1, "BkSans", 7.5, MUTED, gw, 9.5, 1)
                 if it.get("details"):
-                    text(c, it["details"], x, yy - 1, "BkSans", 7.5, MUTED, gw, 9.5, 1)
+                    yy = text(c, it["details"], x, yy - 1, "BkSans", 7.5, MUTED, gw, 9.5, 1)
+                if it.get("note2"):  # NOTE2: the item's note, under the item
+                    text(c, f"Note: {it['note2']}", x, yy - 1, "BkSans", 7.5, INK, gw, 9.5, 2)
         if p.get("missing"):
             c.setFont("BkSerifIt", 11)
             c.setFillColorRGB(*MUTED)

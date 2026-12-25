@@ -22,6 +22,9 @@ import BookChapter from "../book1/BookChapter";
 import { HeartHub, HeartTabs } from "../../present2/HeartHub";
 import { OlderVersion, VvSummary } from "../../present2/VvSummary";
 import { NoFlatConfirm, usePdfOn } from "../../present2/ChooseHub";
+import { NotesScope } from "../../present2/notes/notes2";
+import { NotesButton } from "../../present2/notes/NotesButton";
+import { StepNotesSummary } from "../../present2/notes/StepNotesSummary";
 import { YourChoices } from "../../present2/BookDraft";
 import { useAuth } from "../../lib/auth";
 import YourFlat, { LinkFlat } from "./YourFlat";
@@ -34,6 +37,11 @@ function Untyped({ sid, k }) {
   return <main className="mt-8" data-testid={`chapter-${k}-vv`}><PicksStrip sid={sid} testid={`p3-picks-${k}`} />
     <p className="mt-6 text-sm text-ink/55" data-testid={`chapter-${k}-vv-note`}>Your picks are saved above. The full {k === "summary" ? "book" : "list"} for this home is coming soon.</p></main>;
 }
+
+const ROOM_WISE = new Set(["home", "pattern", "specific", "inspirational", "woa", "products", "jewels", "heart"]);  // NOTE2 REQ-2792
+const INSP = { pattern: "pattern", specific: "specific", inspirational: "inspirational", woa: "woa" };
+const noteStep = (s) => ({ flat: "home", indesign: !s.sub || s.sub === "vibeboard" ? "vibe" : "indesign", inspiration: INSP[s.sub] || "pattern", jewels: "jewels",
+  customise: s.sub === "items" ? "products" : "heart", review: "summary", moodboards: "colours" })[s.chapter] || null;  // NOTE2: the step a note files under (Welcome has none)
 
 export default function Present({ vv } = {}) {
   useArea("present");
@@ -105,14 +113,17 @@ export default function Present({ vv } = {}) {
   const showTv = async () => { try { const before = (await api.get(`/present/${sid}`)).data.tv_paired_at; setTv({ ...(await api.post(`/present/${sid}/tv`)).data, before }); } catch (e) { toast.error(errMsg(e)); } };
   const finish = async () => { try { setEnd((await api.post(`/present/${sid}/end`)).data); } catch (e) { toast.error(errMsg(e)); } };
   const next = chapters[idx + 1];
+  const step = noteStep(s);
+  const noteRoom = s.focus?.p3_space || s.focus?.jewel_room || s.focus?.heart_room || null;
   const wrapWelcome = (node) => (s?.chapter === "welcome" && !s.phone_only ? <Welcome sid={sid} s={s} patch={patch} onNext={() => patch({ chapter: "flat" })} fallback={node} /> : node);  // PRE1
   return (
+    <NotesScope sid={sid} step={step} room={noteRoom}>
     <div className="min-h-screen px-5 py-5 lg:px-10" data-testid="present-mode">
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-2 rounded-[28px] px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
         <BrandMark className="h-9 w-9" testid="present-brand-mark" />
         <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={chapters} className="min-w-0 basis-full xl:basis-auto xl:flex-1" />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
-        <span className="ml-auto flex items-center gap-2"><QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className="max-sm:sr-only">Inspiration</span></QuietButton>
+        <span className="ml-auto flex items-center gap-2">{step && <NotesButton sid={sid} step={step} room={noteRoom} roomWise={ROOM_WISE.has(step)} />}<QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className="max-sm:sr-only">Inspiration</span></QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} className="whitespace-nowrap max-sm:min-h-[40px] max-sm:px-4" data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
       </header>
@@ -138,7 +149,7 @@ export default function Present({ vv } = {}) {
       {typed && s.chapter === "moodboards" && <main className="mt-8"><ColoursChapter fid={f.id} unitId={flat?.unit_id} onFocus={focus} /></main>}
       {untyped && s.chapter === "review" && <VvSummary sid={sid} onPage={bookFocus} onDraftPage={(n) => (n ? focus({ book_page: n, book_draft: true }) : focus(null))} fid={f.id} unitId={flat?.unit_id} family={f.family?.name} fallback={<Untyped sid={sid} k="summary" />} />}
       {typed && s.chapter === "review" && <main className="mt-8"><OlderVersion sid={sid} onPage={bookFocus} /><PicksStrip sid={sid} testid="p3-picks-summary" /><div className="mt-8"><YourChoices sid={sid} /></div>{pdfOn && <BookChapter fid={f.id} unitId={flat?.unit_id} onPage={bookFocus} listProps={{ showPrices: s.show_prices, isOwner: ["Owner", "Estimator"].includes(user?.role) }} />}</main>}
-      {s.chapter === "review" && sid && flat && <div className="mx-auto mt-10 max-w-[1180px] space-y-6"><DreamPanel sid={sid} /><SummaryNotes sid={sid} /></div>}
+      {s.chapter === "review" && sid && flat && <div className="mx-auto mt-10 max-w-[1180px] space-y-6"><DreamPanel sid={sid} /><StepNotesSummary sid={sid} /><SummaryNotes sid={sid} /></div>}
       {s.chapter === "flat" && <main className="mt-8"><HomeDetails sid={sid} s={s} patch={patch} onWalk={setP2Walk} /><YourFlat hideWalk={p2Walk} f={f} flat={flat} sid={sid} setF={(x) => x?.flats && setF(x)} reload={reloadAll} focus={focus} /></main>}
       {!["indesign", "inspiration", "jewels", "customise", "moodboards", "review", "flat"].includes(s.chapter) && wrapWelcome(<main className={`mt-8 grid gap-8 ${s.phone_only || s.chapter === "welcome" ? "" : "xl:grid-cols-[2fr_1fr]"}`}>
         <section className="min-w-0"><Stage s={state} onPlay={() => { if (film) { api.post(`/films/${film.id}/play`); focus({ welcome_playing: true }); } }} /></section>
@@ -158,5 +169,6 @@ export default function Present({ vv } = {}) {
         <div className="eyebrow">Meeting summary</div><div className="font-serif text-4xl text-ink">{end.minutes} min</div><p className="text-sm text-ink/70">Chapters: {end.visited.map((k) => CHAPTERS.find((c) => c.key === k)?.title).join(" · ")}</p>
         <p className="text-xs text-ink/55">Saved to the family timeline. The TV has returned to its pairing screen.</p><PrimaryButton onClick={() => nav(vv ? vv.profile : `/families/${end.family_id}`)} data-testid="summary-done-btn">{vv ? "Back to profile" : "Back to the family"}</PrimaryButton></div></div>}
     </div>
+    </NotesScope>
   );
 }

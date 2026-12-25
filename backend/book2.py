@@ -146,6 +146,7 @@ async def rich_inputs(fid, uid):
     """MEET3: the family's choices the VV book is built from — hearts, the room plan (vibe Keep / Rejected), notes / remarks, the vibe choice, uploads.
     Frozen into a version at Confirm, so its PDF made days later shows exactly what was confirmed."""
     import note1
+    import note2
     import roomplan
     nts, rem = await note1.for_book(fid, uid)
     drm = [r async for r in db.card1_selections.find({"family_id": fid, "unit_id": uid, "drm1": {"$exists": True}}, {"_id": 0, "key": 1, "caption": 1, "title": 1, "drm1": 1,
@@ -153,7 +154,7 @@ async def rich_inputs(fid, uid):
     ups = {u["id"]: u.get("caption") async for u in db.drm1_uploads.find({"id": {"$in": list({r["drm1"] for r in drm if r.get("pdf_page")})}}, {"_id": 0, "id": 1, "caption": 1})}
     return {"heart": await hrt1.heart_data(fid, uid), "notes": [[k, v] for k, v in nts.items()], "remarks": rem,
             "vb": bool(await db.card1_selections.find_one({"family_id": fid, "unit_id": uid, "planner": "vb1"}, {"_id": 1})),
-            "plan": (await roomplan.plan(fid, uid))["rooms"], "drm": drm, "uploads": [[k, v] for k, v in ups.items()]}
+            "plan": (await roomplan.plan(fid, uid))["rooms"], "drm": drm, "uploads": [[k, v] for k, v in ups.items()], "notes2": await note2.for_book(fid, uid)}
 
 
 async def vv_rich(fid, uid, lst, n=None, at=None, draft=False, frozen=None):  # noqa: C901
@@ -220,6 +221,8 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False, frozen=None):  # 
     if on(opts, "jewels"):  # HJ3: hearted (approved) jewels per room, up to 6 a page
         pages += loved_pages("Home Jewels", await jewel_groups(rooms), eyebrow, PER_JEWEL)
     pages += note1.pages_of("Notes · Whole home", nts.get("whole") or [], 1, eyebrow)
+    import note2
+    pages += note2.pages(x.get("notes2"), eyebrow) if on(opts, "notes") else []  # NOTE2: a Notes section per step (frozen with the version)
     if on(opts, "remarks"):
         pages += note1.pages_of("Remarks", rem, 1, eyebrow)
     if on(opts, "closing"):
@@ -227,6 +230,11 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False, frozen=None):  # 
         pages.append({"kind": "closing", "title": STUDIO_LINE, "contact": " · ".join(x for x in (st2.get("studio_phone"), st2.get("address")) if x), "family": fam})
     for i, p in enumerate(pages):
         p["n"] = i + 1
+    inote = ((x.get("notes2") or {}).get("items") or {}) if on(opts, "notes") else {}
+    for p in pages:  # NOTE2: an item's note prints under the item (masked; stripped on the TV by note1.tv_safe)
+        for it in (p.get("items") or []) + (p.get("hearts") or []):
+            if inote.get(it.get("key")):
+                it["note2"] = inote[it["key"]]
     for p in pages:  # REQ-2230: no prices in any text
         for it in (p.get("items") or []):
             if it.get("details") and PRICE.search(it["details"]):

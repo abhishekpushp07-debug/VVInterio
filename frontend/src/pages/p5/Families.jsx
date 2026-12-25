@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { FamilyNotes } from "../../components/cus/NotesGroups";
 import { PitchTools } from "../../components/PitchTools";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useSearchParams as useSP } from "react-router-dom";
@@ -206,6 +207,7 @@ export function FamilyProfile() {
           <F label="Brief"><textarea className="glass min-h-[44px] rounded-xl p-3 text-sm" value={brief.brief} onChange={(e) => setBrief({ ...brief, brief: e.target.value })} data-testid="family-brief-input" /></F>
           <div className="md:col-span-2 xl:col-span-4"><PrimaryButton onClick={() => save({ ...brief, estimate_ref: brief.estimate_ref || undefined })} data-testid="family-brief-save">Save brief</PrimaryButton></div></section>
         <PitchTools fid={f.id} moveIn={f.family.move_in} />
+        <FamilyNotes fid={f.id} />
       </Section>
       <Section id="home" title="Home & rooms" right={!addFlat && <QuietButton onClick={() => setAddFlat(true)} className="min-h-[44px]" data-testid="add-flat-btn"><Plus className="h-4 w-4" />{f.flats.length ? "Add another home" : "Add their home"}</QuietButton>}>
         {addFlat && <div className="glass space-y-3 rounded-[26px] p-5" data-testid="add-home-panel"><HomePicker familyId={f.id} onPick={linkHome} testid="add-home" /><QuietButton onClick={() => setAddFlat(false)} data-testid="add-home-cancel">Cancel</QuietButton></div>}
