@@ -77,7 +77,7 @@ export function JewelStore({ sid, patch, initRoom, onFocus }) {
       { label: "Home Jewels", onClick: () => { if (all) closeAll(); setF({}); } },
       ...(filtered && !all ? [{ label: Object.values(f).filter(Boolean).join(" · ") }] : []),
       ...(all ? [{ label: aisles.find((a) => a.key === all)?.name || "All" }] : [])]} />}
-    <div className="flex gap-2 overflow-x-auto pb-1" data-testid="jewels-rooms">{[...d.rooms, { id: "whole", name: "Whole home" }].map((r) => <button key={r.id} type="button" onClick={() => { setRoom(r.id); setF({}); setAll(null); setCat(null); }}
+    <div className="flex gap-2 overflow-x-auto pb-1" data-testid="jewels-rooms">{[...d.rooms, { id: "whole", name: "Whole home" }].map((r) => <button key={r.id} type="button" onClick={() => { setRoom(r.id); setF({}); setAll(null); setCat(null); onFocus?.({ jewel_room: r.id, jewel_aisle: null }); }}
       className={`min-h-[44px] whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors ${(d.room || "whole") === r.id ? "bg-ink text-white" : "bg-white/60 text-ink/70"}`} data-testid={`jewels-room-${r.id}`}>{r.name}</button>)}</div>
     {d.message && <p className="pearl max-w-xl rounded-2xl p-5 text-sm text-ink/75" data-testid="jewels-message">{d.message}</p>}
     {d.hero && !all && <section className="relative overflow-hidden rounded-[32px]" data-testid="jewels-hero">
