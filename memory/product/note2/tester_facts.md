@@ -6,5 +6,7 @@
 - Item notes: hearted cards (bottom-left mark `note2-item-<key>`, `data-has-note`), viewer (`card-viewer-note`, `card-viewer-note-text`), ⓘ (`card-details-note`, `card-details-note-btn`), InDesign ♥ (`<heart testid>-note`), Heart tiles (`<tile>-note`, `<tile>-note-text`). Editor `<id>-editor`, `-text`, `-save`, `-delete`. Un-heart of an item with a note → toast "Keep the note on this item?" Keep / Delete.
 - Summary: `note2-summary` (grouped step › room, item notes "Title — note") above NOTE1 notes. Profile: Overview `note2-profile-live`; Confirmed selections row `confirmed-notes-<version id>`.
 - Confirm: versions store `notes2` (grouped, as typed); CONF2 sel_sig includes notes → any note change re-enables Confirm (no notes → hash unchanged). Version book: "Notes · <Step>" pages (kind notes → never on TV) + item notes under items (`note2`, stripped by note1.tv_safe); amounts masked "(amount discussed)".
-- Tests: e1_tests/test_tscheck_note2.py (5, 0 AI, own fixture via uitest_sel1_fixture own="N2"; snapshot of NOTE1 notes, remarks, hearts, versions, step notes outside fixtures unchanged).
+- Privacy: share link book (/public/share/{token}/book), its media and page, and the TV copy carry NO NOTE2 pages (flag note2) or item notes (note2.public); the staff version book/PDF keeps them. NOTE1 behaviour unchanged.
+- Notes panel room default = the room of the CURRENT step (jewels → jewel_room, inspiration → p3_space, heart/products → heart_room), read at tap time.
+- Tests: e1_tests/test_tscheck_note2.py (6, 0 AI, own fixture via uitest_sel1_fixture own="N2"; snapshot of NOTE1 notes, remarks, hearts, versions, step notes outside fixtures unchanged).
 - Browser fixture used: session 5de46e07c8b8 (tscheck Meas Family) — proof notes removed afterwards.

@@ -166,8 +166,18 @@ def pages(n2, eyebrow=None):
     out_ = []
     for g in (n2 or {}).get("steps") or []:
         lines = [f"{c['name']} — {p}" for c in g["rooms"] for p in c["points"]] + [f"{c['name']} · {i['title']} — {i['text']}" for c in g["rooms"] for i in c["items"]]
-        out_ += note1.pages_of(f"Notes · {g['label']}", lines, 1, eyebrow)
+        out_ += [{**pg, "note2": True} for pg in note1.pages_of(f"Notes · {g['label']}", lines, 1, eyebrow)]
     return out_
+
+
+def public(b):
+    """Family-facing copies (share link, its media, TV): no NOTE2 pages, no item notes; pages renumbered. The staff version PDF keeps them."""
+    pages = [{**{k: v for k, v in pg.items()}, **{k: [{a: x for a, x in it.items() if a != "note2"} if isinstance(it, dict) else it for it in pg[k]]
+                                                    for k in ("items", "hearts", "pieces") if isinstance(pg.get(k), list)}}
+             for pg in b["pages"] if not pg.get("note2")]
+    for i, pg in enumerate(pages):
+        pg["n"] = i + 1
+    return {**b, "pages": pages, "total": len(pages)}
 
 
 @router.get("/families/{fid}", summary="NOTE2: the family's live step + item notes per flat (profile Overview); staff only")

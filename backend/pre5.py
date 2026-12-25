@@ -460,7 +460,8 @@ async def share_book(fid, uid):
         v["book"] = await book_of(v)  # REL1: a share link can be forwarded — the cover shows project · tower, never the flat code (the stored version stays as it is)
         code = (await present2.names(uid)).get("code")
         pages = [{**pg, "place": " · ".join(x for x in pg["place"].split(" · ") if x != code)} if pg.get("kind") == "cover" and pg.get("place") and code else pg for pg in v["book"]["pages"]]
-        return {**v["book"], "pages": pages}, book1.assets_of(v["book"])
+        b = note2.public({**v["book"], "pages": pages})  # NOTE2: notes stay staff-only
+        return b, book1.assets_of(b)
     f = await db.projects.find_one({"id": fid}, {"_id": 0, "family": 1})
     fam = display_name(((f or {}).get("family") or {}).get("name"))
     return {"title": TITLE, "title_hi": TITLE_HI, "family": fam, "unit_id": uid, "pending": PENDING, "total": 1,

@@ -29,7 +29,7 @@ export function ItemNote({ c, room, variant = "card", testid }) {
   const max = x.d.limits?.len || 500;
   const go = async (t) => {
     setBusy(true); setErr(null);
-    try { const r = await saveItem(x.s.sid, c.key, t, { title: c.title, step: x.s.step, room: room || x.s.room }); setOpen(false); undoToast(x.s.sid, r, t ? "Note saved" : "Note deleted"); }
+    try { const r = await saveItem(x.s.sid, c.key, t, { title: c.title, step: x.s.step, room: room || (typeof x.s.room === "function" ? x.s.room() : x.s.room) }); setOpen(false); undoToast(x.s.sid, r, t ? "Note saved" : "Note deleted"); }
     catch (e) { setErr(errWithRef(e, "Not saved")); }
     finally { setBusy(false); }
   };

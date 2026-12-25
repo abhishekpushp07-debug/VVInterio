@@ -97,7 +97,7 @@ export default function Present({ vv } = {}) {
   const bookFocus = (n) => { const { book_draft: _d, ...rest } = lastFocus.current || {}; lastFocus.current = rest; return api.patch(`/present/${sid}`, { focus: { ...rest, book_page: n || null } }).catch(() => {}); };  // BOOK2: a version page is never the draft  // BOOK1: the TV mirrors the open spread
   const inspFocus = (code) => api.patch(`/present/${sid}`, { focus: { ...lastFocus.current, insp_board: code || null } }).catch(() => {});  // INSP1: the TV mirrors the opened board
   const live = useRef(null);  // POOL1 (a): the chapter the staff just picked, before the PATCH answers
-  const patch = async (body) => { if (body.chapter) { live.current = body.chapter; setS((x) => ({ ...x, chapter: body.chapter, ...(body.sub !== undefined && { sub: body.sub }), ...(body.focus && { focus: body.focus }) })); } try {  // HRT1: sub + focus open with the chapter (deep links)  // REL1: the chapter opens at once; the PATCH confirms
+  const patch = async (body) => { if (body.focus) lastFocus.current = body.focus; if (body.chapter) { live.current = body.chapter; setS((x) => ({ ...x, chapter: body.chapter, ...(body.sub !== undefined && { sub: body.sub }), ...(body.focus && { focus: body.focus }) })); } try {  // HRT1: sub + focus open with the chapter (deep links)  // REL1: the chapter opens at once; the PATCH confirms
     const d = (await api.patch(`/present/${sid}`, body)).data; if (!body.chapter || d.chapter === live.current) live.current = null; setS(d); } catch (e) { live.current = null; toast.error(errMsg(e)); } };
   if (!s || !f || film === undefined) return <div className="flex min-h-screen items-center justify-center"><div className="pearl h-16 w-16 animate-pulse rounded-full" /></div>;
   const flat = f.flats.find((x) => x.unit_id === s.unit_id) || f.flats[0] || (s.unit_id ? { unit_id: s.unit_id, rooms: [] } : null);  // CONF2: a meeting linked to a flat the family record doesn't list (VV / imported) still gets Heart + Summary
@@ -114,7 +114,8 @@ export default function Present({ vv } = {}) {
   const finish = async () => { try { setEnd((await api.post(`/present/${sid}/end`)).data); } catch (e) { toast.error(errMsg(e)); } };
   const next = chapters[idx + 1];
   const step = noteStep(s);
-  const noteRoom = s.focus?.p3_space || s.focus?.jewel_room || s.focus?.heart_room || null;
+  const noteRoom = () => { const fc = { ...s.focus, ...lastFocus.current };  // NOTE2: the room of the CURRENT step, read when Notes is tapped (focus changes don't re-render)
+    return (step === "jewels" ? fc.jewel_room : ["heart", "products"].includes(step) ? fc.heart_room : INSP[step] ? fc.p3_space : null) || null; };
   const wrapWelcome = (node) => (s?.chapter === "welcome" && !s.phone_only ? <Welcome sid={sid} s={s} patch={patch} onNext={() => patch({ chapter: "flat" })} fallback={node} /> : node);  // PRE1
   return (
     <NotesScope sid={sid} step={step} room={noteRoom}>

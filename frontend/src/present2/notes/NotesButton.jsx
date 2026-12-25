@@ -10,7 +10,7 @@ export function NotesButton({ sid, step, room, roomWise }) {
   const [open, setOpen] = useState(null);  // the step + room at the moment Notes was tapped (a late sub-tab change never moves an open panel)
   const n = stepCount(d, step);
   return <>
-    <button type="button" onClick={() => setOpen({ step, room, roomWise })} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/70 px-4 text-sm font-semibold text-ink ring-1 ring-ink/10 transition-colors hover:bg-white max-sm:min-h-[40px] max-sm:px-3"
+    <button type="button" onClick={() => setOpen({ step, room: typeof room === "function" ? room() : room, roomWise })} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/70 px-4 text-sm font-semibold text-ink ring-1 ring-ink/10 transition-colors hover:bg-white max-sm:min-h-[40px] max-sm:px-3"
       aria-label={`Notes for this step${n ? ` · ${n}` : ""}`} data-testid="note2-step-btn" data-step={step}>
       <NotebookPen className="h-4 w-4" /><span className="max-sm:sr-only">Notes</span>{n > 0 && <span className="rounded-full bg-[#F4E3C7] px-1.5 text-xs text-[#7A4B0B]" data-testid="note2-step-count">{n}</span>}
     </button>

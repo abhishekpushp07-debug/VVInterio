@@ -179,7 +179,8 @@ async def cached(fid, unit_id, ttl=20):
         CACHE.pop(k, None)
     hit = CACHE.get((fid, unit_id))
     if not hit:
-        b = await build(fid, unit_id, {"name": ""})
+        import note2
+        b = note2.public(await build(fid, unit_id, {"name": ""}))  # NOTE2: the share link + TV copy carries no step / item notes
         hit = CACHE[(fid, unit_id)] = (now + ttl, b, assets_of(b))
     return hit
 

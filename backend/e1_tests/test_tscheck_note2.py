@@ -39,6 +39,7 @@ def fx(o):
     yield f
     db.step_notes.delete_many({"family_id": {"$in": FAMS}})
     db.step_notes_audit.delete_many({"family_id": {"$in": FAMS}})
+    db.share_links.delete_many({"family_id": {"$in": FAMS}})
     fxm.drop(f["vv"]["borrow"], [f["older"]["family"]])
     assert snap() == before  # 0 existing notes / remarks / hearts / versions changed
 
@@ -125,3 +126,25 @@ def test_no_flat_meeting_answers_plainly(o, fx):
     finally:
         db.present_sessions.delete_many({"family_id": nf})
         db.projects.delete_many({"id": nf})
+
+
+def test_share_link_book_and_media_never_carry_notes(o, fx):
+    import httpx
+    from conftest import BASE
+    import pre5
+    from aloop import run
+    o.put(f"/note2/{fx['vv']['session']}/step", json={"step": "jewels", "points": ["uitest PRIVATE jewels note"]})
+    o.post(f"/card1/{fx['vv']['session']}/confirm", json={"anyway": True})
+    v = db.pre5_versions.find_one({"family_id": fx["fid"], "unit_id": fx["uid"]}, {"_id": 0}, sort=[("n", -1)])
+    staff = json.dumps(run(pre5.book_of(v)))
+    assert "uitest PRIVATE jewels note" in staff and "Needs 3+2" in staff  # the staff version book keeps them
+    tok = o.post(f"/families/{fx['fid']}/shares", json={"unit_id": fx["uid"]}).json()["token"]
+    sb = httpx.get(f"{BASE}/public/share/{tok}/book", timeout=60).json()
+    txt = json.dumps(sb)
+    assert sb["version"] == v["n"] and "uitest PRIVATE" not in txt and "Needs 3+2" not in txt and '"note2"' not in txt
+    assert not any(p.get("note2") for p in sb["pages"]) and [p["n"] for p in sb["pages"]] == list(range(1, sb["total"] + 1))
+    assert "uitest PRIVATE" not in httpx.get(f"{BASE}/public/share/{tok}", timeout=60).text
+    older = fx["older"]
+    o.put(f"/note2/{older['session']}/step", json={"step": "summary", "points": ["uitest PRIVATE older note"]})
+    tok2 = o.post(f"/families/{older['family']}/shares", json={"unit_id": older["unit"]}).json()["token"]
+    assert "uitest PRIVATE" not in httpx.get(f"{BASE}/public/share/{tok2}/book", timeout=60).text  # older families' share book too
