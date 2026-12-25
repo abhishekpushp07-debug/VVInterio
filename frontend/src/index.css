@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=JetBrains+Mono:wght@400;500&display=swap');
+/* WEB2: fonts load from index.html without blocking the first paint */
 
 @tailwind base;
 @tailwind components;
@@ -168,3 +168,8 @@
 @keyframes meet3-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.55), 0 8px 24px -8px rgba(31, 26, 20, 0.5); } 50% { box-shadow: 0 0 0 10px rgba(201, 162, 39, 0), 0 8px 32px -6px rgba(201, 162, 39, 0.65); } }
 .meet3-glow { animation: meet3-glow 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .meet3-glow { animation: none; box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.6); } }
+
+/* WEB2: home page entrance */
+@keyframes w2rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.w2-rise { animation: w2rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .w2-rise { animation: none; } }

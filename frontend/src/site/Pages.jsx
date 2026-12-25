@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Img, pget, useSite } from "./SiteShell";
-import { Eyebrow, H1, H2 } from "./Home";
+import { ContactLines, Eyebrow, H1, H2 } from "./Home";
 import { FindFlat } from "./FindFlat";
 import { Levels, PublicFilm } from "./Flat";
 import { Enquiry } from "./Enquiry";
@@ -58,13 +58,16 @@ export const Portfolio = () => { const { t } = useSite(); return <Wrap testid="p
 export const Inspiration = () => { const { t } = useSite(); return <Wrap testid="page-inspiration"><H1>{t("inspiration")}</H1><BoardGrid testid="inspiration-grid" /></Wrap>; };
 
 export function Process() {
-  const { site, t } = useSite();
-  return <Wrap testid="page-process"><H1>{t("process")}</H1><ol className="mt-8 grid gap-4 md:grid-cols-2">{(site?.content?.process || []).map((s, i) => <li key={i} className="glass rounded-2xl p-6"><span className="font-serif text-4xl text-[#86693C]">{i + 1}</span><h2 className="mt-2 text-lg font-semibold">{s.title}</h2><p className="mt-1 text-ink/70">{s.body}</p></li>)}</ol></Wrap>;
+  const { t } = useSite();
+  return <Wrap testid="page-process"><H1>{t("w2_how")}</H1><p className="mt-3 max-w-2xl text-ink/70">{t("w2_how_sub")}</p><ol className="mt-8 grid gap-4 md:grid-cols-2">{[1, 2, 3, 4].map((n) => <li key={n} className="glass rounded-2xl p-6" data-testid={`process-step-${n}`}>
+    <span className="font-serif text-4xl text-[#86693C]">{n}</span><h2 className="mt-2 text-lg font-semibold text-ink">{t(`w2_step${n}`)}</h2><p className="mt-1 text-ink/70">{t(`w2_step${n}d`)}</p></li>)}</ol>
+    <Link to="/price-calculator" className="mt-8 inline-flex min-h-[48px] items-center rounded-full bg-[#C4552D] px-6 text-sm font-semibold text-white" data-testid="process-calc-btn">{t("w2_try")}</Link></Wrap>;
 }
 
 export function Visit() {
   const { site, t } = useSite();
-  return <Wrap testid="page-visit"><H1>{t("nav_visit")}</H1><Link to="/book-visit" className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-[#6B1F2A] px-6 text-sm font-semibold text-white" data-testid="visit-book-btn">{t("book")}</Link><div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.4fr]"><div className="space-y-4">{(site?.content?.branches || []).map((b) => <div key={b.name} className="glass rounded-2xl p-5" data-testid="visit-branch"><h2 className="font-serif text-2xl text-[#6B1F2A]">{b.name}</h2><p className="text-ink/75">{b.address}</p><p className="text-ink/75">{b.hours}</p>{b.map_url && <a href={b.map_url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-[44px] items-center font-semibold text-[#17628D]">{t("map")}</a>}</div>)}</div><Enquiry /></div></Wrap>;
+  return <Wrap testid="page-visit"><H1>{t("nav_visit")}</H1><Link to="/book-visit" className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-[#6B1F2A] px-6 text-sm font-semibold text-white" data-testid="visit-book-btn">{t("book")}</Link>
+    <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.4fr]"><div className="glass rounded-2xl p-6" data-testid="visit-contact"><ContactLines b={site?.brand || {}} t={t} /></div><Enquiry /></div></Wrap>;  // WEB2: contact from the brand kit only
 }
 
 export function PublicFilms() {
@@ -87,5 +90,5 @@ export function Health() {
 export function NotFound() {
   const { t } = useSite();
   return <Wrap testid="page-404"><Eyebrow>404</Eyebrow><H1>{t("page404")}</H1><p className="mt-4 max-w-xl text-ink/70">{t("page404_sub")}</p>
-    <div className="mt-6 flex flex-wrap gap-3">{[["/", "home"], ["/homes", "find_flat"], ["/visit", "nav_visit"]].map(([to, k]) => <Link key={to} to={to} className="glass inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-semibold" data-testid={`notfound-${k}`}>{t(k)}</Link>)}</div></Wrap>;
+    <div className="mt-6 flex flex-wrap gap-3">{[["/", "home"], ["/price-calculator", "nav_price"], ["/visit", "nav_visit"]].map(([to, k]) => <Link key={to} to={to} className="glass inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-semibold" data-testid={`notfound-${k}`}>{t(k)}</Link>)}</div></Wrap>;
 }

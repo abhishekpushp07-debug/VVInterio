@@ -8,7 +8,7 @@ import { StatusPill } from "../../components/kit";
 import { resetBrandCache } from "../../components/BrandLogo";
 
 const BASE = API_BASE;
-const FIELDS = [["studio_name", "Studio name"], ["tagline", "Tagline"], ["address", "Address"], ["phone", "Phone"], ["email", "Email"], ["gstin", "GSTIN"],
+const FIELDS = [["studio_name", "Studio name"], ["tagline", "Tagline"], ["address", "Address"], ["phone", "Phone"], ["whatsapp", "WhatsApp number"], ["email", "Email"], ["map_url", "Map link (https://…)"], ["hours", "Working hours (e.g. Mon–Sat · 10:00–19:00)"], ["gstin", "GSTIN"],
   ["website", "Website"], ["signatory_name", "Signatory name"], ["signatory_title", "Signatory title"]];
 
 const LogoSlot = ({ variant, b, onDone }) => {

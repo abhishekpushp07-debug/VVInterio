@@ -44,7 +44,7 @@ def test_full_home():
 def test_exposure_no_internal_fields():
     r = calc("kitchen", U).json()
     for c in r["levels"]:
-        assert 2 <= len(c["photos"]) <= 3
-        assert all(p["label"] in ("VV catalogue design", "Illustrative reference") for p in c["photos"])
+        assert 1 <= len(c["photos"]) <= 3
+        assert all(p["label"] == "Illustration" for p in c["photos"])  # WEB2 REQ-2828: site imagery, never catalogue pictures
     s = str(r)
     assert "storage_path" not in s and "created_by" not in s and "rights" not in s.lower().replace("illustrative","")

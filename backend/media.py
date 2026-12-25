@@ -4,7 +4,7 @@ import threading
 from collections import OrderedDict
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Request, Response
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
@@ -105,11 +105,12 @@ public_router = APIRouter(prefix="/api/public/media", tags=["public calculator"]
 
 
 @public_router.get("/{asset_id}/{variant}", summary="Public-safe image: only audience Public with confirmed rights (Own photo / CC0 / Licensed)")
-async def public_media(asset_id: str, variant: str):
+async def public_media(asset_id: str, variant: str, request: Request):
+    import web2
     if variant not in ("thumb", "card", "large"):
         raise AppError(404, "Image size not found")
-    if not await db.assets.find_one({"id": asset_id, "audience": "Public", "rights": {"$in": ["Own photo", "CC0", "Licensed"]}}, {"_id": 1}):
-        raise AppError(404, "Image not found")
+    if not (await web2.is_site(asset_id) or (await web2.staff(request) and await db.assets.find_one({"id": asset_id, "audience": "Public", "rights": {"$in": ["Own photo", "CC0", "Licensed"]}}, {"_id": 1}))):
+        raise AppError(404, "Image not found")  # WEB2: visitors get site imagery only
     data, mime = await _serve(asset_id, variant)
     return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff"})
 

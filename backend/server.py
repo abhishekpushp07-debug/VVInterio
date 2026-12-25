@@ -290,6 +290,8 @@ app.include_router(growth.router)
 app.include_router(lookfilm.router)
 app.include_router(rights.router)
 app.include_router(public_site.router)
+import web2  # noqa: E402
+app.middleware("http")(web2.lockdown)  # WEB2: closed public APIs answer 404 with no data
 app.include_router(leads.router)
 app.include_router(visits.router)
 app.include_router(branches.router)

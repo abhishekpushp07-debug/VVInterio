@@ -22,7 +22,8 @@ router = APIRouter(prefix="/api")
 owner = owner_only("Only the owner can edit the public website")
 LEVELS = [("minimal", "Minimal"), ("modern", "Modern"), ("royal", "Luxe")]
 VARIANTS = {"thumb", "card", "large"}
-STATIC = ["/", "/homes", "/portfolio", "/process", "/visit", "/price-calculator", "/inspiration", "/films", "/privacy", "/terms"]
+CALCS = [("kitchen", "Kitchen"), ("wardrobe", "Wardrobes"), ("living", "Living & TV unit"), ("ceiling", "False ceiling"), ("full_home", "Full home")]  # WEB2: every public calculator
+STATIC = ["/", "/process", "/why-vv", "/visit", "/book-visit", "/price-calculator", *[f"/price-calculator/{f}" for f, _ in CALCS], "/privacy", "/terms"]
 RL: Dict[tuple, deque] = defaultdict(deque)
 _EL = {"at": 0.0, "ids": set()}
 
@@ -252,28 +253,26 @@ async def public_branches():
 
 
 
-@router.get("/public/site", summary="Public: brand, content blocks (en / hi), hero imagery, inspiration, films, testimonials, societies")
+@router.get("/public/site", summary="WEB2 public: brand + contact (from the brand kit; empty lines left out), content blocks (en / hi), site-only imagery, calculators")
 async def site(req: Request, lang: str = "en"):
+    import web2
+    from brand import brand, contact
     lang = "hi" if lang == "hi" else "en"
-    from brand import brand
     b = await brand()
     c = lang_of(await content(), lang)
-    ok = await eligible_ids()
-    boards = [x async for x in db.boards.find({"type": "editorial", "status": {"$ne": "archived"}}, {"_id": 0, "code": 1, "name": 1, "level": 1, "images": 1}).sort("code", 1)]
-    insp = []
-    for x in boards:
-        hero = next((i["asset_id"] for i in x.get("images", []) if i.get("slot") == "hero" and i.get("asset_id") in ok), None)
-        if hero:
-            insp.append({"code": x["code"], "name": x["name"], "slug": slug(x["name"]), "level": dict(LEVELS).get(x.get("level"), x.get("level")), "image": img(hero)})
-    films = [{"video_id": f["video_id"], "title": f["title"]} async for f in db.films.find({"featured": True, "archived": {"$ne": True}, "test_only": {"$ne": True},
-                                                                                        "tags.category": {"$not": re.compile("^(tscheck|test)", re.I)}}, {"_id": 0, "video_id": 1, "title": 1}).limit(6)]
-    socs = [{"slug": slug(s["name"]), "name": s["name"], "city": s.get("city")} for s in await shown_sites()]
+    imgs = await web2.site_images()
+    hero = [imgs[k] for k in ("hero", "full_home", "living", "kitchen") if k in imgs]
+    if await web2.staff(req):  # the presentation's Welcome tableau (staff tablet) keeps its library hero; visitors only ever get site imagery
+        ok = await eligible_ids()
+        lib = [img(h) async for x in db.boards.find({"type": "editorial", "status": {"$ne": "archived"}}, {"_id": 0, "images": 1}).sort("code", 1)
+               for h in [next((i["asset_id"] for i in x.get("images", []) if i.get("slot") == "hero" and i.get("asset_id") in ok), None)] if h]
+        hero = lib[:4] or hero
     st = await settings()
-    phone = re.sub(r"\D", "", b.get("phone") or "")
+    content_ = {k: v for k, v in c.items() if k not in ("branches", "testimonials")}
     return {"experience": exp_public(st, exp_scope(req)),
-            "brand": {"name": b.get("studio_name"), "tagline": b.get("tagline"), "logo": "/api/public/brand/logo/light", "phone": b.get("phone") or None,
-                      "whatsapp": f"https://wa.me/{phone if len(phone) > 10 else '91' + phone}" if len(phone) >= 10 else None},
-            "content": {**c, "branches": await public_branches() or c.get("branches", []), "testimonials": await owner_testimonials() or c.get("testimonials", [])}, "hero": [i["image"] for i in insp[:4]], "inspiration": insp, "films": films, "societies": socs, "public_prices": (await settings())["public_prices"]}
+            "brand": {"name": b.get("studio_name"), "tagline": b.get("tagline"), "logo": "/api/public/brand/logo/light", **contact(b)},
+            "content": content_, "hero": hero, "images": imgs,
+            "calculators": [{"flow": f, "name": n, "href": f"/price-calculator/{f}", "image": imgs.get(f)} for f, n in CALCS], "public_prices": st["public_prices"]}
 
 
 @router.get("/public/societies", summary="Public: societies shown on the website (Owner toggle 'Show on website')")
@@ -383,12 +382,24 @@ async def public_film(pid: str):
     return {key: m[key] for key in ("package_id", "style", "level", "flat_type", "palette", "slides", "crossfade", "total_s")}
 
 
-@router.get("/public/img/{asset_id}/{variant}", summary="Public image — only Public-eligible images (AI images for VV, supplied images marked Public); otherwise 404")
-async def public_img(asset_id: str, variant: str):
+@router.get("/public/img/{asset_id}/{variant}", summary="WEB2 public image: site imagery only (signed-in staff also get Public-eligible images); otherwise 404")
+async def public_img(asset_id: str, variant: str, req: Request):
+    import web2
     from media import _serve
-    if variant not in VARIANTS or asset_id not in await eligible_ids():
-        raise AppError(404, "Image not found")
+    if variant not in VARIANTS or not (await web2.is_site(asset_id) or (asset_id in await eligible_ids() and await web2.staff(req))):
+        raise AppError(404, "Image not found")  # WEB2: visitors get site imagery only; staff keep Public-eligible library images
     data, mime = await _serve(asset_id, variant)
+    return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=86400" if await web2.is_site(asset_id) else "private, max-age=3600"})
+
+
+@router.get("/public/site-image/{tag}/{variant}", summary="WEB2: a site image by its tag (stable URL, so the home page can preload its hero)")
+async def site_image(tag: str, variant: str):
+    import web2
+    from media import _serve
+    im = (await web2.site_images()).get(tag)
+    if not im or variant not in VARIANTS:
+        raise AppError(404, "Image not found")
+    data, mime = await _serve(im["id"], variant)
     return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=86400"})
 
 
@@ -560,21 +571,9 @@ def origin(req: Request):
     return f"{req.headers.get('x-forwarded-proto', 'https')}://{host}"
 
 
-@router.get("/public/sitemap.xml", summary="Public sitemap (home, static pages, society + flat pages of shown societies)")
+@router.get("/public/sitemap.xml", summary="Public sitemap: open pages only (home, process, why VV, visit, calculators, privacy, terms)")
 async def sitemap(req: Request):
-    o, urls = origin(req), list(STATIC)
-    for s in await shown_sites():
-        sl = slug(s["name"])
-        urls.append(f"/homes/{sl}")
-        async for u in db.units.find({"site_id": s["id"], "layout_id": {"$ne": None}, "tower_id": {"$ne": None}, "number": {"$ne": None}}, {"_id": 0, "number": 1, "tower_id": 1}):
-            t = await db.towers.find_one({"id": u["tower_id"]}, {"_id": 0, "code": 1})
-            if not t:  # REL3: a flat whose tower is gone is skipped, never a 500
-                continue
-            urls.append(f"/homes/{sl}/{t['code'].lower()}/{u['number'].lower()}")
-    ok = await eligible_ids()
-    async for b in db.boards.find({"type": "editorial", "status": {"$ne": "archived"}}, {"_id": 0, "name": 1, "images": 1}):
-        if any(i.get("slot") == "hero" and i.get("asset_id") in ok for i in b.get("images", [])):
-            urls.append(f"/inspiration/{slug(b['name'])}")
+    o, urls = origin(req), list(STATIC)  # WEB2: open pages only (no societies, flats, inspiration)
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
           "".join(f"  <url><loc>{escape(o + u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     return Response(content=xml, media_type="application/xml")
@@ -582,13 +581,14 @@ async def sitemap(req: Request):
 
 @router.get("/public/robots.txt", summary="robots.txt: public site crawlable, staff paths disallowed")
 async def robots(req: Request):
-    dis = ["/studio", "/signin", "/present", "/tv", "/share", "/s/", "/q/", "/estimate", "/library", "/families", "/api/"]
+    import web2
+    dis = ["/studio", "/signin", "/present", "/tv", "/share", "/s/", "/q/", "/estimate", "/library", "/families", *web2.CLOSED_PAGES, "/api/"]  # WEB2: closed pages disallowed
     txt = "User-agent: *\nAllow: /\n" + "".join(f"Disallow: {d}\n" for d in dis) + f"Allow: /api/public/img/\nSitemap: {origin(req)}/sitemap.xml\n"
     return Response(content=txt, media_type="text/plain")
 
 
-TITLES = {"/": "Interior design for your flat", "/homes": "Find my flat", "/portfolio": "Portfolio", "/process": "Our process", "/visit": "Visit us",
-          "/inspiration": "Inspiration", "/films": "Films", "/privacy": "Privacy", "/terms": "Terms", "/price-calculator": "Price calculator"}
+TITLES = {"/": "Interior design for your flat", "/process": "How we work", "/visit": "Visit us", "/book-visit": "Book a visit", "/why-vv": "Why VV Interio",
+          "/privacy": "Privacy", "/terms": "Terms", "/price-calculator": "Price calculators"}
 
 
 async def seo_for(path, req):
@@ -597,30 +597,11 @@ async def seo_for(path, req):
     name = b.get("studio_name") or "VV Interio"
     title, desc, image = TITLES.get(path.rstrip("/") or "/", "Page not found"), lang_of(DEFAULT["subheadline"], "en"), None
     c = await content()
-    m = re.match(r"^/inspiration/([a-z0-9-]+)/?$", path)
-    if m:
-        try:
-            ib = await inspiration_board(m.group(1))
-            return {"title": ib["seo"]["title"], "description": ib["seo"]["description"], "image": ib["seo"]["image"]}
-        except AppError:
-            pass
     if path == "/":
-        desc = lang_of(c["subheadline"], "en")
-    m = re.match(r"^/homes/([a-z0-9-]+)(?:/([a-z0-9]+)/([a-z0-9]+))?/?$", path)
-    try:
-        if m and m.group(2):
-            f = await flat_page(m.group(1), m.group(2), m.group(3))
-            title = f"{f['flat_type']} · {f['tower']} {f['number']} · {f['society']['name']}"
-            desc = f"{f['bhk']} · {f['carpet_sqft']} sq ft carpet · Minimal, Modern and Luxe looks designed for this flat."
-            image = (f.get("og_image") or {}).get("large")
-        elif m:
-            s = await society_page(m.group(1))
-            title, desc = f"{s['name']} · flat types and looks", f"Interior looks for every flat type at {s['name']}, {s.get('city') or ''}."
-    except AppError:
-        title = "Page not found"
+        desc = "Warm, practical interiors for your flat — price your kitchen, wardrobes, TV unit, false ceiling or full home in a minute, then call, WhatsApp or visit us."
     if not image:
-        h = (await site(req))["hero"]
-        image = h[0]["large"] if h else None
+        import web2
+        image = ((await web2.site_images()).get("hero") or {}).get("large")  # WEB2: link previews use site imagery only
     return {"title": f"{title} · {name}", "description": desc, "image": image}
 
 

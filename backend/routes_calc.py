@@ -82,38 +82,10 @@ async def rate_book(version=None):
 
 # ---------- photos ----------
 async def level_photos(flow, theme, used=None):
-    used = used if used is not None else set()
-    words, areas = PHOTO_MAP[flow]
-    rx = "|".join(words)
-    out = []
-    q = {"approved_themes": theme.lower(), "status": {"$ne": "draft"}, "category_retired": {"$ne": True}, "hero_asset": {"$ne": None},
-         "$or": [{k: {"$regex": rx, "$options": "i"}} for k in ("source_room", "rooms", "family_name", "category_name", "context.room")]}
-    async for it in db.items.find(q, {"_id": 0, "key": 1, "title": 1, "hero_asset": 1, "images": 1}).limit(30):
-        a = await db.assets.find_one({"id": it["hero_asset"], "audience": "Public", "rights": {"$in": list(CONFIRMED)}}, {"_id": 0, "id": 1, "width": 1, "height": 1})
-        if a and a["id"] not in used:
-            used.add(a["id"])
-            alt = next((im.get("alt") for im in it.get("images", []) if im.get("asset_id") == a["id"] and im.get("alt")), None)
-            out.append({"url": f"/api/public/media/{a['id']}/card", "title": it["title"], "alt": alt or it["title"], "label": "VV catalogue design",
-                        "w": a.get("width"), "h": a.get("height")})
-        if len(out) == 3:
-            return out
-    if len(out) >= 2:
-        return out
-    refs = [r async for r in db.free_refs.find({"kind": "room", "area": {"$in": areas}}, {"_id": 0})]
-    area_first = flow == "ceiling"
-    refs.sort(key=lambda r: (areas.index(r["area"]), r.get("suggested_theme") != theme, r["code"]) if area_first
-              else (r.get("suggested_theme") != theme, areas.index(r["area"]), r["code"]))
-    for r in refs:
-        if len(out) == 3:
-            break
-        if r["asset_id"] in used and not area_first:
-            continue
-        if not await db.assets.find_one({"id": r["asset_id"], "audience": "Public", "rights": {"$in": list(CONFIRMED)}}, {"_id": 1}):
-            continue
-        used.add(r["asset_id"])
-        out.append({"url": f"/api/public/media/{r['asset_id']}/card", "title": r["name"], "alt": r["name"], "label": "Illustrative reference",
-                    "credit": r.get("chip"), "code": r["code"], "w": (r.get("original_size") or [None, None])[0], "h": (r.get("original_size") or [None, None])[1]})
-    return out
+    """WEB2: calculator pictures are site imagery made for the website (never catalogue / library pictures)."""
+    import web2
+    im = (await web2.site_images()).get(flow)
+    return [{"url": im["src"], "title": FLOW_NAMES.get(flow, flow), "alt": im["alt"], "label": "Illustration", "w": im["w"], "h": im["h"]}] if im else []
 
 
 async def with_photos(result):

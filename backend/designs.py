@@ -2,7 +2,7 @@
 The 15 original styles are designs 01–05 (ids, recipes, looks, selections untouched); 57 new designs come from hand-written briefs (designs_briefs.py)."""
 from typing import Optional
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 
 import designs_briefs as B
@@ -418,8 +418,11 @@ def pub_pic(p, room=None, design=None):
 
 
 @public_router.get("/picture/{pid}/{variant}", summary="Stored copy of a picture used by a Live design (assets stay Private; this route is the rights gate, ID1 Q-434)")
-async def public_picture(pid: str, variant: str):
+async def public_picture(pid: str, variant: str, request: Request, token: Optional[str] = None):
+    import web2
     from fastapi import Response
+    if not await web2.staff_or_tv(request, token):  # WEB2: design pictures only for signed-in staff or the paired TV (?token=)
+        raise AppError(404, "No such picture")
     from starlette.concurrency import run_in_threadpool
     from storage import get_object
     if variant not in ("thumb", "card", "large"):
@@ -433,7 +436,7 @@ async def public_picture(pid: str, variant: str):
     if not v:
         raise AppError(404, "No such picture")
     data, ct = await run_in_threadpool(get_object, v["path"])
-    return Response(content=data, media_type=ct or "image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
+    return Response(content=data, media_type=ct or "image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
 
 
 @public_router.get("/{code}", summary="Public design page (ID3 REQ-700): Live designs only — number, name, story, palette, materials and every room picture with credit")
