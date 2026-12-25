@@ -1,0 +1,32 @@
+{
+ "phase": "CONF2",
+ "passed": 8,
+ "failed": 1,
+ "retest_needed": true,
+ "bugs": [
+  {"severity": "high", "criterion": "JRN-2045 no flat linked", "title": "No-flat meeting: Heart and Summary show the 'Bring the flat from our records' gate instead of the Confirm control; no 'Link flat' button anywhere; Summary also shows raw red 'Link a family flat to this meeting first · Ref VV-…' errors",
+   "evidence": "Browser conf2-no-flat-link-flat on fresh tscheck family (no flat) + POST /families/{id}/present session: Heart → hub-confirm-link-flat count 0, hub-confirm-bottom-link-flat count 0; Summary → summary-final-confirm-status not found; screenshot shows two red lines 'Link a family flat to this meeting first · Ref VV-AED9982C68CF' and 4x 400 console errors. API cross-check is healthy: GET /api/card1/17d9f99db56c/hub → 200 {\"vv\":false,\"no_flat\":true,\"reason\":\"Link the family's flat to this meeting to confirm\",\"family_id\":\"4939f1bb9480\"}. So ConfirmControl's no_flat branch is never rendered because the chapter-level flat gate replaces the whole Heart/Summary content (frontend-only)."}
+ ],
+ "notes": [
+  "improvement: hub-load error text doubles the prefix — 'Couldn't load Confirm — Couldn't load Confirm — something went wrong — try again. Ref ABCD1234' (ConfirmControl prepends 'Couldn't load Confirm — ' to a server message that already starts with it).",
+  "note: hub-load error uses errMsg, not errWithRef: if a 5xx comes back without a Ref inside error.message (e.g. a gateway 502/504 or error.reference only), no Ref is shown. Real backend failure() embeds 'Ref XXXXXXXX' in the message, so normal server errors do show the Ref.",
+  "note: Heart Confirm moves the meeting to Summary after success (MEET3 behaviour), so 'Confirmed · version N' is shown on Summary rather than on the Heart header; profile 'Confirmed selections' showed the new version ~1 s after navigation.",
+  "JRN-2043/2044 (legacy family + VV flat without model) are covered by the backend lane only (test_tscheck_conf2.py: test_older_family_confirms, test_older_family_customise_change_enables_confirm_again, test_vv_with_model...); the UI path uses the same ConfirmControl verified in the browser checks.",
+  "JRN-2047 estimator read-only reason in UI not browser-checked; API rejects estimator confirm (403-class) and version unchanged."
+ ],
+ "action_items": [
+  {"type": "fix_bug", "severity": "high", "detail": "Render ConfirmControl (reason + 'Link flat' → /families/<id>) on Heart (top+bottom) and Summary for meetings with no flat, instead of / alongside the 'Bring the flat from our records' gate; stop the 400 'Link a family flat…' error lines on Summary."}
+ ],
+ "data_safety": "Only test-only fixture session 5de46e07c8b8 (tscheck Meas Family) was confirmed (now ~v14) plus hearts added to it (jewel 06085c20…, gap:19d0a57b2a68, board:UVB1M vibe look in Living). Created tscheck families 'tscheck conf2 noflat …' (4939f1bb9480, c4e28d3eef83) with present sessions — left as residue. No real family or session 6082519799f4 touched; test_tscheck_conf2.py snapshot assert (0 selection changes outside fixtures) passed. Zero paid AI.",
+ "checks": [
+  {"criterion": "JRN-2040/2043/2044/2048 backend (VV every heart shape, older family, no-flat API, failure injection, no data loss)", "name": "e1_tests/test_tscheck_conf2.py", "lane": "backend", "status": "passed", "evidence": "5 passed in 32.6s"},
+  {"criterion": "JRN-2047 roles", "name": "e1_tests/test_tscheck_conf2_roles.py", "lane": "backend", "status": "passed", "evidence": "POST /card1/5de46e07c8b8/confirm 200 for owner/consultant/frontdesk/designer with version n+1; estimator 401/403 and version unchanged. 5 passed"},
+  {"criterion": "JRN-2040 Heart Confirm (VV with model, Home Jewel + AI concept)", "name": "conf2-heart-confirm-vv-model", "lane": "browser", "status": "passed", "evidence": "Heart top+bottom 'Confirm · version 6' → sheet → Confirm → Summary 'Confirmed · version 6' disabled; /families/799f08634b6c confirmed-selections shows 'Version 6' 1064 ms after nav"},
+  {"criterion": "JRN-2041 Summary Final confirmation after Keep toggle", "name": "conf2-summary-keep-off-confirm", "lane": "browser", "status": "passed", "evidence": "Keep ON→OFF flips summary-final-confirm 'Confirmed · version N' → 'Confirm · version N+1'; sheet → Confirm → 'Confirmed · version N+1'; hub API n == N+1"},
+  {"criterion": "JRN-2042 nothing new", "name": "conf2-nothing-new-disabled", "lane": "browser", "status": "passed", "evidence": "hub-confirm, hub-confirm-bottom, summary-final-confirm all 'Confirmed · version N' disabled (opacity 0.5) + status 'Nothing new to confirm'; no Couldn't text"},
+  {"criterion": "JRN-2045 no flat linked", "name": "conf2-no-flat-link-flat", "lane": "browser", "status": "failed", "evidence": "Heart link-flat top/bottom count 0/0; Summary status not found; flat gate + red 'Link a family flat to this meeting first · Ref VV-…' shown. API hub 200 no_flat:true reason+family_id"},
+  {"criterion": "JRN-2046 server/network error", "name": "conf2-error-ref-retry", "lane": "browser", "status": "passed", "evidence": "route hub→500: 'Couldn't load Confirm — … Ref ABCD1234' + Retry; unroute+Retry → 'Confirm · version N+1'; route confirm→500: inline '… · Ref ABCD1234' + Retry, selections JSON unchanged, version still N; unroute+Retry → Summary 'Confirmed · version N+1'"},
+  {"criterion": "JRN-2048 no data loss", "name": "e1_tests/test_tscheck_conf2.py::fx snapshot", "lane": "backend", "status": "passed", "evidence": "fixture teardown assert REAL() == before (0 selection changes outside fixtures) passed"},
+  {"criterion": "JRN-2043/2044 legacy + VV flat without model confirm", "name": "e1_tests/test_tscheck_conf2.py::test_older_family_*", "lane": "backend", "status": "passed", "evidence": "older family hub no error, POST confirm 200; Customise change re-enables Confirm (changed True)"}
+ ]
+}

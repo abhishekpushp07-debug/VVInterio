@@ -1,0 +1,27 @@
+{
+  "iteration": 173,
+  "phase": "WEB2",
+  "passed": 7,
+  "failed": 0,
+  "blocked": 1,
+  "retest_needed": true,
+  "bugs": [],
+  "notes": [
+    {"type": "note", "detail": "The calculators dropdown in the top nav only exists on site pages that use the full header (such as `/`). Calculator pages show a smaller header with just a 'Price calculator' link and no dropdown. All 5 calculators open in one tap from `/` through the home cards and the nav dropdown."},
+    {"type": "note", "detail": "No quotation exists for fixture family 799f08634b6c, so the /q/<token> quote link could not be created on the fixture. It was not exercised in this run. The builder suite covers the other token flows."},
+    {"type": "note", "detail": "The brand kit was set to tscheck values through the Studio Brand kit UI, then put back to all-empty with PATCH /api/brand. Afterwards GET /api/brand showed phone, whatsapp, email, address, map_url and hours all '' and /api/public/brand showed contact {}."}
+  ],
+  "action_items": [
+    {"type": "fixture_data", "severity": "medium", "detail": "JRN-2086 favourites link: POST /api/families/799f08634b6c/favourites/share returned 200 with a token, but GET /api/public/favourites/<token> returned 400 'This flat has no flat type yet' (raised in selection.py:49, which WEB2 did not change). The fixture's flat has no flat type, so the favourites link can't be checked on fixture 5de46e07c8b8. Either give the fixture flat a type or name another test-only fixture. The test token was revoked afterwards (DELETE returned {revoked:true})."}
+  ],
+  "checks": [
+    {"criterion": "JRN-2082/2085/2087 builder suite (closed APIs 404, site payload, images, brand contact lines, sitemap/robots, calc maths, leak crawl)", "name": "e1_tests/test_tscheck_web2.py", "lane": "backend", "status": "passed", "evidence": "7 passed in 30.6s, including a crawl of every public GET checking for library asset ids, society names and design codes"},
+    {"criterion": "JRN-2086 token links + JRN-2088 enquiry/visit", "name": "e1_tests/test_tscheck_web2_tokens.py", "lane": "backend", "status": "blocked", "evidence": "6 of 7 passed: /public/share/<token> 200 and 404/410 after revoke; /public/microsite/<token> 200; POST /public/estimates (kitchen L 10x8) 200 and GET /public/estimates/<token> 200; TV claim then GET /public/tv/state 200; POST /public/enquiry with tscheck name 2xx; /public/visits/options 200. Failed: GET /public/favourites/<token> returned 400 'This flat has no flat type yet' because of fixture data (see action_items)."},
+    {"criterion": "JRN-2080 new home page", "name": "web2-home-layout-viewports", "lane": "browser", "status": "passed", "evidence": "Run on the preview (ingress) URL. At 360/390/768/1280/1920 the hero, logo, tagline, CTAs, 5 calculator cards, process, why-VV, contact and footer are all present. Horizontal overflow is 0 at every width. Exactly one hero-image is visible, at top 69 and left 0, full width"},
+    {"criterion": "JRN-2081/2082 contact + brand kit", "name": "web2-brand-kit-contact-links", "lane": "browser", "status": "passed", "evidence": "Owner saved the Brand kit (PATCH /api/brand 200). Signed out at 390, `/` shows tel:, wa.me, mailto: and Google Maps links plus the hours text, the sticky Call and WhatsApp buttons, and the hero call button. The brand kit was restored to empty afterwards"},
+    {"criterion": "JRN-2083 calculators", "name": "web2-calculators-one-tap", "lane": "browser", "status": "passed", "evidence": "Each home-calc-<flow> card and each site-nav-calc-<flow> dropdown item goes to /price-calculator/<flow> for kitchen, wardrobe, living, ceiling and full_home. The estimate link is covered by the backend test"},
+    {"criterion": "JRN-2084 closed pages", "name": "web2-closed-pages-redirect", "lane": "browser", "status": "passed", "evidence": "/homes, /homes/aranya-heights, a flat URL, /portfolio, /inspiration, /inspiration/living-room, /designs/VV-1001 and /films all land on `/`. No 200 responses from /api/public/(societies|flat-lookup|flats|looks|inspiration|designs)"},
+    {"criterion": "JRN-2089 staff unaffected", "name": "web2-staff-meeting-unaffected", "lane": "browser", "status": "passed", "evidence": "Owner signed in, opened /present/5de46e07c8b8 and checked each chapter: the Welcome walkthrough frame shows, Home Jewels loads (hero plus more than 3 library images loaded with naturalWidth>0), the Notes panel opens and the Heart hub loads. The meeting chapter was restored afterwards"},
+    {"criterion": "JRN-2087/2088 sitemap/robots (backend) cross-ref", "name": "e1_tests/test_tscheck_web2.py::test_sitemap_and_robots", "lane": "backend", "status": "passed", "evidence": "The sitemap lists only open pages plus /price-calculator/<flow>, and robots.txt disallows the closed pages"}
+  ]
+}

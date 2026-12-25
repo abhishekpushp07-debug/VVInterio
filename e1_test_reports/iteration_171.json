@@ -1,0 +1,54 @@
+{
+  "iteration": 171,
+  "phase": "NOTE2",
+  "passed": 8,
+  "failed": 2,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "id": "NOTE2-B1",
+      "severity": "high",
+      "criterion": "JRN-2068 privacy (REQ-2802: never show notes on share links)",
+      "title": "Family share link book (/api/public/share/{token}/book) includes every 'Notes · <Step>' page from the confirmed version",
+      "evidence": "Signed out: POST /api/families/799f08634b6c/shares -> 200 token; GET /api/public/share/<token>/book -> 200, and its pages have kind 'notes' with titles 'Notes · Your home', 'Notes · InDesign', 'Notes · Vibe board', 'Notes · Pattern', 'Notes · Specific', 'Notes · Inspirational', 'Notes · World of Aesthetics', 'Notes · Products', 'Notes · Colours', 'Notes · Home Jewels', 'Notes · Heart', 'Notes · Summary', each holding the typed tscheck-n2 text. The share page JSON, the paired TV state (all 6 chapters) and the microsite are clean. Failed on the first run and on the rerun (test_tscheck_note2_privacy.py). The share-link book seems to reuse the version book without removing notes pages and item note2 fields (the TV gets them stripped by note1.tv_safe). The spec deviation 'Notes print in the version PDF by design' covers the staff PDF only. It does not cover the public share link. Both test shares were revoked."
+    },
+    {
+      "id": "NOTE2-B2",
+      "severity": "medium",
+      "criterion": "JRN-2062 room-aware (Home Jewels)",
+      "title": "Home Jewels: the Notes panel opens on a room left over from Inspiration, not the jewels room in view",
+      "evidence": "Present 5de46e07c8b8 › Home Jewels: clicking jewels-room-65601a0bcf (tscheck Metre room, chip highlighted) and then Notes still opened with note2-room-e38504f2f0 (Living room) aria-pressed=true. The same happened after waiting 3 s and in both directions. On the first run Living was clicked and the panel opened on a different room. Likely cause: pages/p5/Present.jsx:117 computes noteRoom = s.focus?.p3_space || s.focus?.jewel_room || s.focus?.heart_room, so a stale p3_space from Inspiration wins over jewel_room. Notes can still be filed under the right room by tapping its chip in the panel. Backend is healthy: GET /api/note2/5de46e07c8b8 -> 200, rooms [Living room, tscheck Metre room, Whole home]."
+    }
+  ],
+  "action_items": [
+    {
+      "type": "note",
+      "item": "JRN-2069 Estimator UI: the Estimator has no page where notes can be seen. GET /api/present/5de46e07c8b8 and GET /api/families/799f08634b6c both return 403 'Only the owner, consultants, designers or front desk can manage families', so the meeting and the profile do not load. At the API level read-only works: GET /note2/{sid} returns can_edit=false and GET /note2/families/{fid} returns 200, and the PUT is rejected with 403 (checked in the backend tests). Product needs to decide whether REQ-2803 needs a page the Estimator can open."
+    },
+    {
+      "type": "coverage_note",
+      "item": "Steps not reachable in the UI on this fixture: InDesign (the old InDesign tab only shows for legacy meetings), Colours (moodboards chapter) and Products (no 'Choose items' button found on the Heart hub). Saving notes for indesign, colours and products was checked through the API only (PUT 200, notes printed in the version book). The other 9 steps were checked in the browser."
+    },
+    {
+      "type": "coverage_note",
+      "item": "Create PDF was not clicked (so no paid AI could run). The PDF's 'Notes · <Step>' sections, item notes and masked amounts ('(amount discussed)', no ₹) are covered by the existing test_tscheck_note2.py::test_version_book_prints_notes_masked_and_tv_never_shows_them, which uses pre5.book_of."
+    },
+    {
+      "type": "fixture_residue",
+      "item": "Fixture family 799f08634b6c (tscheck Meas Family) now has 2-3 more confirmed versions (v25/v26 and up) holding tscheck notes, frozen by design. All live step and item notes on session 5de46e07c8b8 were removed (GET shows 0 steps, 0 items). Card item:sofas:46 on this fixture was left un-hearted. Two family share links were revoked; the microsite link created on this fixture was revoked. No real families were touched, no families were created by my tests, and 6082519799f4 was not touched."
+    }
+  ],
+  "checks": [
+    {"criterion": "JRN-2060/2061 step notes on every step", "name": "note2-step-notes-every-step", "lane": "browser", "status": "passed", "evidence": "In fixture 5de46e07c8b8, note2-step-btn data-step was home/vibe/pattern/specific/inspirational/woa/jewels/heart/summary in turn. On each step: add a point, Save, 'Saved' shown, the count went up by 1, the URL stayed the same. The API showed a separate key for each step, e.g. home|whole, specific|e38504f2f0, summary|whole."},
+    {"criterion": "JRN-2060/2061 + validation + Estimator PUT 403", "name": "test_tscheck_note2_api.py", "lane": "backend", "status": "passed", "evidence": "PUT /api/note2/{sid}/step colours/whole -> 200, then GET shows the point. A 501-character point -> 422. Unknown step -> 404. Estimator GET can_edit=false; Estimator PUT -> 403. Empty points -> 200 and the note is removed. PUT for indesign, colours and products -> 200."},
+    {"criterion": "JRN-2062 room-aware", "name": "note2-jewels-room-aware", "lane": "browser", "status": "failed", "evidence": "After choosing tscheck Metre room in Home Jewels, the Notes panel showed note2-room-e38504f2f0 (Living) pressed. Expected the room in view. Bug NOTE2-B2."},
+    {"criterion": "JRN-2063/2064 item notes", "name": "note2-item-note-woa", "lane": "browser", "status": "passed", "evidence": "Hearted WoA item:sofas:46. The note mark overlaps ⓘ by 0 px² and ♥ by 0 px². Saved a note, data-has-note=true, card-details-note shows the text, Summary shows '— tscheck-n2item…'. Un-heart showed the 'Keep the note on this item?' toast: Keep kept the note; re-heart, un-heart, Delete showed 'Note deleted'."},
+    {"criterion": "JRN-2065 freeze + re-confirm", "name": "test_tscheck_note2_freeze.py", "lane": "backend", "status": "passed", "evidence": "POST /card1/{sid}/confirm -> version N and hub changed=false. Editing the note -> changed=true. Confirm again -> N+1. GET /meet3/families/{fid}/confirmed has the old text in version N and the new text in N+1. GET /note2/families/{fid} shows the new text."},
+    {"criterion": "JRN-2065/2066/2071 existing suite (freeze, book notes masked, TV-safe, NOTE1 snapshot unchanged)", "name": "test_tscheck_note2.py", "lane": "backend", "status": "passed", "evidence": "5 passed in 35.65s, including the snapshot asserting NOTE1 sum_notes, remarks, hearts, versions and step_notes outside the fixtures are unchanged."},
+    {"criterion": "JRN-2066/2067 PDF + profile", "name": "note2-profile-confirmed-and-live-notes", "lane": "browser", "status": "passed", "evidence": "On /families/799f08634b6c, note2-profile-live shows 'tscheck-n2freeze new' and not the old text. In Confirmed selections, the newest version's details show the new text and the one before shows the old text only."},
+    {"criterion": "JRN-2068 privacy (TV / share / microsite)", "name": "test_tscheck_note2_privacy.py", "lane": "backend", "status": "failed", "evidence": "TV paired via /present/{sid}/tv and /public/tv/claim; /public/tv/state was clean in all 6 chapters. /public/microsite/{token} was clean. /public/share/{token} page was clean, but /public/share/{token}/book contains 12 'Notes · …' pages. Failed on the rerun too. Bug NOTE2-B1."},
+    {"criterion": "JRN-2069 Estimator read-only in browser", "name": "note2-estimator-read-only", "lane": "browser", "status": "blocked", "evidence": "Signed in as the Estimator. /present/5de46e07c8b8 does not render because the API returns 403. The profile fallback /families/799f08634b6c also gets 403 and note2-profile-live is not found. The access block predates this phase. API read-only was verified in the backend tests."},
+    {"criterion": "JRN-2070/2072 failed save + fit", "name": "note2-failed-save-retry-and-fit", "lane": "browser", "status": "passed", "evidence": "With the PUT stubbed to 500: note2-error shows 'Not saved … your text is kept', the button reads Retry, and the text stays. After removing the stub, Retry shows 'Saved'. Notes button vs walkthrough overlap was 0 px² at 1280 and at 390, with 0 px horizontal overflow."},
+    {"criterion": "JRN-2071 legacy notes untouched", "name": "note1-older-family-legacy-remark", "lane": "browser", "status": "passed", "evidence": "Reran the existing NOTE1 legacy check by name: the older family's legacy remark still shows as before. The snapshot side is covered by test_tscheck_note2.py (passed)."}
+  ]
+}

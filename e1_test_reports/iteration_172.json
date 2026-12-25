@@ -1,0 +1,37 @@
+{
+  "iteration": 172,
+  "mode": "retest",
+  "phase": "NOTE2",
+  "passed": 9,
+  "failed": 1,
+  "bugs": [
+    {
+      "id": "NOTE2-B2b",
+      "severity": "low",
+      "criterion": "JRN-2062 room default (Home Jewels)",
+      "title": "Home Jewels: if Notes is tapped before the new room has loaded, the panel opens on the previous room",
+      "evidence": "The room is right once the store has loaded. New check note2-room-default-at-tap waits for the picked chip to highlight, then taps Notes, and PASSES for Metre, Living, Whole home and Metre again. The old check note2-jewels-room-aware taps Notes straight after the room chip and FAILS every run: it picked jewels-room-65601a0bcf, the panel opened with note2-room-65601a0bcf aria-pressed=false and the previous room or Whole home pressed. Cause in present2/JewelStore.jsx:58-61: onFocus({jewel_room}) runs only after GET /hj3/{sid}/store returns (useEffect on d.room), not on setRoom in the chip onClick (line 80). Until then lastFocus still holds the old room. Possible fix: send focus from the chip onClick (or from the room state) right away. Backend is healthy: GET /api/note2/5de46e07c8b8 200 with rooms Living room, tscheck Metre room, Whole home."
+    }
+  ],
+  "action_items": [
+    {"type": "note", "detail": "The briefing asks for a 'test_*share*' backend suite, but no file matches that name in e1_tests. I ran the share-link book suites test_tscheck_book1.py and test_tscheck_book2_qa.py instead: 19 passed."},
+    {"type": "blocked_carryover", "detail": "note2-estimator-read-only was not re-run: it was blocked in iteration 171 and is not in this matrix. The estimator API read-only behaviour is still covered by test_tscheck_note2_api.py, which passed."},
+    {"type": "note", "detail": "The 4 note2 backend files share fixture 5de46e07c8b8, so they can disturb each other when run in one session. test_tscheck_note2.py failed its teardown snapshot when run alongside the others and passed alone (6/6). The browser check note2-profile-confirmed-and-live-notes depends on version order and failed after my new confirm. It passed after re-running test_tscheck_note2_freeze.py. Run these one at a time."},
+    {"type": "note", "detail": "My new test_tscheck_note2_share_retest.py clears the Summary/Whole-home step note and the item note on gap:19d0a57b2a68 (a tscheck heart) in its cleanup. Both are on the test-only fixture. The share link it created was revoked."}
+  ],
+  "retest_needed": true,
+  "checks": [
+    {"criterion": "JRN-2068 share privacy", "name": "test_tscheck_note2_share_retest.py", "lane": "backend", "status": "passed", "evidence": "PUT /note2/5de46e07c8b8/step + /item 200; POST /card1/{sid}/confirm 200; POST /families/799f08634b6c/shares 200; GET /public/share/{tok}/book 200: no mark text, no \"note2\", no kind=notes pages, n == 1..total; GET /public/share/{tok} has no mark; staff GET /card1/{sid}/versions/{v} still has the step and item notes; share revoked."},
+    {"criterion": "JRN-2068 share privacy (TV + microsite + share)", "name": "test_tscheck_note2_privacy.py", "lane": "backend", "status": "passed", "evidence": "Was failed in iteration 171. Now passes: TV state for all 6 chapters, the share page and book, and the microsite carry no tscheck-n2 text."},
+    {"criterion": "JRN-2062 room default", "name": "note2-room-default-at-tap", "lane": "browser", "status": "passed", "evidence": "Jewels: Metre -> note2-room-65601a0bcf pressed; Living -> e38504f2f0; Whole home -> whole; Metre again. Inspiration Pattern chips p3-chip-pattern-e38504f2f0 and -65601a0bcf -> matching panel room pressed. Each pick waits for its chip highlight before Notes is tapped."},
+    {"criterion": "JRN-2062 room default (immediate tap)", "name": "note2-jewels-room-aware", "lane": "browser", "status": "failed", "evidence": "Tapping Notes right after jewels-room-65601a0bcf: the panel's note2-room-65601a0bcf has aria-pressed=false (the previous room or Whole home is pressed). Failed on the first run and on the rerun. See bug NOTE2-B2b."},
+    {"criterion": "Regression", "name": "test_tscheck_note2.py", "lane": "backend", "status": "flaky", "evidence": "Teardown snapshot mismatch (step_notes/pre5_versions) when run together with the other note2 files on the same fixture; 6 passed when run alone."},
+    {"criterion": "Regression", "name": "test_tscheck_note2_api.py", "lane": "backend", "status": "passed", "evidence": "All passed."},
+    {"criterion": "Regression", "name": "test_tscheck_note2_freeze.py", "lane": "backend", "status": "passed", "evidence": "1 passed (run twice)."},
+    {"criterion": "Regression (share-link suites)", "name": "test_tscheck_book1.py + test_tscheck_book2_qa.py", "lane": "backend", "status": "passed", "evidence": "19 passed."},
+    {"criterion": "Regression", "name": "note2-step-notes-every-step", "lane": "browser", "status": "passed", "evidence": "DONE home,vibe,pattern,specific,inspirational,woa,jewels,heart,summary"},
+    {"criterion": "Regression", "name": "note2-item-note-woa", "lane": "browser", "status": "passed", "evidence": "overlap info 0 heart 0; item note shown in Summary."},
+    {"criterion": "Regression", "name": "note2-failed-save-retry-and-fit", "lane": "browser", "status": "passed", "evidence": "1280 and 390: overlap 0, hoverflow 0; 'Not saved' then Retry."},
+    {"criterion": "Regression", "name": "note2-profile-confirmed-and-live-notes", "lane": "browser", "status": "flaky", "evidence": "First run: the 2nd-newest version held 'freeze new' because my share test had confirmed a newer version. Passed after re-running the freeze fixture (7 confirmed rows with notes)."}
+  ]
+}

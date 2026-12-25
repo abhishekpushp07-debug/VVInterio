@@ -117,6 +117,9 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-96 | Home Jewels as horizontal rows per category, each with "Show all (N)", best-first | Consultant / Family | LIVE3 |
 | F-97 | Premium content: False ceiling (Inspirational + WoA), Bedside tables, Beds — hide weak pictures reversibly, add CEO-reviewed AI designs (₹1,500 cap) | Consultant / Family | CONT1 |
 | F-98 | Home Jewels quality: CEO review of free-source jewels, weak ones hidden reversibly | Consultant / Family | CONT1 |
+| F-99 | Confirm (Heart + Summary) always works or explains why in plain words — never a dead/missing button | Consultant | CONF2 |
+| F-100 | Notes at every presentation step (InDesign, Pattern, Spaces, Products/WoA, Inspirational, Home Jewels, Vibe board) + per-item note when selecting; frozen into the version, PDF and profile; never on TV | Consultant / Family | NOTE2 |
+| F-101 | Public website: beautiful vibrant home page with VV Interio contact details and every calculator one tap away; designs, products, flats, societies, inspiration and portfolio closed to the public (family share links keep working) | Public visitor | WEB2 |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |
 | F-16 | Default resolution & safe changes: replace / omit / retain overrides, multi-room apply, undo, change log | Consultant | 4 |
@@ -193,6 +196,8 @@ Build cycles (each has its own requirement.md + journeys.md, written right befor
 - 23 Dec 2026: HJ5 Pinterest Sheet 2 DONE (832 jewels; ₹39.85 AI). MEAS1 feet+inches DONE web (it163→164) + mobile (2427419). Not deployed.
 - OWNER LIVE FEEDBACK 23 Dec (screenshot from the VV · Olive walkthrough): LIVE3 → [live3/requirement](live3/requirement.md) · [journeys](live3/journeys.md) (walkthrough logo, Home Jewels rows + Show all) → CONT1 → [cont1/requirement](cont1/requirement.md) · [journeys](cont1/journeys.md) (False ceiling, Bedside tables, Beds, Home Jewels quality; ₹1,500 AI cap, CTO).
 - 24 Dec 2026: LIVE3 DONE (it165→166, commits 6affb45, cc0ab95). CONT1 DONE (it167→168, 8b3b77f): hides FC Insp 448→245, FC WoA 137→21, Bedside 50→20, Beds 647→304, free HJ 372→296 (all Undo-able); 62 AI concepts published (FC 27, Bedside 28, Bed 7) AI-first in those categories; Owner steer: upper-middle-class, buildable, no repeats. AI spend ₹1,942 (cap raised to ₹2,100 by CTO). Phone app: LIVE3 rows/walkthrough bar not mirrored yet. Not deployed.
+- 24 Dec 2026 · DEPLOYED by Owner. OWNER LIVE FEEDBACK: CONF2 → [conf2/requirement](conf2/requirement.md) · [journeys](conf2/journeys.md) (confirm broken on Heart + Summary) → NOTE2 (notes everywhere) → WEB2 (public home page + lock designs/products/flats).
+- 24 Dec 2026 · CONF2 DONE (it169→170; 04940ed, 1ebc8c1). NOTE2 DONE (it171→172; cafc743, 3ab556c, 94d4738). WEB2 DONE (it173 7/8 + builder fixture check for favourites/quote; 60a2605, 952da1c). Brand kit contact fields empty in preview — Owner fills live. Quote-link 409 in pod = test write guard (server.py:133), not a live issue. Not deployed. Expo parity pending for LIVE3/CONF2/NOTE2.
 
 Pocket mapping: each phase lists the PDF pocket IDs it covers; the builder updates the in-app ledger only for pockets that were actually tested.
 

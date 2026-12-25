@@ -1,0 +1,22 @@
+{
+ "phase": "CONF2", "mode": "retest", "passed": 8, "failed": 0, "retest_needed": false,
+ "bugs": [],
+ "action_items": [],
+ "notes": [
+  "note: after bringing the flat to a meeting that has no confirmed version yet, the control reads 'Confirm' and not 'Confirm · version 1'. ChooseHub.jsx:65 only adds the version number when hub.version exists. Confirming then shows 'Confirmed · version 1', so the flow works and only the label differs from the acceptance wording.",
+  "note: the 504 message also ends with a Ref the browser generates itself ('· Ref 0B22B7D1'), even though the server sent none. The expected 'server took too long… wait a minute and refresh' text is shown.",
+  "fixture disclosure: there is no API to delete a family, so the tscheck families could not be removed: e86aaf5f3be2/e8a9233b007e (earlier run) and c486badcf26d/b45cfc99daf6. The passing run linked unlinked unit 2dca72068f75 (Sea Breeze Towers A-101) to tscheck family c486badcf26d. Before that, the unit was linked to no family.",
+  "Removed the superseded check conf2-no-flat-link-flat, which tested the old 'Link flat → profile' design. It is replaced by conf2-no-flat-bring-flat.",
+  "The previous 'Couldn't load Confirm' appearing twice (improvement in iteration 169) is fixed: it now appears once."
+ ],
+ "checks": [
+  {"criterion":"JRN-2045 no-flat meeting","name":"conf2-no-flat-bring-flat","lane":"browser","status":"passed","evidence":"Fresh tscheck family with no flat + present session. Heart hub-confirm and hub-confirm-bottom status say 'Link the family's flat to this meeting to confirm' and show a 'Bring the flat' button; no-flat-hearts says 'No hearts saved yet'; 0 'Link a family flat…Ref' lines; the button scrolls #link-flat-gate into view. Summary is the same. 0 /api responses >=400. Linking via gate A-101 → summary 'Confirm' enabled → Confirm → 'Confirmed · version 1'."},
+  {"criterion":"Error text","name":"conf2-hub-error-text","lane":"browser","status":"passed","evidence":"Hub routed to 500: \"Couldn't load Confirm — something went wrong — try again. Ref ABCD1234\" (1 occurrence) + Retry. Hub routed to 504 with HTML and no Ref: \"Couldn't load Confirm — the server took too long or the connection dropped (504). Wait a minute and refresh before trying again · Ref 0B22B7D1\" + Retry."},
+  {"criterion":"Regression: Heart confirm","name":"conf2-heart-confirm-vv-model","lane":"browser","status":"passed","evidence":"Heart Confirm → sheet → Confirmed; the profile shows the version 1036 ms after navigation."},
+  {"criterion":"Regression: Summary after Keep","name":"conf2-summary-keep-off-confirm","lane":"browser","status":"passed","evidence":"Keep ON→OFF re-enables Confirm · version N+1; confirming → Confirmed · version N+1."},
+  {"criterion":"Regression: nothing new","name":"conf2-nothing-new-disabled","lane":"browser","status":"passed","evidence":"All 3 controls 'Confirmed · version N', disabled (opacity 0.5), 'Nothing new to confirm'."},
+  {"criterion":"Regression: error retry","name":"conf2-error-ref-retry","lane":"browser","status":"passed","evidence":"Hub 500 → Ref + Retry → recovers; confirm 500 → inline Ref + Retry, selections unchanged, version unchanged; Retry → Confirmed · version N+1."},
+  {"criterion":"Regression: legacy/VV no model/no flat/no data loss","name":"e1_tests/test_tscheck_conf2.py","lane":"backend","status":"passed","evidence":"Run together with the roles file: 11 passed in 35.26s, including the snapshot teardown REAL()==before."},
+  {"criterion":"Regression: roles","name":"e1_tests/test_tscheck_conf2_roles.py","lane":"backend","status":"passed","evidence":"POST /card1/{sid}/confirm 200 for owner/consultant/frontdesk/designer; estimator rejected, version unchanged."}
+ ]
+}
