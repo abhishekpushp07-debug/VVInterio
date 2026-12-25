@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calculator, CalendarDays, Clock, Hammer, Mail, MapPin, MessageCircle, Phone, Ruler, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { BrandLogo } from "../components/BrandLogo";
@@ -27,11 +28,26 @@ export function ContactCtas({ b, t, light }) {
   </>;
 }
 
+function useStaticHero(ref) {  // WEB2: index.html paints the hero picture before the app; keep it exactly under this section
+  const [el] = useState(() => document.getElementById("w2-hero"));
+  useLayoutEffect(() => {
+    if (!el || !ref.current) return undefined;
+    const sync = () => { const r = ref.current.getBoundingClientRect(); el.style.top = `${r.top + window.scrollY}px`; el.style.height = `${r.height}px`; };
+    el.style.display = "block"; sync();
+    const ro = new ResizeObserver(sync); ro.observe(ref.current); ro.observe(document.body);  // body: the header settling moves the hero
+    document.fonts?.ready.then(sync);
+    return () => { ro.disconnect(); el.style.display = "none"; };
+  }, [el, ref]);
+  return !!el;
+}
+
 function Hero({ site, t }) {
   const b = site?.brand || {};
-  return <section className="relative isolate overflow-hidden" data-testid="site-hero">
-    <img src={`${imgUrl(HERO)}/card`} srcSet={`${imgUrl(HERO)}/thumb 480w, ${imgUrl(HERO)}/card 960w, ${imgUrl(HERO)}/large 1264w`} sizes="100vw" alt="A warm living room with terracotta cushions and evening light"
-      fetchPriority="high" decoding="async" width="1264" height="848" className="absolute inset-0 -z-20 h-full w-full object-cover" data-testid="hero-image" />
+  const ref = useRef(null);
+  const pre = useStaticHero(ref);
+  return <section ref={ref} className={`relative isolate overflow-hidden ${pre ? "z-[2]" : ""}`} data-testid="site-hero">
+    {!pre && <img src={`${imgUrl(HERO)}/card`} srcSet={`${imgUrl(HERO)}/thumb 480w, ${imgUrl(HERO)}/card 960w, ${imgUrl(HERO)}/large 1264w`} sizes="100vw" alt="A warm living room with terracotta cushions and evening light"
+      fetchPriority="high" decoding="async" width="1264" height="848" className="absolute inset-0 -z-20 h-full w-full object-cover" data-testid="hero-image" />}
     <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(43,20,14,0.86)_0%,rgba(60,28,18,0.62)_42%,rgba(60,28,18,0.08)_78%)]" />
     <div className="mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-center gap-6 px-4 py-16 sm:px-6 md:min-h-[86vh]">
       <div className="w2-rise inline-flex w-fit items-center rounded-2xl bg-white/95 px-4 py-2.5 shadow-lg"><BrandLogo className="h-10 w-auto sm:h-12" testid="hero-logo" /></div>

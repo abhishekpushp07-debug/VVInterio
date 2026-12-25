@@ -392,6 +392,9 @@ async def public_img(asset_id: str, variant: str, req: Request):
     return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=86400" if await web2.is_site(asset_id) else "private, max-age=3600"})
 
 
+SITE_BYTES = {}
+
+
 @router.get("/public/site-image/{tag}/{variant}", summary="WEB2: a site image by its tag (stable URL, so the home page can preload its hero)")
 async def site_image(tag: str, variant: str):
     import web2
@@ -399,7 +402,10 @@ async def site_image(tag: str, variant: str):
     im = (await web2.site_images()).get(tag)
     if not im or variant not in VARIANTS:
         raise AppError(404, "Image not found")
-    data, mime = await _serve(im["id"], variant)
+    k = (im["id"], variant)
+    if k not in SITE_BYTES:  # WEB2: the hero is the page's LCP — keep the few site images in memory (≈0.5 MB)
+        SITE_BYTES[k] = await _serve(im["id"], variant)
+    data, mime = SITE_BYTES[k]
     return Response(content=data, media_type=mime, headers={"Cache-Control": "public, max-age=86400"})
 
 

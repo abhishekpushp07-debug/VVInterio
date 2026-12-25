@@ -1,7 +1,6 @@
 import "@/App.css";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { Toaster } from "./components/ui/sonner";
 import { LgDefs } from "./lib/lg";
 import { AuthProvider, useAuth } from "./lib/auth";
 import SiteShell from "./site/SiteShell";
@@ -9,6 +8,7 @@ import SiteHome from "./site/Home";
 import { ViewerProvider } from "./components/viewer/Viewer";
 
 const StaffRoutes = lazy(() => import("./StaffRoutes"));
+const Toaster = lazy(() => import("./components/ui/sonner").then((m) => ({ default: m.Toaster })));  // WEB2: off the home page critical path
 const SignIn = lazy(() => import("./pages/SignIn"));  // WEB2: not in the home page bundle
 const SharePage = lazy(() => import("./pages/SharePage"));
 const QuotePage = lazy(() => import("./pages/QuotePage"));
@@ -64,7 +64,7 @@ export default function App() {
         </ViewerProvider>
       </BrowserRouter>
       <LgDefs />
-      <Toaster position="bottom-center" toastOptions={{ className: "font-sans" }} />
+      <Suspense fallback={null}><Toaster position="bottom-center" toastOptions={{ className: "font-sans" }} /></Suspense>
     </AuthProvider>
   );
 }

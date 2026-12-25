@@ -26,6 +26,9 @@
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
+        <script>/* WEB2: the home hero picture paints before the app loads; the React hero sits on top of this same element (no swap, no shift) */
+            if (location.pathname === "/") { var h = "/api/public/site-image/hero/"; document.write('<div id="w2-hero" aria-hidden="true" style="position:absolute;left:0;right:0;top:69px;height:78vh;z-index:1;overflow:hidden;background:#3c1c12"><img alt="" data-testid="hero-image" fetchpriority="high" sizes="100vw" width="1264" height="848" src="' + h + 'card" srcset="' + h + 'thumb 480w, ' + h + 'card 960w, ' + h + 'large 1264w" style="width:100%;height:100%;object-fit:cover"></div><style>@media(min-width:768px){#w2-hero{height:86vh}}</style>'); }
+        </script>
         
     </body>
 </html>
