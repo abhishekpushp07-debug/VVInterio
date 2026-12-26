@@ -287,9 +287,21 @@ async def undo_items(x, user):
 vv1.UNDO_HOOKS["indesigns"] = undo_items
 
 
+async def is_on():
+    """IND4 step 0: IND3's UI ("InDesigns for this flat", "Made for your flat") is switched OFF while IND4 replaces it."""
+    return bool((await db.settings.find_one({"id": "ind3"}, {"_id": 0, "on": 1}) or {}).get("on"))
+
+
+@router.get("/ind3/settings", summary="IND3: is the per-flat InDesigns UI on (default OFF — replaced by IND4)")
+async def ind3_settings(user=Depends(current_user)):
+    return {"on": await is_on()}
+
+
 async def made_for(uid_, fam_rooms):
     """Meeting: this flat's uploaded InDesigns in order, each like a style — hero, story, a tour of the family's rooms (pictures matched by room name)."""
     import present2
+    if not await is_on():
+        return []
     p = uid_ and await present2.unit_pack(uid_)
     rows = (p or {}).get("indesigns") or []
     by = {key(r.get("name")): r for r in fam_rooms}

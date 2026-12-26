@@ -104,7 +104,7 @@ export function InDesigns({ path, owner = "model", title = "InDesigns for this f
   const [add, setAdd] = useState(false);
   const [open, setOpen] = useState(null);
   const [show, setShow] = useState(!collapsible);
-  const fetch = useCallback(() => api.get(`${path}/indesigns`).then((r) => setD({ ...r.data, owner })).catch(() => {}), [path, owner]);
+  const fetch = useCallback(() => api.get("/vv/ind3/settings").then((s) => (s.data.on ? api.get(`${path}/indesigns`).then((r) => setD({ ...r.data, owner })) : setD(null))).catch(() => {}), [path, owner]);  // IND4 step 0: OFF
   useEffect(() => { fetch(); }, [fetch, stamp]);
   useItemsChanged(fetch);
   const load = () => { fetch(); onChange && onChange(); };
