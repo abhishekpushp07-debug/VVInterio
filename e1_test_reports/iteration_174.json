@@ -1,0 +1,10 @@
+{"passed":4,"failed":0,"bugs":[],"action_items":[
+ {"type":"note","detail":"IND3 UI interactions (add sheet upload, rename, reorder, replace hero, hide per flat, archive+Undo, Front desk read-only, limit message, copy dialog, heart->confirm->book look line) verified via the existing backend suite test_tscheck_ind3.py (8 passed), not separate browser clicks. Seeded InDesigns were wiped by that suite and re-seeded via /tmp/ind3seed.py; model shows 2 / 20 again (browser re-run passed)."},
+ {"type":"note","detail":"BOOK3 PDF visual content (no repeated hero, chips, image quality) verified by test_tscheck_book3.py structure/no-amount/pictures tests; human visual review of the PDF layout still recommended."}],
+"retest_needed":false,
+"checks":[
+ {"criterion":"JRN-2106..2110 BOOK3 new design book + fallbacks","name":"test_tscheck_book3.py","lane":"backend","status":"passed","evidence":"8 passed in 38.9s: switch owner-only, structure, no amounts, pictures+missing tile, frozen-only, old version 'Built from current choices', profile flow r(N+1) older sha unchanged, front desk 403"},
+ {"criterion":"JRN-2106/2107/2108 profile Make again","name":"book3-profile-make-again-new-design","lane":"browser","status":"passed","evidence":"Family 0b03f552afa1 Version 1: Make again -> Download r(N+1) in 5.6s, Earlier: list present; API revisions design='new', 26 pages"},
+ {"criterion":"JRN-2120..2129 IND3 upload/manage/limit/meeting/heart/copy","name":"test_tscheck_ind3.py","lane":"backend","status":"passed","evidence":"8 passed in 31.4s: roles 403, no uploads made==[], upload rules, meeting->heart->confirm->book look line, hide/order, archive/undo, limit 20 incl tower (409), copy preview/apply/limit/undo"},
+ {"criterion":"JRN-2120/2124 model page 2/20 + meeting Made for your flat + tour","name":"ind3-model-page-and-meeting","lane":"browser","status":"passed","evidence":"ind3-model-count '2 / 20' with Warm Teak Home + Calm Ivory; /present/70e03aeeecde p2-made shows both; tour room hearts visible (passed before and after re-seed)"}
+]}

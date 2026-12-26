@@ -1,0 +1,73 @@
+{
+  "iteration": 175,
+  "mode": "retest",
+  "phase": "IND3 (browser click-through)",
+  "passed": 5,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {
+      "type": "note",
+      "severity": "low",
+      "detail": "Backend suite was not re-run on purpose: the briefing says not to run test_tscheck_ind3.py because it wipes the seeded InDesigns. All 5 criteria were checked through real browser clicks, with API cross-checks done inside the checks."
+    },
+    {
+      "type": "note",
+      "severity": "low",
+      "detail": "tester_facts.md has a wrong test id. It says the copy tree group is 'copy-tree-space---indesign' (three dashes). The UI renders 'copy-tree-space--indesign' (two dashes), because tid('__indesign') gives '-indesign'. Only the doc is wrong."
+    },
+    {
+      "type": "note",
+      "severity": "low",
+      "detail": "JRN-2127: the fixture project ('uitest IND3', test_only) has no second live model. The copy target used was the independent test home c008bccb3dd7 ('Home 102'). Apply creates a test model, Home 102 (3a073d7ae466), in the same uitest tower. Its model page showed the InDesigns, and Undo from Copy history removed the model (GET returns 404)."
+    },
+    {
+      "type": "note",
+      "severity": "low",
+      "detail": "JRN-2125: 'View opens in-app'. Clicking Download in Confirmed selections gives an in-app download ('Version 8 r1.pdf'), opens 0 new tabs and stays on /vv/customers/c20cc7a4d076. The UI has no separate 'View' button, and the PDF button is labelled 'Create PDF' (not 'Make PDF'). After Confirm, the hub-confirm button re-renders out of the DOM, so the check asserts the 200 /confirm response instead of the button label."
+    },
+    {
+      "type": "note",
+      "severity": "low",
+      "detail": "Fixture residue: family A (fixture c20cc7a4d076, flat 103) now has confirmed versions up to v8, plus a hero heart (Living room) and a room heart for Warm Teak Home with tscheck notes. All of this is fixture-only. 'tscheck Browser Oak' InDesigns are archived, so the model shows 2 / 20 again. Copy batches ed4910f6394d and b76fecdcf081 were undone. The order and hidden flags of seeded Warm Teak Home / Calm Ivory are back to their original state (the move-left was reversed with move-right, and the flat 104 hide was turned off again)."
+    }
+  ],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "JRN-2120 upload in the BROWSER",
+      "name": "ind3-browser-upload",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Owner on /vv/models/6201a1ada1df: clicked ind3-model-add, set name 'tscheck Browser Oak', category Modern, uploaded a generated PNG hero and 2 room PNGs through the real file inputs, and tagged the second room to Dining. POST /indesigns returned 200. After reload the card was shown and the count went from 2 / 20 to 3 / 20."
+    },
+    {
+      "criterion": "JRN-2122 manage in the BROWSER",
+      "name": "ind3-browser-manage",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Each step was confirmed after a reload. Rename: 'Saved', and the new name was on the card. Move: the left arrow moved the card one position and the order held after reload, then the right arrow moved it back. Replace hero: 'Hero replaced', and the image src changed after reload. Hide flat 104: POST /hide returned 200, the card read 'hidden on 1' and the chip had aria-pressed=false; turning it off cleared that. Archive: the card moved to Archived, Undo POST /vv/changes/<id>/undo returned '1 InDesign restored', and after reload the card was back with no archived row. Archive then Restore: after reload the card was back."
+    },
+    {
+      "criterion": "JRN-2123 Front desk in the BROWSER",
+      "name": "ind3-frontdesk-readonly",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Signed in as frontdesk@vvinterio.test on /vv/models/6201a1ada1df. The section shows Warm Teak Home. There are 0 Add buttons and 0 move arrows. The details sheet opens, with no edit-name, archive, replace or flat-chip controls."
+    },
+    {
+      "criterion": "JRN-2125 heart -> confirm -> book in the BROWSER",
+      "name": "ind3-heart-confirm-book",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/present/70e03aeeecde: InDesign chapter, then p2-made 'Made for your flat', then opened Warm Teak Home. Hearted the hero (Living room, data-filled=true) and room picture 1 (preset room). On the Heart hub, added a note to the Warm Teak tile. Confirm 'version 8': POST /confirm returned 200 in about 390ms. On /vv/customers/c20cc7a4d076 the Confirmed selections row 'Version 8' showed 'Ready for PDF'. Clicked Create PDF and the Download button appeared. The download is in-app (Version 8 r1.pdf, no new tab). pdftotext of GET /api/meet3/families/c20cc7a4d076/versions/f0147cada44a/pdf/1 (200) contains 'THE LOOK' / 'Warm Teak Home' / 'Look · InDesign · Made for your flat' and 'Living room · Warm Teak Home — tscheck-ind3 teak note ...'. First runs failed only on test-side selectors and waits (toast text, profile route, relative API URL), not on app behaviour."
+    },
+    {
+      "criterion": "JRN-2127 copy in the BROWSER",
+      "name": "ind3-copy-indesigns-undo",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Model page: copy-open-model, Choose, ticked the 'InDesigns' group (copy-tree-space--indesign), target home c008bccb3dd7 (uitest). Preview showed an InDesigns column: Home 102 | ... | InDesigns 3. Apply gave batch b76fecdcf081 with status done. On the new target model /vv/models/3a073d7ae466 the section showed Warm Teak Home and Calm Ivory (3 / 20). On /vv/copy-history, batch Undo gave 'Undone'. GET /vv/models/3a073d7ae466/indesigns now returns 404 and the tower models list is back to ['6201a1ada1df']."
+    }
+  ]
+}
