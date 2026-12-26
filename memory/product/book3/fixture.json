@@ -1,0 +1,20 @@
+{
+ "family": "182f4dabed08",
+ "unit": "b2119cfdf3ba",
+ "session": "d31adba80a91",
+ "version": "19f292219602",
+ "n": 1,
+ "jewels": 6,
+ "rooms": [
+  "Living room",
+  "Dining",
+  "Master bedroom with walk-in wardrobe",
+  "Kids' bedroom",
+  "Guest bedroom",
+  "Kitchen",
+  "Study",
+  "Balcony"
+ ],
+ "model": "d536994c20b5",
+ "run": "74c700"
+}

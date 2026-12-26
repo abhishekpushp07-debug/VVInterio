@@ -36,6 +36,8 @@ function Row({ fid, r, can, reload }) {
       {r.pdf === "failed" ? <><RotateCcw className="h-4 w-4" />Retry</> : last ? "Make again" : <><FileText className="h-4 w-4" />Create PDF</>}</button>}
     {r.revisions.length > 1 && <div className="flex w-full flex-wrap gap-1 pl-6 text-xs text-ink/55" data-testid={`confirmed-revs-${r.id}`}>Earlier:{r.revisions.slice(0, -1).map((x) =>
       <button key={x.rev} type="button" onClick={() => dl(x)} className="underline underline-offset-2 hover:text-ink">r{x.rev}</button>)}</div>}
+    {last?.missing?.length > 0 && r.pdf !== "making" && <details className="w-full pl-6" data-testid={`confirmed-missing-${r.id}`}><summary className="cursor-pointer text-sm font-semibold text-[#7A4B0B]">Missing pictures ({last.missing.length})</summary>
+      <ul className="mt-1 list-disc pl-5 text-xs text-ink/65">{last.missing.map((m) => <li key={m}>{m}</li>)}</ul></details>}
     {r.notes2?.length > 0 && <details className="w-full pl-6" data-testid={`confirmed-notes-${r.id}`}><summary className="cursor-pointer text-sm font-semibold text-ink/75">Notes in {r.label}</summary>
       <div className="mt-2"><NotesGroups groups={r.notes2} testid={`confirmed-notes-${r.id}-list`} /></div></details>}
   </li>;

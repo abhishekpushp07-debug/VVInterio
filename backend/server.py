@@ -252,6 +252,8 @@ import note1  # noqa: E402
 app.include_router(note1.router)
 import note2  # noqa: E402
 app.include_router(note2.router)
+import design3  # noqa: E402
+app.include_router(design3.router)
 import drm1  # noqa: E402
 import clientlog  # noqa: E402
 app.include_router(drm1.router)

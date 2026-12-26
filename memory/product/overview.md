@@ -120,6 +120,8 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-99 | Confirm (Heart + Summary) always works or explains why in plain words — never a dead/missing button | Consultant | CONF2 |
 | F-100 | Notes at every presentation step (InDesign, Pattern, Spaces, Products/WoA, Inspirational, Home Jewels, Vibe board) + per-item note when selecting; frozen into the version, PDF and profile; never on TV | Consultant / Family | NOTE2 |
 | F-101 | Public website: beautiful vibrant home page with VV Interio contact details and every calculator one tap away; designs, products, flats, societies, inspiration and portfolio closed to the public (family share links keep working) | Public visitor | WEB2 |
+| F-102 | Veena Vatika "Design books": every family listed with "Make PDF book" / View / Download / Share next to the name; a more beautiful, detailed final-design book (room sections, items, palettes, notes, no prices) | Consultant / Family | BOOK3 |
+| F-103 | Upload up to 20 flat-specific InDesigns on each VV flat (like Patterns), shown first in the meeting as "Made for your flat", copied with Copy to another flat | Owner / Designer / Family | IND3 |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |
 | F-16 | Default resolution & safe changes: replace / omit / retain overrides, multi-room apply, undo, change log | Consultant | 4 |

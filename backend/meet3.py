@@ -57,7 +57,7 @@ async def confirmed(fid: str, user=Depends(current_user)):
     async for v in db.pre5_versions.find({"family_id": fid}, {"_id": 0, "id": 1, "unit_id": 1, "n": 1, "at": 1, "by": 1, "counts": 1, "pdf_path": 1, "pdf_pages": 1, "pdfs": 1, "notes2": 1}).sort("n", -1):
         j = jobs.get(v["id"])
         revs = ([{"rev": 1, "at": v["at"], "pages": v.get("pdf_pages"), "original": True}] if v.get("pdf_path") else []) + \
-               [{"rev": p["rev"], "at": p["at"], "by": p.get("by"), "pages": p.get("pages")} for p in v.get("pdfs") or []]
+               [{"rev": p["rev"], "at": p["at"], "by": p.get("by"), "pages": p.get("pages"), "design": p.get("design"), "missing": p.get("missing")} for p in v.get("pdfs") or []]
         out.append({"kind": "meeting", "id": v["id"], "unit_id": v["unit_id"], "label": f"Version {v['n']}", "n": v["n"], "at": v["at"], "by": v["by"], "counts": v.get("counts"),
                     "pdf": _state(v, j), "revisions": revs, "job": j and {k: j.get(k) for k in ("id", "state", "stage", "ref", "error", "started_at")},
                     **({"notes2": v["notes2"]} if v.get("notes2") and user["role"] in STAFF_NOTES else {})})  # NOTE2: the version's frozen notes (staff only)
@@ -79,17 +79,31 @@ async def _make(jid, v, user_name):
     import supa1
     try:
         await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": "book"}})
-        book = await pre5.book_of(v)
-        await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": "pdf"}})
-        try:
-            data = await pre5.pdf_of(book)
-        except Exception:  # noqa: BLE001 — today's fallback: the same book without pictures
-            from book1_pdf import render
-            data = await run_in_threadpool(render, book, {})
+        book, data, design, miss = None, None, "classic", None
+        if not v.get("older"):
+            import design3
+            if await design3.is_on():  # BOOK3: the New design book (Studio switch); any failure → the classic book below, logged with a Ref
+                try:
+                    book = await design3.compose(v)
+                    await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": "pdf"}})
+                    data, miss = await design3.pdf(book)
+                    design = "new"
+                except Exception:  # noqa: BLE001
+                    log.exception("meet3 pdf %s: new design book failed · Ref %s — made as the classic book", jid, uuid.uuid4().hex[:8].upper())
+                    book, data = None, None
+        if data is None:
+            book = await pre5.book_of(v)
+            await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": "pdf"}})
+            try:
+                data = await pre5.pdf_of(book)
+            except Exception:  # noqa: BLE001 — today's fallback: the same book without pictures
+                from book1_pdf import render
+                data = await run_in_threadpool(render, book, {})
         rev = (max([p["rev"] for p in v.get("pdfs") or []] or [1 if v.get("pdf_path") else 0])) + 1
         await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": "store"}})
         put = await run_in_threadpool(supa1.put_bytes, f"meet3/{v['family_id']}/{v['id']}-r{rev}.pdf", data, "application/pdf", "pdf")
-        rec = {"rev": rev, "path": put["path"], "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "pages": book.get("total"), "at": now_iso(), "by": user_name}
+        rec = {"rev": rev, "path": put["path"], "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "pages": book.get("total"), "at": now_iso(), "by": user_name,
+               "design": design, **({"missing": miss} if miss is not None else {})}
         await db.pre5_versions.update_one({"id": v["id"]}, {"$push": {"pdfs": rec}, "$set": {"pdf_status": "ready"}})
         await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"state": "done", "stage": "done", "rev": rev, "finished_at": now_iso()}})
     except Exception as e:  # noqa: BLE001

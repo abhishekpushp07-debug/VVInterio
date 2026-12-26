@@ -32,6 +32,18 @@ function PdfInMeeting() {  // MEET3: Owner switch, default OFF — no PDF made /
   </section>;
 }
 
+function NewDesignBook() {  // BOOK3: Owner switch, default OFF — PDFs made from now on use the New design book; older copies never change
+  const [on, setOn] = useState(null);
+  useEffect(() => { api.get("/design3/settings").then((r) => setOn(r.data.new_design)).catch(() => {}); }, []);
+  const set = async (v) => { try { const r = await api.patch("/design3/settings", { new_design: v }); setOn(r.data.new_design); toast.success(v ? "New design book is on" : "New design book is off"); } catch (e) { toast.error(errMsg(e)); } };
+  if (on === null) return null;
+  return <section className="glass flex flex-wrap items-center gap-4 rounded-[22px] p-5" data-testid="new-design-book-setting">
+    <Toggle checked={on} onChange={set} label="New design book" testid="new-design-book-toggle" />
+    <div className="min-w-0 flex-1"><div className="font-semibold">New design book</div>
+      <p className="text-sm text-ink/60">On: Create PDF and Make again in each family's Confirmed selections make the new, more detailed design book (one section per room, palettes, materials, notes, Home Jewels, contact page). Off: the classic book. Books already made never change.</p></div>
+  </section>;
+}
+
 function FcSwap() {  // INSP6: Owner switch, default ON — the Inspiration chapter's Inspirational and WoA "False ceiling" trade places
   const [on, setOn] = useState(null);
   useEffect(() => { api.get("/insp6/settings").then((r) => setOn(r.data.fc_swap)).catch(() => {}); }, []);
@@ -86,6 +98,7 @@ export default function Studio() {
         <WhereBanner testid="studio-sto3-where" />
         <MeetingPrices />
         <PdfInMeeting />
+        <NewDesignBook />
         <FcSwap />
         <section>
           <Label htmlFor="studio-name">Studio name</Label>
