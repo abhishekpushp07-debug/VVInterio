@@ -68,7 +68,7 @@ export function matchSpace(spaces = [], name) {
 }
 
 /* c = {key, kind, title, asset_id}; preset = room id / "whole" to preselect (Home Vibe → whole, Room by Room → the room on screen); legacy = "love" | "maybe" */
-export function RoomHeart({ c, preset, presetName, legacy, className = "", testid }) {
+export function RoomHeart({ c, preset, presetName, legacy, className = "", testid, fixed }) {  // fixed (IND4 boards): ♥ files under its own room, no picker
   const h = useRoomHearts();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -86,17 +86,18 @@ export function RoomHeart({ c, preset, presetName, legacy, className = "", testi
   return <div className={`flex flex-wrap items-center gap-1.5 ${className}`} onClick={(e) => e.stopPropagation()}>
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button type="button" aria-label={filled ? `Hearted${saved ? ` · ${saved.chip}` : ""} — change room` : "Heart for a room"} aria-pressed={filled}
+        <button type="button" onClick={fixed && !saved ? (e) => { e.preventDefault(); pick(pre); } : undefined} aria-label={filled ? `Hearted${saved ? ` · ${saved.chip}` : ""} — change room` : "Heart for a room"} aria-pressed={filled}
           className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors ${filled ? "bg-[#A2384B] text-white" : "bg-white/85 text-[#A2384B] hover:bg-white"}`} data-testid={tid} data-filled={filled ? "true" : "false"}>
           <Heart className="h-4 w-4" fill={filled ? "currentColor" : "none"} />{saved ? <span className="max-w-[140px] truncate" data-testid={`${tid}-chip`}>{saved.chip}</span> : legacy === "love" ? <span data-testid={`${tid}-earlier`}>Loved earlier</span> : null}
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" sideOffset={6} collisionPadding={12} style={{ maxHeight: "min(var(--radix-popover-content-available-height, 80vh), 560px)" }}
         className="z-[300] flex w-60 flex-col rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-xl" data-testid={`${tid}-picker`}>
-        <p className="shrink-0 px-2 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">♥ for which room?</p>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-testid={`${tid}-rooms`}>{opts.filter(([id]) => id !== WHOLE).map(([id, name]) => <Opt key={id} id={id} name={name} />)}</div>
+        {!fixed && <p className="shrink-0 px-2 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">♥ for which room?</p>}
+        {!fixed && <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-testid={`${tid}-rooms`}>{opts.filter(([id]) => id !== WHOLE).map(([id, name]) => <Opt key={id} id={id} name={name} />)}</div>}
+        {fixed && <p className="px-2 pb-1 text-sm text-ink/70" data-testid={`${tid}-fixed`}>Saved for {h.spaces.find((s) => s.id === pre)?.name || "this room"}</p>}
         <div className="shrink-0 border-t border-ink/10 pt-1">{/* IND2: Whole home and Remove always in view; only the room list scrolls */}
-          <Opt id={WHOLE} name="Whole home" />
+          {!fixed && <Opt id={WHOLE} name="Whole home" />}
           {saved && <button type="button" disabled={busy} onClick={async () => { setOpen(false); await h.remove(c); }} className="flex min-h-[44px] w-full items-center rounded-xl px-3 text-sm text-ink/60 hover:bg-ink/5" data-testid={`${tid}-remove`}>Remove ♥</button>}
         </div>
       </PopoverContent>

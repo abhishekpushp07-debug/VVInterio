@@ -214,6 +214,7 @@ async def compose(v):  # noqa: C901
 
     async def section(title, eyebrow, room_id, cards, size=("", ""), gal=None, gal_more=()):
         looks = [c for c in cards if c["category"] == "Look"]
+        looks = [c for c in reversed(looks) if str(c.get("key") or "").startswith("hboard:")] + [c for c in looks if not str(c.get("key") or "").startswith("hboard:")]  # IND4: latest Home ♥ board first
         photos = [c["asset_id"] for c in cards if c["asset_id"] and c["category"] in ("Look", "Inspiration")]
         cands = list(dict.fromkeys([c["asset_id"] for c in looks if c["asset_id"]] + ([gal] if gal else []) + photos + list(gal_more)))  # this room's own pictures, looks first
         first = looks[0] if looks else None  # the room's own chosen look (none → no look line)

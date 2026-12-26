@@ -25,7 +25,7 @@ function Row({ s, onOpen }) {
         <button type="button" onClick={() => onOpen(s, b)} className="relative block aspect-[4/5] w-full overflow-hidden rounded-[24px] bg-paper-2 shadow-[0_20px_40px_-30px_rgba(31,42,55,0.55)]" data-testid={`hb-open-${b.id}`}>
           <img src={media(b.asset_id, "card")} alt={b.title || s.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></button>
         <div className="mt-3 flex items-start justify-between gap-2"><span className="truncate text-sm font-semibold text-ink">{b.title || s.name}</span>
-          <RoomHeart c={heart(b, s)} presetName={s.name} testid={`hb-heart-${b.id}`} /></div>
+          <RoomHeart c={heart(b, s)} presetName={s.name} fixed testid={`hb-heart-${b.id}`} /></div>
       </article>)}
     </div>
   </section>;
@@ -52,14 +52,14 @@ function Detail({ s, b, onMove, onClose }) {
       <div className="min-w-0">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/45" data-testid="hb-detail-space">Home ♥ · {s.name}</p>
         <h2 className="mt-2 font-serif text-4xl font-semibold leading-[1.02] text-ink sm:text-5xl lg:text-6xl" data-testid="hb-detail-title">{b.title || `${s.name} board ${i + 1}`}</h2>
-        <div className="mt-5"><RoomHeart c={heart(b, s)} presetName={s.name} testid="hb-detail-heart" /></div>
+        <div className="mt-5"><RoomHeart c={heart(b, s)} presetName={s.name} fixed testid="hb-detail-heart" /></div>
         <p className="mt-4 text-sm text-ink/55" data-testid="hb-detail-pos">Board {i + 1} of {s.boards.length} in {s.name}</p>
         <div className="mt-6 flex flex-wrap gap-2">
           <button type="button" disabled={i === 0} onClick={() => onMove(s.boards[i - 1])} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/15 px-4 text-sm font-semibold disabled:opacity-30" data-testid="hb-detail-prev"><ChevronLeft className="h-4 w-4" />Previous</button>
           <button type="button" disabled={i === s.boards.length - 1} onClick={() => onMove(s.boards[i + 1])} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/15 px-4 text-sm font-semibold disabled:opacity-30" data-testid="hb-detail-next">Next<ChevronRight className="h-4 w-4" /></button>
           <button type="button" onClick={zoom} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/15 px-4 text-sm font-semibold" data-testid="hb-detail-zoom"><Maximize2 className="h-4 w-4" />Zoom · full screen</button>
         </div>
-        <p className="mt-6 text-sm text-ink/55">♥ files this board under {s.name}; once hearted, add a note to it from the ♥.</p>
+        <p className="mt-6 text-sm text-ink/55">♥ saves this board for {s.name} — hearts for several boards of a space all stay there. Once hearted, add a note from the ♥.</p>
       </div>
     </div>
   </div>;

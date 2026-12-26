@@ -281,6 +281,11 @@ async def heart(sid: str, b: HeartIn, user=Depends(front)):
     if b.whole and b.kind not in WHOLE_KINDS:
         raise AppError(400, "Only designs, boards, home vibes and colours can be for the whole home")
     names = {x["id"]: x["name"] for x in await flat_spaces(fid, uid, user)}
+    if b.key.startswith("hboard:"):  # IND4: a Home ♥ board always files under its own space (many per space; no one-look rule)
+        bd = await db.vv_items.find_one({"id": b.key.split(":", 1)[1], "kind": "board"}, {"_id": 0, "space_key": 1})
+        own = bd and next((rid for rid, n in names.items() if " ".join(n.lower().split()) == bd["space_key"]), None)
+        if own:
+            b.rooms, b.whole, b.look = [own], False, False
     if any(r not in names for r in b.rooms):
         raise AppError(400, "That room is not in this flat", fields=["rooms"])
     if b.look and b.kind not in WHOLE_KINDS:

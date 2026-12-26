@@ -29,8 +29,8 @@ function Details({ c, d, onClose, onDone }) {
   const [to, setTo] = useState("");
   const [busy, setBusy] = useState(false);
   const rep = useRef(null);
-  const run = async (fn, msg) => { setBusy(true); try { const r = await fn(); undo(msg, r.data.undo_id, onDone); onDone(); return r; } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); } };
-  const replace = (f) => { const fd = new FormData(); fd.append("file", f); run(() => api.post(`/vv/boards/${c.id}/replace`, fd), "Picture replaced").then(onClose); };
+  const run = async (fn, msg) => { setBusy(true); try { const r = await fn(); onClose(); undo(msg, r.data.undo_id, onDone); onDone(); return r; } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); } };  // the sheet closes first so the toast's Undo is clickable
+  const replace = (f) => { const fd = new FormData(); fd.append("file", f); run(() => api.post(`/vv/boards/${c.id}/replace`, fd), "Picture replaced"); };
   const ed = d.can_edit;
   return <div className="space-y-5" data-testid="ind4-details">
     <img src={media(c.asset_id, "large")} alt={c.title || "Board"} className="max-h-[50vh] w-full rounded-2xl bg-paper-2 object-contain" />
@@ -40,13 +40,13 @@ function Details({ c, d, onClose, onDone }) {
         <VvButton onClick={() => run(() => api.patch(`/vv/boards/${c.id}`, { title }), "Name saved")} loading={busy} data-testid="ind4-name-save">Save</VvButton></div>
       <div className="flex gap-2"><select value={to} onChange={(e) => setTo(e.target.value)} className={inp} data-testid="ind4-move-space"><option value="">Move to another space…</option>
         {d.spaces.filter((s) => s.id !== c.space_id).map((s) => <option key={s.id} value={s.id}>{s.name} ({s.count} / {s.max})</option>)}</select>
-        <VvQuiet disabled={!to} onClick={() => run(() => api.post(`/vv/boards/${c.id}/move`, { space_id: to }), "Board moved").then(onClose)} data-testid="ind4-move">Move</VvQuiet></div>
+        <VvQuiet disabled={!to} onClick={() => run(() => api.post(`/vv/boards/${c.id}/move`, { space_id: to }), "Board moved")} data-testid="ind4-move">Move</VvQuiet></div>
       <div className="flex flex-wrap gap-2">
         <input ref={rep} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => e.target.files[0] && replace(e.target.files[0])} data-testid="ind4-replace-input" />
         <VvQuiet onClick={() => rep.current?.click()} data-testid="ind4-replace"><Upload className="h-4 w-4" />Replace picture</VvQuiet>
-        <VvQuiet onClick={() => run(() => api.post(`/vv/boards/${c.id}/archive`, { archived: true }), "Board archived").then(onClose)} data-testid="ind4-archive"><Archive className="h-4 w-4" />Archive</VvQuiet></div>
+        <VvQuiet onClick={() => run(() => api.post(`/vv/boards/${c.id}/archive`, { archived: true }), "Board archived")} data-testid="ind4-archive"><Archive className="h-4 w-4" />Archive</VvQuiet></div>
       {d.flats.length > 0 && <div className="space-y-2"><div className="text-sm font-semibold">Show on flats</div><div className="flex flex-wrap gap-1.5">{d.flats.map((u) => { const off = c.hidden_units.includes(u.id); return <button key={u.id} type="button" aria-pressed={!off}
-        onClick={() => run(() => api.post(`/vv/boards/${c.id}/hide`, { unit_ids: [u.id], hidden: !off }), off ? `Shown on ${u.number}` : `Hidden from ${u.number}`).then(onClose)}
+        onClick={() => run(() => api.post(`/vv/boards/${c.id}/hide`, { unit_ids: [u.id], hidden: !off }), off ? `Shown on ${u.number}` : `Hidden from ${u.number}`)}
         className={cx("min-h-[40px] rounded-full px-3 text-xs font-semibold", off ? "bg-ink/5 text-ink/40 line-through" : "bg-ink text-white")} data-testid={`ind4-flat-${u.id}`}>{u.number}</button>; })}</div></div>}
     </> : <p className="text-sm text-ink/60">{c.title || "Board"} · read only</p>}
   </div>;

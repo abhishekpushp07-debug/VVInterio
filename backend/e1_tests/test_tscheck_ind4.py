@@ -131,23 +131,37 @@ def test_meeting_home_layout(o):
     assert all(b["key"] == f"hboard:{b['id']}" for s in h for b in s["boards"])
 
 
-def test_heart_confirm_version_book(o):
+def test_zero_board_flat_has_no_home_tab(o):
+    assert home(o, FX["c"]) == []  # JRN-2150: the tab is hidden, World of Vibes only
+
+
+def test_many_board_hearts_per_space_confirm_version_book(o):
     s = home(o)[0]
-    b = s["boards"][0]
+    b1, b2 = s["boards"][:2]
     sp = o.get(f"/card1/{A['session']}/heart-rooms").json()["spaces"]
     rid = next(x["id"] for x in sp if x["name"] == s["name"])
-    assert o.post(f"/card1/{A['session']}/heart", json={"key": b["key"], "kind": "design", "title": b["title"] or f"{s['name']} board", "asset_id": b["asset_id"],
-                                                       "source": "Home ♥", "rooms": [rid]}).status_code == 200
+    h = lambda b, **k: o.post(f"/card1/{A['session']}/heart", json={"key": b["key"], "kind": "design", "title": b["title"] or f"{s['name']} board", "asset_id": b["asset_id"],  # noqa: E731
+                                                                    "source": "Home ♥", **k})
+    assert h(b1, whole=True).status_code == 200  # even "Whole home" files a board under its own space
+    time.sleep(1.1)
+    assert h(b2, rooms=[rid]).status_code == 200
+    rows = {r["key"]: r for r in db.card1_selections.find({"family_id": A["family"], "key": {"$in": [b1["key"], b2["key"]]}}, {"_id": 0})}
+    assert len(rows) == 2 and all(r["room_id"] == rid for r in rows.values())  # many per space, the first is not pushed out
+    hd = o.get(f"/hrt1/{A['session']}/heart").json()
+    room = next(r for r in hd["rooms"] if r["name"] == s["name"])
+    assert {b1["key"], b2["key"]} <= {i["key"] for i in room["looks"]} and not any(i["key"].startswith("hboard:") for i in hd["whole"]["items"])
     assert o.post(f"/card1/{A['session']}/confirm", json={"anyway": True}, timeout=120).status_code == 200
     v = db.pre5_versions.find_one({"family_id": A["family"], "unit_id": A["unit"]}, {"_id": 0}, sort=[("n", -1)])
-    room = next(r for r in v["rich"]["heart"]["rooms"] if r["name"] == s["name"])
-    assert any(i["key"] == b["key"] for i in room["looks"])  # filed under its space as a look
+    vr = next(r for r in v["rich"]["heart"]["rooms"] if r["name"] == s["name"])
+    assert {b1["key"], b2["key"]} <= {i["key"] for i in vr["looks"]}
     from dotenv import load_dotenv
     load_dotenv("/app/backend/.env")
     import design3
     book = asyncio.new_event_loop().run_until_complete(design3.compose(v))
     page = next(p for p in book["pages"] if p["kind"] == "d3_room" and p["title"] == s["name"])
-    assert page["heroes"][0] == b["asset_id"]  # the room's look → its hero first
+    assert page["heroes"][0] == b2["asset_id"]  # the most recently hearted board is the room's hero
+    items = [i["asset_id"] for p in book["pages"] if p["kind"] == "d3_items" and p["title"].startswith(s["name"]) for i in p["items"]]
+    assert b1["asset_id"] in items and b2["asset_id"] in items  # the others are shown in that room's section
 
 
 def test_copy_by_space_name_limit_undo(o):
