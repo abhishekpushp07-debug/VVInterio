@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
 import { Changes, InlineName, Progress, VvButton, VvShell, WalkLink, cx } from "./kit";
 import { SharedPatterns } from "./patternRows";
+import { InDesigns } from "./indesigns";
 import { SharedProducts } from "./products";
 import { CopyButton, CopyHistoryLink } from "./copy1";
 import { VvTabs } from "./custParts";
@@ -77,6 +78,7 @@ export default function VeenaVatika() {
         <WalkLink key={d.walkthrough?.url || "none"} walk={d.walkthrough} canEdit={d.can_edit} path={`/vv/projects/${d.project.id}/walkthrough`} onSaved={load} testid="vv-project-walk" />
       </section>
       <SharedPatterns kind="project" oid={d.project.id} stamp={tick} />
+      <InDesigns path={`/vv/shared/project/${d.project.id}`} owner="project" title="Shared InDesigns (whole project)" collapsible stamp={tick} />
       <SharedProducts kind="project" oid={d.project.id} stamp={tick} />
       <ProjectChanges sid={d.project.id} canEdit={d.can_edit} onUndone={() => { load(); setTick((t) => t + 1); }} stamp={d.total} />
     </VvShell>

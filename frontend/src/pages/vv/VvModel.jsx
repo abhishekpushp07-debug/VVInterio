@@ -7,6 +7,7 @@ import { api, errMsg, media } from "../../lib/api";
 import { Changes, InlineName, VvButton, VvQuiet, VvShell, cx } from "./kit";
 import { Spaces } from "./spaces";
 import { ModelPatterns } from "./patternRows";
+import { InDesigns } from "./indesigns";
 import { ModelProducts } from "./products";
 import { ModelPdfs } from "./pdfDrop";
 import { CopyButton } from "./copy1";
@@ -118,6 +119,7 @@ export default function VvModel() {
         <Spaces key={m.spaces.map((s) => s.id).join()} m={m} onSaved={setM} />
         <InDesignType m={m} />
         <ModelPatterns key={`p${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
+        <InDesigns key={`i${m.spaces.map((s) => s.id + s.name).join()}`} path={`/vv/models/${m.id}`} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
         <ModelProducts key={`r${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
         {m.can_edit && <RecentlyDeleted mid={m.id} />}
         {m.can_edit && <ModelPdfs mid={m.id} />}

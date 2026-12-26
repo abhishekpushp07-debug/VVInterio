@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { MadeSection } from "./MadeForFlat";
 import InDesignChapter from "../pages/p6/InDesignChapter";
 import ColoursChapter from "../pages/p7/ColoursChapter";
 import { CardGrid } from "./cards/CardGrid";
@@ -29,7 +30,7 @@ export function InDesignShell({ sub, onSub, fid, unitId, flat, showPrices, onFoc
   return <main className="mt-8" data-testid="p2-indesign">
     <nav className="mx-auto mb-6 flex max-w-[1500px] gap-6 overflow-x-auto border-b border-ink/10" data-testid="p2-indesign-tabs">{subs.map(([k, l]) => <button key={k} onClick={() => pick(k)}
       className={`-mb-px whitespace-nowrap border-b-2 pb-3 text-sm font-semibold transition-colors ${tab === k ? "border-ink text-ink" : "border-transparent text-ink/45 hover:text-ink/80"}`} data-testid={`p2-sub-${k}`}>{l}</button>)}</nav>
-    {tab === "vibeboard" && <div data-testid="p2-vibeboard"><VibeBoard sid={sid} patch={patch} /></div>}
+    {tab === "vibeboard" && <><MadeSection fid={fid} unitId={unitId} sid={sid} patch={patch} /><div data-testid="p2-vibeboard"><VibeBoard sid={sid} patch={patch} /></div></>}
     {tab !== "vibeboard" && view === "cards" && sid && SUBS.map(([k]) => (k === tab || seen.has(k)) && <div key={k} hidden={k !== tab}><Seen k={k} on={setSeen} /><CardGrid sid={sid} tab={k} staff patch={patch} /></div>)}
     {tab !== "vibeboard" && classic && <RoomHearts sid={sid} onChip={setChip}><div data-testid="p2-indesign-classic">{tab === "colours" && (flat ? <ColoursChapter fid={fid} unitId={unitId} onFocus={(x) => onFocus({ ...x, heart: chip })} hearts /> : <p className="text-sm text-ink/55" data-testid="p2-colours-no-flat">Colours builds on the family's flat.</p>)}
     <div hidden={tab === "colours"}><InDesignChapter fid={fid} unitId={unitId} showPrices={false} onFocus={onFocus} onFilm={onFilm} tab={tab === "colours" ? undefined : tab} chip={chip} hearts /></div></div></RoomHearts>}

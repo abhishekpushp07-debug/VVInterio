@@ -8,7 +8,7 @@ import { plural } from "../../components/TrashButton";
 
 // COPY1 — the Copy dialog (Owner / Designer): what → where → Link or Copy → conflicts → Preview → Apply with progress, Retry, Undo.
 const pill = (on) => `min-h-[44px] rounded-full px-4 text-sm font-semibold transition-colors ${on ? "bg-ink text-white" : "bg-white/70 text-ink/75 hover:bg-white"}`;
-const COUNTS = [["spaces", "spaces"], ["categories", "categories"], ["patterns", "patterns"], ["products", "products"], ["replace", "replace"], ["skip", "skip"], ["links", "links"], ["plans", "plans"]];
+const COUNTS = [["spaces", "spaces"], ["categories", "categories"], ["patterns", "patterns"], ["indesigns", "InDesigns"], ["products", "products"], ["replace", "replace"], ["skip", "skip"], ["links", "links"], ["plans", "plans"]];
 
 export function CopyButton({ kind, id, siteId, canEdit, label = "Copy…", home }) {
   const [open, setOpen] = useState(false);
@@ -54,7 +54,7 @@ function ChooseTree({ tree, sel, setSel }) {  // REQ-1952: spaces → categories
   const tg = (k) => setOpen((o) => ({ ...o, [k]: !o[k] }));
   const tid = (s) => s.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
   return <div className="max-h-[320px] space-y-1 overflow-y-auto rounded-2xl bg-white/60 p-3" data-testid="copy-tree">{tree.spaces.map((g) => {
-    const rows = [{ key: "patterns", name: "Patterns", items: g.patterns }, ...g.categories.map((c) => ({ key: c.key, name: c.name, items: c.products }))].filter((r) => r.items.length);
+    const rows = [{ key: "patterns", name: g.key === "__indesign" ? "InDesigns" : "Patterns", items: g.patterns }, ...g.categories.map((c) => ({ key: c.key, name: c.name, items: c.products }))].filter((r) => r.items.length);
     const all = rows.flatMap((r) => r.items.map((x) => x.id));
     return <div key={g.key}>
       <Tri ids={all} sel={sel} setSel={setSel} label={g.name} count={all.length} testid={`copy-tree-space-${tid(g.key)}`} open={open[g.key]} onOpen={() => tg(g.key)} />
@@ -93,7 +93,9 @@ function Preview({ p }) {
   return <div className="overflow-x-auto rounded-2xl bg-white/70 p-3" data-testid="copy-preview"><table className="w-full min-w-[520px] text-xs">
     <thead><tr className="text-left text-ink/45"><th className="py-1 pr-2">Target</th>{COUNTS.map(([k, l]) => <th key={k} className="pr-2 text-right">{l}</th>)}</tr></thead>
     <tbody>{p.targets.map((r) => <tr key={r.id} className="border-t border-ink/10" data-testid={`copy-preview-row-${r.id}`}><td className="py-1.5 pr-2 font-medium">{r.label}</td>
-      {COUNTS.map(([k]) => <td key={k} className="pr-2 text-right tabular-nums">{r.counts[k]}</td>)}</tr>)}</tbody></table></div>;
+      {COUNTS.map(([k]) => <td key={k} className="pr-2 text-right tabular-nums">{r.counts[k] ?? 0}</td>)}</tr>)}</tbody></table>
+    {p.targets.filter((r) => r.limited?.length).map((r) => <p key={r.id} className="mt-2 text-xs font-semibold text-[#7A4B0B]" data-testid={`copy-limited-${r.id}`}>
+      {r.label}: 20 InDesigns is the limit — skipped {r.limited.join(", ")}</p>)}</div>;
 }
 
 export function Progress({ b, onRetry, onUndo }) {

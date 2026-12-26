@@ -562,6 +562,15 @@ async def tv_chapter(link, s, f):
         pg, n = note1.tv_safe(b, n)  # NOTE1: never the notes on the TV
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(book1.assets_of({"pages": [pg]}))}})
         return {"book": {**pg, "total": b["total"], "book_title": b["title"]}}
+    made = (s.get("focus") or {}).get("made")
+    if s["chapter"] == "indesign" and made:  # IND3: a "Made for your flat" InDesign open on the tablet — the TV shows its hero, story and rooms
+        import ind2
+        import ind3
+        uid3 = s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")
+        m = next((x for x in await ind3.made_for(uid3, []) if x["id"] == made), None)
+        if m:
+            await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted({m["hero"]["asset_id"], *[r["asset_id"] for r in m["rooms"]]})}})
+            return {"made": {**m, "heart": await ind2.tv_heart(f["id"], uid3, m["key"], (s.get("focus") or {}).get("heart"))}}
     if s["chapter"] == "indesign":  # VB1: the Vibe Board on the TV follows the tablet's row / Show All page / board
         import vb1
         v, ids = await vb1.tv_view((s.get("focus") or {}).get("vb1"), s.get("sub"))
@@ -642,9 +651,10 @@ async def tv_chapter(link, s, f):
         ind2.dedupe_covers(v["styles"])
         from lookfilm import tv_film
         import fit
-        out = {"indesign": {**v, "focus_style": focus.get("style_id"), "focus_room": focus.get("room_id"), "film": await tv_film(s),
+        made = focus.get("made")  # IND3: the tablet has a "Made for your flat" InDesign open
+        out = {"indesign": {**v, "focus_style": focus.get("style_id"), "focus_room": focus.get("room_id"), "focus_made": made, "film": await tv_film(s),
                             "fit": await fit.tv_fit(f, s, focus, focus.get("theme") or "minimal"),
-                            "heart": await ind2.tv_heart(f["id"], c["u"]["id"], focus.get("style_id") and f"design:{focus['style_id']}", focus.get("heart"))}}
+                            "heart": await ind2.tv_heart(f["id"], c["u"]["id"], f"design:ind3-{made}" if made else focus.get("style_id") and f"design:{focus['style_id']}", focus.get("heart"))}}
     else:
         out = {"customise": {**await customise_view(c, public=True), "focus_room": focus.get("room_id"), "focus_item": focus.get("item_key")}}
     ids = set()

@@ -1,0 +1,24 @@
+{
+ "model": "6201a1ada1df",
+ "site": "d29e26c05b43",
+ "tower": "8e2aa1eeaad8",
+ "a": {
+  "family": "c20cc7a4d076",
+  "session": "70e03aeeecde",
+  "unit": "bbfb6b77fd6f",
+  "flat": "103",
+  "model": "6201a1ada1df",
+  "meet": "/vv/meet/70e03aeeecde",
+  "present": "/present/70e03aeeecde"
+ },
+ "b": {
+  "family": "c8ebbfcf2e33",
+  "session": "57640f731693",
+  "unit": "02e83646fcf6",
+  "flat": "104",
+  "model": "6201a1ada1df",
+  "meet": "/vv/meet/57640f731693",
+  "present": "/present/57640f731693"
+ },
+ "project": "d29e26c05b43"
+}

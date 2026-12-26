@@ -132,7 +132,9 @@ async def indesign_view(c, theme, public=False, show_prices=False):
             if sim and room["picture"] and (room.get("cover") or {}).get("kind") == "board":  # SIM2 Q-976: a strong approved picture instead of a pale product board
                 room["cover"] = {"kind": "picture", "picture": room["picture"]}
     cats = [{"code": t["code"], "label": t["label"]} async for t in db.themes.find({}, {"_id": 0}).sort("order", 1)]
-    return {"theme": theme, "theme_label": cols["theme_label"], "categories": cats, "styles": out, **({"price_label": PRICE_LABEL} if show_prices else {}),
+    import ind3
+    made = await ind3.made_for((c.get("u") or {}).get("id"), [{"room_id": rid, "name": r.get("name")} for rid, r in names.items() if rooms.get(rid, {}).get("scope", "in") == "in"])
+    return {"theme": theme, "theme_label": cols["theme_label"], "categories": cats, "styles": out, "made": made,  # IND3: "Made for your flat" first **({"price_label": PRICE_LABEL} if show_prices else {}),
             "flat_type": {"name": c["lay"]["name"], "code": c["lay"].get("code", c["lay"]["key"])},
             **({} if public or not preparing else {"preparing": preparing, "preparing_note": "Getting designs ready…"})}
 
