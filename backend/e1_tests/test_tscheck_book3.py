@@ -77,11 +77,17 @@ def test_structure(d3, v):
     for k in ("d3_room", "d3_items", "d3_jewels", "d3_colours", "d3_said"):
         assert k in kinds, k
     cv = b["pages"][0]
-    assert cv["family"] and cv["place"] and cv["flat_type"] and cv["version"] == f"Version {v['n']}" and cv["date"] and cv["hero"]
+    assert cv["family"] and cv["place"] and cv["flat_type"] and cv["version"] == f"Version {v['n']}" and cv["date"] and cv["heroes"]
     home = b["pages"][2]
     assert all(r["ftin"] and r["metres"].endswith(" m") for r in home["rooms"]) and home["plan"]
     rooms = [p for p in b["pages"] if p["kind"] == "d3_room"]
-    assert {p["title"] for p in rooms} >= set(FX["rooms"]) and all(p["hero"] for p in rooms)
+    assert {p["title"] for p in rooms} >= set(FX["rooms"]) and all(p["heroes"] for p in rooms)
+    room_assets = {sp["name"]: {i["asset_id"] for i in sp["looks"] + sp["picks"]} for sp in v["rich"]["heart"]["rooms"]}
+    for p in rooms:  # a room's hero candidates are that room's own pictures (its gallery photo aside)
+        if p["title"] in room_assets:
+            assert p["heroes"][0] in room_assets[p["title"]], p["title"]
+            sp = next(i for i in v["rich"]["heart"]["rooms"] if i["name"] == p["title"])
+            assert p["look"] == (sp["looks"][0]["title"] if sp["looks"] else None)  # the room's own chosen look, else no line
     assert any(p["swatches"] for p in rooms) and any(p["materials"] for p in rooms) and any(p["notes"] for p in rooms)
     by_n = {p["n"]: p for p in b["pages"]}
     for e in b["pages"][1]["entries"]:  # contents page numbers point at their sections
@@ -116,10 +122,18 @@ def test_pictures_and_missing_tile(d3, v):
     assert any("Brass floor lamp" in m for m in missing)
     pages, doc = text_of(data)
     assert "picturetofollow" in "".join("".join(pages).split()).lower()
+    assert "chosencolours&finishes" in "".join("".join(pages).split()).lower()  # flat colour items as chips, not big blocks
     for i, (pg, p) in enumerate(zip(doc, b["pages"])):
         assert pages[i].strip() or pg.get_images(), f"page {i + 1} is empty"
         if p["kind"] in ("d3_room", "d3_cover"):
             assert pg.get_images(), f"page {i + 1} ({p['kind']}) has no hero picture"
+    import design3_pdf
+    heroes = [p.get("hero") for p in b["pages"] if "heroes" in p]  # render() resolved them on this book
+    assert all(heroes) and len(set(heroes)) == len(heroes)
+    pics = design3_pdf.Pics(run(d3.paths(b)))
+    pics.fetch({(a, "small") for a in heroes})
+    hs = [design3_pdf.dhash(pics.get(a)) for a in heroes]
+    assert all(bin(x ^ y).count("1") > 10 for i, x in enumerate(hs) for y in hs[i + 1:]), "a hero picture repeats"
     assert len(data) <= 25e6
 
 

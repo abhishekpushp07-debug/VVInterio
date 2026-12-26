@@ -81,12 +81,19 @@ class Pics:
     def want(self, book):
         need = set()
         for p in book["pages"]:
-            for k in ("hero", "plan", "asset_id"):
+            for k in ("plan", "asset_id"):
                 if p.get(k):
                     need.add((p[k], "big"))
+            need |= {(a, "small") for a in p.get("heroes") or []}
             for i in p.get("items") or []:
                 if i.get("asset_id") or i.get("img"):
                     need.add((i.get("asset_id") or i["img"], "small"))
+        self.fetch(need)
+        heroes(book, self)
+        self.fetch({(p["hero"], "big") for p in book["pages"] if p.get("hero")})
+
+    def fetch(self, need):
+        need = {k for k in need if k not in self.im}
         with ThreadPoolExecutor(10) as ex:
             for key, im in zip(need, ex.map(self._load, need)):
                 self.im[key] = im
@@ -116,6 +123,38 @@ class Pics:
 
     def get(self, ref, which="small"):
         return self.im.get((ref, which)) if ref else None
+
+
+def flat(im):
+    """A colour / finish swatch picture (one flat colour), not a photograph."""
+    from PIL import ImageStat
+    return sum(ImageStat.Stat(im.resize((48, 48))).stddev) / 3 < 10
+
+
+def dhash(im):
+    g = im.convert("L").resize((9, 8), Image.LANCZOS)
+    px = list(g.getdata())
+    return sum(1 << i for i in range(64) if px[(i // 8) * 9 + i % 8] > px[(i // 8) * 9 + i % 8 + 1])
+
+
+def heroes(book, pics):
+    """Each hero once in the whole book: the cover first, then every room in order takes its first own picture that no earlier page used
+    (same picture = near-identical dHash, so a re-uploaded copy counts too); flat colour swatches never become heroes."""
+    used = []
+    for p in book["pages"]:
+        if "heroes" not in p:
+            continue
+        p["hero"] = None
+        for a in p["heroes"]:
+            im = pics.get(a, "small")
+            if im is None or flat(im):
+                continue
+            h = dhash(im)
+            if any(bin(h ^ u).count("1") <= 10 for u in used):
+                continue
+            used.append(h)
+            p["hero"] = a
+            break
 
 
 def jpeg(im, q=80):
@@ -383,15 +422,17 @@ def caption(c, it, x, y, w, extra=None):
         txt(c, f"“{it['note']}”", x, y - 3, "D3SerifIt", 9.5, INK, w, 10.5, 2)
 
 
-def grid(c, its, pics, missing, cap=62, jewel=False):
+def grid(c, its, pics, missing, cap=62, jewel=False, bottom=58):
     n = len(its)
+    if not n:
+        return
     cols = 4 if n > 4 else max(n, 3)
     if jewel:
         cols = 3
     rows = math.ceil(n / cols)
     gx, gy = 18, 16
     gw = (W - 2 * M - (cols - 1) * gx) / cols
-    top, bottom = H - 124, 58
+    top = H - 124
     ih = min((top - bottom - rows * cap - (rows - 1) * gy) / rows, gw * (1.25 if rows == 1 else 1.05))
     for i, it in enumerate(its):
         x, y = M + (i % cols) * (gw + gx), top - (i // cols) * (ih + cap + gy) - ih
@@ -405,11 +446,36 @@ def grid(c, its, pics, missing, cap=62, jewel=False):
         caption(c, it, x, y - 13, gw, it.get("room") if jewel else None)
 
 
+def chips(c, its, pics, top):
+    """'Chosen colours & finishes': colour / pattern-only items as small labelled swatches (never big flat blocks)."""
+    rule(c, M, top - 2, W - 2 * M, LINE, 0.5)
+    eyebrow(c, "Chosen colours & finishes", M, top - 16)
+    cw = (W - 2 * M) / 5
+    for i, it in enumerate(its):
+        x, yy = M + (i % 5) * cw, top - 56 - (i // 5) * 42
+        im = pics.get(it.get("asset_id") or it.get("img"), "small")
+        col = tuple(v / 255 for v in im.resize((1, 1)).getpixel((0, 0))) if im else CARD
+        c.setFillColorRGB(*col)
+        c.setStrokeColorRGB(*LINE)
+        c.setLineWidth(0.6)
+        c.roundRect(x, yy, 28, 28, 6, stroke=1, fill=1)
+        txt(c, it["title"], x + 36, yy + 17, "D3SansB", 7.6, INK, cw - 44, 9, 1)
+        txt(c, " · ".join(z for z in (it.get("category"), it.get("label")) if z), x + 36, yy + 7, "D3Sans", 6.6, MUTED, cw - 44, 8, 1)
+        if it.get("note"):
+            txt(c, f"“{it['note']}”", x + 36, yy - 3, "D3SerifIt", 8, INK, cw - 44, 9, 1)
+
+
 def items(c, b, p, pics, missing):
     head(c, p, p["eyebrow"], 26)
     k = len(p["items"])
     eyebrow(c, f"{k} piece{'s' if k != 1 else ''}", W - M, H - 88, MUTED, 6.5, "right")
-    grid(c, p["items"], pics, missing)
+    sw = [i for i in p["items"] if (im := pics.get(i.get("asset_id") or i.get("img"), "small")) is not None and flat(im)]
+    photos = [i for i in p["items"] if i not in sw]
+    rows = math.ceil(len(sw) / 5)
+    strip = rows * 42 + 30 if sw else 0
+    grid(c, photos, pics, missing, bottom=58 + strip)
+    if sw:
+        chips(c, sw, pics, 50 + strip if photos else H - 124)
 
 
 def jewels(c, b, p, pics, missing):

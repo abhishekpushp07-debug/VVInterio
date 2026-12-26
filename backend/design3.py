@@ -167,7 +167,9 @@ async def compose(v):  # noqa: C901
     on = lambda k: book2.on(opts, k)  # noqa: E731 — Book options chapters, as the classic book
     h = x["heart"]
     cv = await book2.covers(fid, uid, h)
-    hero = opts["cover"] if opts["cover"] and any(c["asset_id"] == opts["cover"] for c in cv) else (cv[0]["asset_id"] if cv else None)
+    chosen = [opts["cover"]] if opts["cover"] and any(c["asset_id"] == opts["cover"] for c in cv) else []
+    whole_looks = [i["asset_id"] for i in h["whole"]["items"] if i.get("kind") in book2.LOOKS and i.get("asset_id")]
+    cover_cands = list(dict.fromkeys(chosen + whole_looks + [c["asset_id"] for c in cv]))  # the Owner's cover, else a whole-home look, else the gallery
     gallery = {}
     for c in cv:
         gallery.setdefault(c.get("label"), c["asset_id"])
@@ -184,7 +186,7 @@ async def compose(v):  # noqa: C901
     size_of = {sp["id"]: sizes(sp) for sp in lst}
     ftype = await flat_type(uid, nm)
     place = " · ".join(y for y in (nm.get("project"), nm.get("tower"), nm.get("code") and f"Flat {nm['code']}") if y)
-    sections, missing, used = [], [], {hero}
+    sections, missing = [], []
 
     def note_of(i):
         return inote.get(i.get("key"))
@@ -210,27 +212,26 @@ async def compose(v):  # noqa: C901
             out += [card(i, "Inspiration", i.get("source") or "Inspiration", note=note_of(i), room=room) for i in sp["picks"] if i.get("kind") not in book2.LOOKS]
         return out
 
-    async def section(title, eyebrow, room_id, cards, size=("", ""), gal=None):
+    async def section(title, eyebrow, room_id, cards, size=("", ""), gal=None, gal_more=()):
         looks = [c for c in cards if c["category"] == "Look"]
-        cands = [c["asset_id"] for c in looks] + [gal] + [c["asset_id"] for c in cards]
-        hid = next((a for a in cands if a and a not in used), None) or next((a for a in cands if a), None)  # never the cover again when there is another
-        used.add(hid)
-        first = next((c for c in looks if c["asset_id"] == hid), None)
-        rest = [c for c in cards if c is not first]
-        sw, mats = await look_meta([c["key"] for c in looks], [hid] + [c["asset_id"] for c in looks])
+        photos = [c["asset_id"] for c in cards if c["asset_id"] and c["category"] in ("Look", "Inspiration")]
+        cands = list(dict.fromkeys([c["asset_id"] for c in looks if c["asset_id"]] + ([gal] if gal else []) + photos + list(gal_more)))  # this room's own pictures, looks first
+        first = looks[0] if looks else None  # the room's own chosen look (none → no look line)
+        rest = cards
+        sw, mats = await look_meta([c["key"] for c in looks], [c["asset_id"] for c in looks] + ([gal] if gal else []))
         mats += [m for c in rest for m in [(c.get("details") or "").split(" · ")[-1]] if c["category"] not in ("Look", "Inspiration") and m and not re.search(r"\d", m)
                  and m.lower() not in {y.lower() for y in mats}][:3]
         notes = (nts.get(room_id) or []) + step_room.get(room_id, [])
         for c in cards:
             if not (c["asset_id"] or c["img"]):
                 missing.append(f"{title} · {c['title']}")
-        pages = [{"kind": "d3_room", "eyebrow": eyebrow, "title": title, "ftin": size[0], "metres": size[1], "hero": hid, "look": (first or {}).get("title"),
+        pages = [{"kind": "d3_room", "eyebrow": eyebrow, "title": title, "ftin": size[0], "metres": size[1], "heroes": cands, "look": (first or {}).get("title"),
                   "swatches": sw, "materials": mats[:6], "notes": notes, "count": len(rest)}]
         for j, ch in enumerate(chunks(rest, PER_ITEMS)):
             pages.append({"kind": "d3_items", "eyebrow": f"{title} · the details", "title": title + (" (continued)" if j else ""), "items": ch})
         return pages, {"name": title, "swatches": sw, "materials": mats[:6]}
 
-    pages = [{"kind": "d3_cover", "title": TITLE, "title_hi": TITLE_HI, "family": fam, "place": place, "flat_type": ftype, "version": f"Version {n}", "date": date, "hero": hero},
+    pages = [{"kind": "d3_cover", "title": TITLE, "title_hi": TITLE_HI, "family": fam, "place": place, "flat_type": ftype, "version": f"Version {n}", "date": date, "heroes": cover_cands},
              {"kind": "d3_contents", "title": "In this book", "entries": []}]
     if on("home"):
         rooms_t = [{"name": book2.short(sp["name"], 34), "ftin": size_of[sp["id"]][0], "metres": size_of[sp["id"]][1]} for sp in lst]
@@ -243,7 +244,7 @@ async def compose(v):  # noqa: C901
     wc = ([card(i, "Look", i.get("source") or "InDesign", note=note_of(i), room="Whole home") for i in whole if i.get("kind") in book2.LOOKS] if on("indesign") else []) + \
          ([card(i, "Inspiration", i.get("source") or "Inspiration", note=note_of(i), room="Whole home") for i in whole if i.get("kind") not in book2.LOOKS] if on("inspiration") else [])
     if wc or nts.get("whole") or step_room.get("whole"):
-        pg, col = await section("The whole home", "The whole home", "whole", wc)
+        pg, col = await section("The whole home", "The whole home", "whole", wc, gal_more=[c["asset_id"] for c in cv])
         sections.append(("The whole home", pg))
         colours.append(col)
     rooms = h["rooms"]
@@ -295,17 +296,22 @@ async def compose(v):  # noqa: C901
     return scrub(book)
 
 
-async def pdf(book):
-    """The PDF (pictures fetched in parallel, sized for print, never stretched); returns (bytes, missing pictures incl. unreadable ones)."""
-    from starlette.concurrency import run_in_threadpool
-    import design3_pdf
-    ids = {p.get("hero") for p in book["pages"]} | {p.get("plan") for p in book["pages"]} | {p.get("asset_id") for p in book["pages"]} | \
+async def paths(book):
+    """asset id → {big: hero / plan file, small: card file} for every picture of the book."""
+    ids = {a for p in book["pages"] for a in p.get("heroes") or []} | {p.get("plan") for p in book["pages"]} | {p.get("asset_id") for p in book["pages"]} | \
           {i.get("asset_id") for p in book["pages"] for i in p.get("items") or []}
     ids.discard(None)
-    paths = {}
+    out = {}
     async for a in db.assets.find({"id": {"$in": list(ids)}}, {"_id": 0, "id": 1, "variants": 1}):
         vs = a.get("variants") or {}
         big = max((vs.get(k) for k in ("large", "original") if vs.get(k)), key=lambda z: (z.get("w") or 0) if (z.get("w") or 0) <= 2600 else -1, default=None)
         small = vs.get("card") if (vs.get("card") or {}).get("w", 0) >= 600 else None
-        paths[a["id"]] = {"big": (big or vs.get("card") or {}).get("path"), "small": (small or big or {}).get("path")}
-    return await run_in_threadpool(design3_pdf.render, book, paths)
+        out[a["id"]] = {"big": (big or vs.get("card") or {}).get("path"), "small": (small or big or {}).get("path")}
+    return out
+
+
+async def pdf(book):
+    """The PDF (pictures fetched in parallel, sized for print, never stretched); returns (bytes, missing pictures incl. unreadable ones)."""
+    from starlette.concurrency import run_in_threadpool
+    import design3_pdf
+    return await run_in_threadpool(design3_pdf.render, book, await paths(book))

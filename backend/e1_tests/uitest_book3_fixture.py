@@ -27,11 +27,18 @@ CLASS = ["living", "dining", "master_bedroom", "kids", "bedroom", "kitchen_l", "
 
 
 def photos():
-    """Real approved room photographs per room (5 each, in BOOK2's room order) — the sample book looks like a family's real book."""
-    out = []
+    """Real approved room photographs per room (BOOK2's room order): 5 for the hearts + a 6th for the model's gallery photo of that room."""
+    hearts, gallery = [], []
     for c in CLASS:
-        out += [p["asset_id"] for p in db.pictures.find({"room_class": c, "status": "Approved", "asset_id": {"$ne": None}}, {"_id": 0, "asset_id": 1}).sort("id", 1).limit(6)]
-    return out
+        ok = []
+        for p in db.pictures.find({"room_class": c, "status": "Approved", "asset_id": {"$ne": None}}, {"_id": 0, "asset_id": 1}).sort("id", 1):
+            if db.assets.find_one({"id": p["asset_id"], "variants.large": {"$exists": True}}, {"_id": 1}):
+                ok.append(p["asset_id"])
+            if len(ok) == 6:
+                break
+        hearts += ok[:5]
+        gallery.append(ok[5])
+    return hearts, gallery
 
 
 def photo_bytes(aid):
@@ -55,16 +62,25 @@ def plan_png(names):
     return b.getvalue()
 
 
+def real_looks(fid, uid):
+    """Look hearts get real InDesign style names (their pictures stay the room's own photos), so each room's look line reads like a real family's."""
+    names = [x["name"] for x in db.indesign_styles.find({}, {"_id": 0, "name": 1}).sort("id", 1)]
+    rows = db.card1_selections.find({"family_id": fid, "unit_id": uid, "kind": {"$in": ["design", "board", "vibe", "palette"]}}, {"_id": 0, "id": 1}).sort("key", 1)
+    for i, r in enumerate(rows):
+        db.card1_selections.update_one({"id": r["id"]}, {"$set": {"title": names[i % len(names)]}})
+
+
 def make():
     import uitest_book2_fixture as b2
-    pool = photos()
+    pool, gal = photos()
     b2.good_assets = lambda n: (pool * 2)[:n]
     real_png = b2.png
-    b2.png = lambda seed, w=1600, h=1000, label="": plan_png(b2.ROOMS) if seed == 900 else photo_bytes(pool[(seed - 500) * 6 % len(pool)]) if 500 <= seed < 508 else real_png(seed, w, h, label)
+    b2.png = lambda seed, w=1600, h=1000, label="": plan_png(b2.ROOMS) if seed == 900 else photo_bytes(gal[seed - 500]) if 500 <= seed < 508 else real_png(seed, w, h, label)
     d = make_book2(NAME)
     a = d["vv_a"]
     o = client_for("owner@vvinterio.test")
     sid, fid, uid = a["session"], a["family"], a["unit"]
+    real_looks(fid, uid)
     rooms = {r["name"]: r["id"] for r in o.get(f"/note1/{sid}").json()["rooms"] if r["id"] != "whole"}
     jw = list(db.hj_items.find({"status": "approved", "asset_id": {"$ne": None}, "uitest": {"$exists": False}, "source": {"$ne": "pinterest"}},
                                {"_id": 0, "id": 1, "jewel_title": 1, "asset_id": 1}).sort("id", 1).limit(6))
