@@ -1,0 +1,38 @@
+{
+ "model": "78e3161df086",
+ "site": "a235581176fa",
+ "tower": "70fc2185d552",
+ "a": {
+  "family": "e0ee7573a4cc",
+  "session": "c3552c057219",
+  "unit": "64a930f74219",
+  "flat": "103",
+  "model": "78e3161df086",
+  "meet": "/vv/meet/c3552c057219",
+  "present": "/present/c3552c057219"
+ },
+ "b": {
+  "family": "e665c4f53df3",
+  "session": "f89b893d8192",
+  "unit": "ad499fae3b54",
+  "flat": "104",
+  "model": "78e3161df086",
+  "meet": "/vv/meet/f89b893d8192",
+  "present": "/present/f89b893d8192"
+ },
+ "project": "a235581176fa",
+ "pdf_job": "pdf-c8815c0dd55c",
+ "pdf": "/app/memory/product/ind4/fixture_boards.pdf",
+ "spaces": {
+  "Living room": "aea12c9391",
+  "Master bedroom": "cef717c91e",
+  "Kitchen": "7afe2d0661"
+ },
+ "counts": {
+  "Living room": 4,
+  "Master bedroom": 3,
+  "Kitchen": 2
+ },
+ "embedded": 8,
+ "pages": 6
+}

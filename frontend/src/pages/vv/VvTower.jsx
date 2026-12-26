@@ -8,7 +8,6 @@ import { Changes, InlineName, Progress, VvButton, VvQuiet, VvShell, WalkLink } f
 import { AddFlat, EditFlat, PasteCodes } from "./flats";
 import { ModelSelect, Models, liveModels } from "./models";
 import { SharedPatterns } from "./patternRows";
-import { InDesigns } from "./indesigns";
 import { SharedProducts } from "./products";
 import { CopyButton } from "./copy1";
 import { plural } from "../../components/TrashButton";
@@ -114,7 +113,6 @@ export default function VvTower() {
         </aside>
       </div>
       <SharedPatterns kind="tower" oid={tid} onChange={load} stamp={tick} />
-      <InDesigns path={`/vv/shared/tower/${tid}`} owner="tower" title="Shared InDesigns" collapsible onChange={load} stamp={tick} />
       <SharedProducts kind="tower" oid={tid} onChange={load} stamp={tick} />
       <Changes rows={d.changes} canEdit={d.can_edit} onUndone={() => { load(); setTick((t) => t + 1); }} />
       {d.can_edit && <PasteCodes tid={tid} open={paste} onOpenChange={setPaste} onAdded={load} />}

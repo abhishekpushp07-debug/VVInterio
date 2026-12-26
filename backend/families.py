@@ -325,7 +325,7 @@ class PresentPatch(BaseModel):
     focus: Optional[dict] = Field(default=None, description="What the tablet is looking at: theme, style_id, room_id, item_key (TV follows)")
     viewer: Optional[dict] = Field(default=None, description="Shared image viewer on the tablet: {asset_id, caption, label} mirrored on the TV; {} closes it")
     tour: Optional[dict] = Field(default=None, description="FM1 Show on TV: {tour_id, room} opens that walkthrough full screen on the TV; {} closes it")
-    sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours|vibeboard|pattern|specific|inspirational|woa|hub|items)$", description="PRE1: InDesign sub-tab; PRE3: Inspiration tab (TV follows)")
+    sub: Optional[str] = Field(default=None, pattern="^(designs|inspiration|vibe|rooms|colours|vibeboard|home|pattern|specific|inspirational|woa|hub|items)$", description="PRE1: InDesign sub-tab; PRE3: Inspiration tab (TV follows)")
     walk: Optional[str] = Field(default=None, pattern="^(auto|gallery|fallback|unavailable)$", description="PRE1: Welcome / Your home walkthrough mode (TV follows)")
     gal: Optional[dict] = Field(default=None, description="GAL1: Your home player {i, tab photos|2d|3d, page, orbit} (TV follows)")
 
@@ -562,15 +562,15 @@ async def tv_chapter(link, s, f):
         pg, n = note1.tv_safe(b, n)  # NOTE1: never the notes on the TV
         await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted(book1.assets_of({"pages": [pg]}))}})
         return {"book": {**pg, "total": b["total"], "book_title": b["title"]}}
-    made = (s.get("focus") or {}).get("made")
-    if s["chapter"] == "indesign" and made:  # IND3: a "Made for your flat" InDesign open on the tablet — the TV shows its hero, story and rooms
+    if s["chapter"] == "indesign" and s.get("sub") == "home":  # IND4: Home ♥ — the open board, else the spaces' rows
         import ind2
-        import ind3
-        uid3 = s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")
-        m = next((x for x in await ind3.made_for(uid3, []) if x["id"] == made), None)
-        if m:
-            await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": sorted({m["hero"]["asset_id"], *[r["asset_id"] for r in m["rooms"]]})}})
-            return {"made": {**m, "heart": await ind2.tv_heart(f["id"], uid3, m["key"], (s.get("focus") or {}).get("heart"))}}
+        import ind4
+        uid4 = s.get("unit_id") or ((f.get("flats") or [{}])[0]).get("unit_id")
+        sp, hb = await ind4.home_of(uid4), (s.get("focus") or {}).get("hb")
+        cur = next(((x, b) for x in sp for b in x["boards"] if b["id"] == hb), None)
+        await db.tv_links.update_one({"token": link["token"]}, {"$set": {"assets": [b["asset_id"] for x in sp for b in x["boards"]]}})
+        return {"home": {"spaces": sp, "open": cur and {"space": cur[0]["name"], "board": cur[1], "n": cur[0]["boards"].index(cur[1]) + 1, "of": len(cur[0]["boards"]),
+                                                          "heart": await ind2.tv_heart(f["id"], uid4, cur[1]["key"], (s.get("focus") or {}).get("heart"))}}}
     if s["chapter"] == "indesign":  # VB1: the Vibe Board on the TV follows the tablet's row / Show All page / board
         import vb1
         v, ids = await vb1.tv_view((s.get("focus") or {}).get("vb1"), s.get("sub"))

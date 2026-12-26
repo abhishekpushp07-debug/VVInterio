@@ -50,10 +50,11 @@ async def source_groups(kind, sid):
         for s in sorted(m.get("spaces") or [], key=lambda s: s["order"]):
             out.append({"name": s["name"], "key": key(s["name"]), "size": {k: s.get(k) for k in ("size_l", "size_w", "unit")},
                         "patterns": [x for x in items if x["kind"] == "pattern" and x.get("space_id") == s["id"]],
+                        "boards": [x for x in items if x["kind"] == "board" and x.get("space_id") == s["id"]],  # IND4
                         "categories": [{"name": c["name"], "key": c["cat_key"], "allow_several": bool(c.get("allow_several")),
                                         "products": [x for x in items if x["kind"] == "product" and x.get("cat_id") == c["id"]]} for c in cats if c["space_id"] == s["id"]]})
         ind = [x for x in items if x["kind"] == "indesign"]
-        out += [{"name": "InDesigns", "key": IND, "size": None, "patterns": ind, "categories": []}] if ind else []
+        out += [{"name": "InDesigns", "key": IND, "size": None, "patterns": ind, "boards": [], "categories": []}] if ind else []
         w = await vv1.walk("model", sid)
         return out, {"walk": w and {"url": w.get("url"), "title": w.get("title")}, "gallery": m.get("gallery_url")}, {k: m.get(k) for k in ("plan2d", "plan3d") if m.get(k)}, m["site_id"]
     if kind in ("tower", "project"):
@@ -62,10 +63,10 @@ async def source_groups(kind, sid):
         items = [x async for x in db.vv_items.find({"owner_kind": kind, "owner_id": sid, **LIVEQ}, {"_id": 0}).sort("order", 1)]
         keys = list(dict.fromkeys([x["space_key"] for x in items if x["kind"] != "indesign"] + [c["space_key"] for c in cats]))
         ind = [x for x in items if x["kind"] == "indesign"]
-        out = [{"name": k.title(), "key": k, "size": None, "patterns": [x for x in items if x["kind"] == "pattern" and x["space_key"] == k],
+        out = [{"name": k.title(), "key": k, "size": None, "patterns": [x for x in items if x["kind"] == "pattern" and x["space_key"] == k], "boards": [],
                 "categories": [{"name": c["name"], "key": c["cat_key"], "allow_several": bool(c.get("allow_several")),
                                 "products": [x for x in items if x["kind"] == "product" and x.get("cat_id") == c["id"]]} for c in cats if c["space_key"] == k]} for k in keys]
-        out += [{"name": "InDesigns", "key": IND, "size": None, "patterns": ind, "categories": []}] if ind else []
+        out += [{"name": "InDesigns", "key": IND, "size": None, "patterns": ind, "boards": [], "categories": []}] if ind else []
         w = await vv1.walk(kind, sid)
         return out, {"walk": w and {"url": w.get("url"), "title": w.get("title")}}, {}, site
     raise AppError(400, "Copy from a flat, model, tower or project")
@@ -80,10 +81,11 @@ def choose(groups, pick):
     for g in groups:
         whole = g["key"] in sp
         pats = [x for x in g["patterns"] if whole or x["id"] in ids or f"{g['key']}/patterns" in cats]
+        bds = [x for x in g.get("boards", []) if whole or x["id"] in ids or f"{g['key']}/boards" in cats]
         cs = [{**c, "products": [x for x in c["products"] if whole or f"{g['key']}/{c['key']}" in cats or x["id"] in ids]} for c in g["categories"]]
         cs = [c for c in cs if c["products"] or whole or f"{g['key']}/{c['key']}" in cats]
-        if whole or pats or cs:
-            out.append({**g, "patterns": pats, "categories": cs})
+        if whole or pats or bds or cs:
+            out.append({**g, "patterns": pats, "boards": bds, "categories": cs})
     return out
 
 
@@ -110,7 +112,7 @@ async def target_state(kind, tid, units=None):
             have = {}
             async for x in db.vv_items.find({**q, **LIVEQ}, {"_id": 0, "id": 1, "kind": 1, "space_key": 1, "cat_key": 1, "sha": 1, "link_of": 1, "hidden_units": 1, "only_units": 1, "title": 1}):
                 if sees(x):
-                    have.setdefault((x["space_key"], x.get("cat_key") if x["kind"] == "product" else "patterns"), []).append(x)
+                    have.setdefault((x["space_key"], x.get("cat_key") if x["kind"] == "product" else "boards" if x["kind"] == "board" else "patterns"), []).append(x)
             return {"kind": kind, "id": tid, "units": list(units), "site_id": site, "tower_id": tower, "label": label, "spaces": spaces, "cats": cats, "have": have, "flat_only": True,
                     "ind_base": await ind_base("model", tid, site, tower)}
     else:
@@ -120,7 +122,7 @@ async def target_state(kind, tid, units=None):
     cats = {(c["space_key"], c["cat_key"]): c async for c in db.vv_categories.find({**q, **LIVEQ}, {"_id": 0})}
     have = {}
     async for x in db.vv_items.find({**q, **LIVEQ}, {"_id": 0, "id": 1, "kind": 1, "space_key": 1, "cat_key": 1, "sha": 1, "link_of": 1, "title": 1}):
-        have.setdefault((x["space_key"], x.get("cat_key") if x["kind"] == "product" else "patterns"), []).append(x)
+        have.setdefault((x["space_key"], x.get("cat_key") if x["kind"] == "product" else "boards" if x["kind"] == "board" else "patterns"), []).append(x)
     if spaces is None:
         spaces = {k: None for k in {s for s, _ in cats} | {s for s, _ in have} if k != IND}
     return {"kind": kind, "id": tid, "site_id": site, "tower_id": tower, "label": label, "spaces": spaces, "cats": cats, "have": have, "ind_base": await ind_base(kind, tid, site, tower)}
@@ -148,12 +150,12 @@ def plan(groups, t, mapping, conflict, links, plans):
             continue
         sk = mapping.get(g["key"], g["key"])
         if sk == "skip":
-            ops["skip"] += [x["id"] for x in g["patterns"]] + [x["id"] for c in g["categories"] for x in c["products"]]
+            ops["skip"] += [x["id"] for x in g["patterns"] + g.get("boards", [])] + [x["id"] for c in g["categories"] for x in c["products"]]
             continue
         if t.get("flat_only") and sk not in t["spaces"]:  # a space can't be added for some flats of a model only → Skip unless mapped
             if g["key"] not in mapping:
                 ops["unmatched"].append({"name": g["name"], "key": g["key"], "default": "skip"})
-            ops["skip"] += [x["id"] for x in g["patterns"]] + [x["id"] for c in g["categories"] for x in c["products"]]
+            ops["skip"] += [x["id"] for x in g["patterns"] + g.get("boards", [])] + [x["id"] for c in g["categories"] for x in c["products"]]
             continue
         if sk == "new" or (not shared and sk not in t["spaces"] and not t.get("new_model")):
             if sk != "new" and g["key"] not in mapping:
@@ -161,7 +163,8 @@ def plan(groups, t, mapping, conflict, links, plans):
             sk = g["key"]
         if not shared and sk not in t["spaces"]:
             ops["spaces"].append({"name": g["name"], "key": sk, "size": g["size"]})
-        rows = [("patterns", None, x) for x in g["patterns"]] + [(c["key"], c, x) for c in g["categories"] for x in c["products"]]
+        rows = [("patterns", None, x) for x in g["patterns"]] + [("boards", None, x) for x in g.get("boards", [])] + [(c["key"], c, x) for c in g["categories"] for x in c["products"]]
+        board_left = 20 - len(t["have"].get((sk, "boards"), []))  # IND4: 20 boards per space
         for c in g["categories"]:
             if (sk, c["key"]) not in t["cats"] and not any(o["space_key"] == sk and o["cat_key"] == c["key"] for o in ops["categories"]):
                 ops["categories"].append({"space_key": sk, "cat_key": c["key"], "name": c["name"], "allow_several": c["allow_several"]})
@@ -172,7 +175,14 @@ def plan(groups, t, mapping, conflict, links, plans):
                 continue
             if same and conflict == "replace":
                 ops["replace"] += [h["id"] for h in same]
-            ops["add"].append({"src": x, "space_key": sk, "cat_key": None if ck == "patterns" else ck})
+                board_left += len(same) if ck == "boards" else 0
+            if ck == "boards":
+                if board_left <= 0:
+                    ops["skip"].append(x["id"])
+                    ops["limited"].append(f"{g['name']} · {x.get('title') or 'board'}")
+                    continue
+                board_left -= 1
+            ops["add"].append({"src": x, "space_key": sk, "cat_key": None if ck in ("patterns", "boards") else ck})
     ops["links"] = int(bool(links and (links.get("walk") or links.get("gallery")) and t["kind"] in ("model", "home", "tower", "project")))  # not for a few flats of a model
     ops["plans"] = len(plans) if plans and t["kind"] in ("model", "home") else 0
     return ops
@@ -199,7 +209,8 @@ def indesigns(g, t, conflict, ops):
 
 
 def counts(ops):
-    return {"spaces": len(ops["spaces"]), "categories": len(ops["categories"]), "patterns": sum(1 for a in ops["add"] if not a["cat_key"] and a["space_key"] != IND),
+    return {"spaces": len(ops["spaces"]), "categories": len(ops["categories"]), "patterns": sum(1 for a in ops["add"] if not a["cat_key"] and a["space_key"] != IND and a["src"]["kind"] != "board"),
+            "boards": sum(1 for a in ops["add"] if a["src"]["kind"] == "board"),
             "indesigns": sum(1 for a in ops["add"] if a["space_key"] == IND), "limited": len(ops.get("limited") or []),
             "products": sum(1 for a in ops["add"] if a["cat_key"]), "replace": len(ops["replace"]), "skip": len(ops["skip"]), "links": ops["links"], "plans": ops["plans"]}
 
@@ -546,6 +557,6 @@ async def targets(site_id: str, user=Depends(vv1.viewer)):
 async def source(kind: Literal["flat", "model", "tower", "project"], sid: str, user=Depends(vv1.editor)):
     groups, links, plans, _ = await source_groups(kind, sid)
     it = lambda x: {"id": x["id"], "name": x.get("name") or x.get("title") or x.get("file") or "", "asset_id": x.get("asset_id")}  # noqa: E731
-    return {"spaces": [{"key": g["key"], "name": g["name"], "patterns": [it(x) for x in g["patterns"]],
+    return {"spaces": [{"key": g["key"], "name": g["name"], "patterns": [it(x) for x in g["patterns"]], "boards": [it(x) for x in g.get("boards", [])],
                         "categories": [{"key": c["key"], "name": c["name"], "products": [it(x) for x in c["products"]]} for c in g["categories"]]} for g in groups],
             "links": bool(links.get("walk") or links.get("gallery")), "plans": len(plans)}

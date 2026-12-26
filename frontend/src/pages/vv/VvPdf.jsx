@@ -25,6 +25,7 @@ function Toolbar({ d, sel, setSel, all, products, reload, review, setReview }) {
     try {
       const r = await api.post(`/vv/pdfs/${d.job.id}/add`, { ids });
       if (r.data.added) toast.success(`${r.data.added} added as ${r.data.as}`);
+      if (r.data.limit_message) toast.error(r.data.limit_message);  // IND4
       const why = {};
       r.data.refused.forEach((x) => { why[x.reason] = (why[x.reason] || 0) + 1; });
       Object.entries(why).forEach(([k, n]) => toast.error(`${n} not added: ${k}`));
@@ -49,7 +50,7 @@ function Toolbar({ d, sel, setSel, all, products, reload, review, setReview }) {
       {products && <CategoryInput value={cat} onChange={setCat} space={d.spaces.find((s) => s.id === space)} testid="pdf2-bulk-category" />}
       <VvQuiet onClick={() => assign({ space_id: space, ...(products && cat ? { category: cat } : {}) })} disabled={!sel.size} className="min-h-[40px] px-3 text-xs" data-testid="pdf2-bulk-apply">Set for {sel.size}</VvQuiet>
       {all.some((c) => c.ai) && <VvQuiet onClick={() => assign({ use_ai: true })} disabled={!sel.size} className="min-h-[40px] px-3 text-xs" data-testid="pdf2-bulk-ai">Use AI suggestions</VvQuiet>}
-      <VvButton onClick={add} disabled={!sel.size || busy} className="ml-auto" data-testid="pdf2-add">{busy ? `Adding ${sel.size}…` : `Add ${sel.size} as ${products ? "products" : "patterns"}`}</VvButton>
+      <VvButton onClick={add} disabled={!sel.size || busy} className="ml-auto" data-testid="pdf2-add">{busy ? `Adding ${sel.size}…` : `Add ${sel.size} as ${products ? "products" : d.job.target === "boards" ? "boards" : "patterns"}`}</VvButton>
     </div>
   </div>;
 }
@@ -71,9 +72,10 @@ export default function VvPdf() {
     const t = setTimeout(load, 1500);
     return () => clearTimeout(t);
   }, [d, load]);
-  const all = useMemo(() => (d?.pages || []).flatMap((g) => g.candidates).filter((c) => open(c) && c.kind === "embedded"), [d]);
+  const pick1 = (c) => c.kind === "embedded" || (d?.job?.target === "boards" && c.kind === "page");  // IND4: boards can be whole pages too
+  const all = useMemo(() => (d?.pages || []).flatMap((g) => g.candidates).filter((c) => open(c) && pick1(c)), [d]);  // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return err ? <VvShell title="Catalogue PDF" back="/vv" testid="pdf2-review"><p className="glass rounded-[22px] p-6 text-sm font-semibold" data-testid="pdf2-no-access">{err}</p></VvShell> : null;
-  const products = d.job.target !== "patterns";
+  const products = !["patterns", "boards"].includes(d.job.target);
   const pick = (id) => setSel((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
   const accept = async (c) => { try { await api.post(`/vv/pdfs/${jid}/assign`, { ids: [c.id], use_ai: true }); load(); } catch (e) { toast.error(errMsg(e)); } };
   const j = d.job;
@@ -85,7 +87,7 @@ export default function VvPdf() {
     {d.ocr && <p className="-mt-2 mb-3 text-[11px] font-semibold text-ink/55" data-testid="pdf2-ocr-engine">{d.ocr}{d.ocr_used ? ` · used on ${d.ocr_used} page${d.ocr_used === 1 ? "" : "s"}` : ""}</p>}
     {j.status === "done" && <>
       <Toolbar d={d} sel={sel} setSel={setSel} all={all} products={products} reload={load} review={review} setReview={setReview} />
-      <div className="space-y-8">{d.pages.filter((g) => !review || g.candidates.some((c) => c.kind === "embedded" && c.review && open(c))).map((g) => { const pics = g.candidates.filter((c) => c.kind === "embedded" && (!review || c.review)); const side = shown.has(g.page); return <section key={g.page} data-testid={`pdf2-page-${g.page}`}>
+      <div className="space-y-8">{d.pages.filter((g) => !review || g.candidates.some((c) => c.kind === "embedded" && c.review && open(c))).map((g) => { const pics = g.candidates.filter((c) => pick1(c) && (!review || c.review)); const side = shown.has(g.page); return <section key={g.page} data-testid={`pdf2-page-${g.page}`}>
         <div className="mb-2.5 flex flex-wrap items-baseline gap-2"><h3 className="text-sm font-semibold">p. {g.page}</h3>
           {g.heading && <span className="text-xs text-ink/55">{g.heading}</span>}{g.index && <span className="vv-tint rounded-full border px-2 py-0.5 text-[10px] font-semibold">Index page</span>}
           {!g.has_text && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">No text — AI can read it</span>}

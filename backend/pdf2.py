@@ -28,7 +28,7 @@ from pdf2_text import singular
 from storage import APP_NAME, get_object, put_object
 
 router = APIRouter(prefix="/api/vv", tags=["PDF2 catalogue PDFs"])
-TARGETS = {"patterns": "patterns", "products": "products", "sort": "Sort into categories"}
+TARGETS = {"patterns": "patterns", "products": "products", "sort": "Sort into categories", "boards": "boards"}  # IND4: custom InDesign boards
 _tasks = {}
 
 
@@ -40,7 +40,7 @@ def job_out(j, model=None):
     t = j["pdf2"]
     sp = next((s for s in (model or {}).get("spaces") or [] if s["id"] == t.get("space_id")), None)
     return {**pdf1.job_out(j), "target": t["target"], "space_id": t.get("space_id"), "cat_id": t.get("cat_id"), "model_id": t["model_id"],
-            "into": " · ".join(x for x in (sp and sp["name"], t.get("cat_name"), "Sort into categories" if t["target"] == "sort" else "patterns" if t["target"] == "patterns" else None) if x),
+            "into": " · ".join(x for x in (sp and sp["name"], t.get("cat_name"), "Sort into categories" if t["target"] == "sort" else "patterns" if t["target"] == "patterns" else "boards" if t["target"] == "boards" else None) if x),
             "ai": t.get("ai")}
 
 
@@ -49,7 +49,7 @@ async def upload(mid: str, target: str = Form(...), space_id: str = Form(...), c
     m = await mod1.model(mid)
     s = space_of(m, space_id)
     if target not in TARGETS:
-        raise AppError(400, "Choose patterns, products or Sort into categories")
+        raise AppError(400, "Choose patterns, products, boards or Sort into categories")
     cat = None
     if target == "products":
         cat = await db.vv_categories.find_one({"id": cat_id, "owner_kind": "model", "owner_id": mid, "space_id": space_id, "deleted_at": None, "archived_at": None}, {"_id": 0})
@@ -267,11 +267,11 @@ async def add(jid: str, b: AddIn, user=Depends(vv1.editor)):
     groups = {}
     for cid in mine:
         e = effective(cs[cid], j, cats)
-        if j["pdf2"]["target"] != "patterns" and not e["category"]:
+        if j["pdf2"]["target"] not in ("patterns", "boards") and not e["category"]:
             refused.append({"id": cid, "page": cs[cid]["page"], "reason": "Choose a category"})
             continue
-        groups.setdefault((e["space_id"], e["category"] if j["pdf2"]["target"] != "patterns" else None), []).append((cid, e))
-    added, done = 0, set()
+        groups.setdefault((e["space_id"], e["category"] if j["pdf2"]["target"] not in ("patterns", "boards") else None), []).append((cid, e))
+    added, done, limit_msg = 0, set(), None
     try:
         for (sid, cat_name), rows in groups.items():
             s = space_of(m, sid)
@@ -281,7 +281,15 @@ async def add(jid: str, b: AddIn, user=Depends(vv1.editor)):
                 origin = {"from_pdf": f"{label_of(j)}{c['page']}", "pdf_job": jid, "pdf_page": c["page"], "pdf_candidate": cid}
                 pics.append((f"{j['title']} p{c['page']}", await picture(c), {**origin, **({"name": e["name"] or ""} if cat_name else {"title": e["name"] or ""}),
                                                                              **({k: (e["size"] or {}).get(k) for k in ("w", "d", "h")} if cat_name else {})}))
-            if cat_name is None:
+            if j["pdf2"]["target"] == "boards":  # IND4: ticked pictures / whole pages → boards of the space, in page order (20 per space)
+                import ind4
+                rows = sorted(rows, key=lambda r: (cs[r[0]]["page"], cs[r[0]].get("order", 0)))
+                pics = [(f"{j['title']} p{cs[cid]['page']}", await picture(cs[cid]), {"from_pdf": f"{label_of(j)}{cs[cid]['page']}", "pdf_job": jid, "pdf_page": cs[cid]["page"],
+                                                                                      "pdf_candidate": cid, "title": e["name"] or ""}) for cid, e in rows]
+                out = await ind4.add_items(pics, m, s, user, f" from {j['name']}")
+                order = [cid for cid, _ in rows]
+                limit_msg = out.get("limit_message") or limit_msg
+            elif cat_name is None:
                 have = (await pat1.space_sets(m)).get(sid, [])
                 shas = {x.get("sha") async for x in db.vv_items.find({"id": {"$in": [p["id"] for p in have]}}, {"_id": 0, "sha": 1})}
                 fresh = []
@@ -314,8 +322,8 @@ async def add(jid: str, b: AddIn, user=Depends(vv1.editor)):
         for cid in mine:
             if cid not in done:
                 await db.pdf_candidates.update_one({"id": cid, "status": "adding"}, {"$set": {"status": cs[cid]["status"]}})
-    what = "patterns" if j["pdf2"]["target"] == "patterns" else "products"
-    return {"added": added, "as": what, "refused": refused}
+    what = j["pdf2"]["target"] if j["pdf2"]["target"] in ("patterns", "boards") else "products"
+    return {"added": added, "as": what, "refused": refused, **({"limit_message": limit_msg} if limit_msg else {})}
 
 
 @router.post("/pdfs/{jid}/pages/{n}/reread", summary="FIX1: Re-read page — rebuild only this page's pictures (ones already added stay)")

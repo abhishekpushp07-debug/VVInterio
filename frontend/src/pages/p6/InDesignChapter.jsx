@@ -18,7 +18,6 @@ import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMe
 import { absPic } from "../../components/fit";
 import { FitView, MODES, WoaView } from "./FitViews";
 import { RoomHeart } from "../../present2/RoomHeart";
-import { MadeForFlat, MadeTour } from "../../present2/MadeForFlat";
 
 const REACT_PIC = [{ value: "love", label: "Heart" }, { value: "maybe", label: "Maybe" }, { value: "no", label: "No" }];
 // ID3.04/09/12/21: rooms as chapters, Heart / Maybe / No per picture, picture_id mirrored on the TV, alt from the picture's own description
@@ -170,7 +169,6 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
   const [theme, setTheme] = useState("minimal");
   const { data: d, op, stale, load, error } = useSelection(fid, unitId, unitId ? `indesign?theme=${theme}${showPrices ? "&prices=true" : ""}` : null);
   const [open, setOpen] = useState(null);
-  const [madeOpen, setMadeOpen] = useState(null);  // IND3: a "Made for your flat" InDesign open
   const [room, setRoom] = useState(null);
   const [cmp, setCmp] = useState(false);
   const [vibe, setVibe] = useState(null);  // VIBE1: the opened Home vibe board (mirrored on the TV)
@@ -203,8 +201,8 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
     api.get(`/families/${fid}/inspiration`, { params: { theme } }).then((r) => setWoa(r.data)).catch(() => {});
   }, [fid, unitId, theme]);
   const cur = open && d?.styles.find((s) => s.style_id === open);
-  useEffect(() => { onFocus({ theme, style_id: open, room_id: room, fit_mode: mode, fit_option: mode === "fit" ? fitOpt : null, woa_page: woaPage, woa_room: pf.woa_room, woa_level: pf.woa_level, poster: mode === "posters" ? pf.poster : null, poster_level: pf.poster_level, made: madeOpen, vibe: vibe?.id || (mode === "vibe" ? vibeTv : null),
-    ...(oneHeart ? { insp_board: mode === "posters" ? pf.insp_board || null : null, heart: chip || null } : {}) }); }, [theme, open, room, mode, fitOpt, woaPage, pf, vibe, vibeTv, chip, madeOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onFocus({ theme, style_id: open, room_id: room, fit_mode: mode, fit_option: mode === "fit" ? fitOpt : null, woa_page: woaPage, woa_room: pf.woa_room, woa_level: pf.woa_level, poster: mode === "posters" ? pf.poster : null, poster_level: pf.poster_level, vibe: vibe?.id || (mode === "vibe" ? vibeTv : null),
+    ...(oneHeart ? { insp_board: mode === "posters" ? pf.insp_board || null : null, heart: chip || null } : {}) }); }, [theme, open, room, mode, fitOpt, woaPage, pf, vibe, vibeTv, chip]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setNote(cur?.note || ""); }, [cur?.style_id, cur?.note]);
   const onHeart = unitId ? (c, on) => { const k = `${c.kind}:${c.id}`; setHearts((h) => { const n = new Set(h); if (on) n.add(k); else n.delete(k); return n; });
     op({ op: "insp_heart", value: JSON.stringify(c), note: on ? undefined : "off" }, { ok: on ? "Saved to the family's hearts" : "Heart removed" }); } : null;
@@ -257,9 +255,7 @@ export default function InDesignChapter({ fid, unitId, showPrices, onFocus, onFi
           heartSlot={(b) => <RoomHeart c={{ key: `board:${b.code}`, kind: "board", title: b.title, asset_id: b.asset_id, source: "InDesign · Inspiration" }} presetName={b.room} legacy={b.hearted ? "love" : null} testid={`board-heart-${b.code}`} />} /></div>
         : mode === "posters" ? <div className="space-y-8" data-testid="inspiration-tab"><PresentGallery fam={{ id: fid, unit_id: unitId, name: famName }} role={user?.role} />
           <WoaView fid={fid} theme={theme} first={woa} onPage={setWoaPage} hearts={hearts} onHeart={onHeart} onFilter={(r, l) => setPf((x) => ({ ...x, woa_room: r, woa_level: l === "all" ? "all" : l }))} /></div>
-        : madeOpen && d.made?.find((m) => m.id === madeOpen) ? <MadeTour m={d.made.find((m) => m.id === madeOpen)} hearts={oneHeart} onBack={() => setMadeOpen(null)} />
-        : <div className="space-y-10"><MadeForFlat made={d.made} hearts={oneHeart} onOpen={setMadeOpen} />
-          <AllDesigns d={d} fit={fit} onlyFits={onlyFits} card={(s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} hearts={oneHeart} />} /></div>}
+        : <AllDesigns d={d} fit={fit} onlyFits={onlyFits} card={(s) => <StyleCard key={s.style_id} s={s} showPrices={showPrices} open={(x) => setOpen(x.style_id)} op={doOp} film={setFilm} fid={fid} hearts={oneHeart} />} />}
       <Dialog open={!!film} onOpenChange={(o) => !o && closeFilm()}>
         <DialogContent className="max-w-5xl bg-[#FBF7F0] p-4 sm:p-6" data-testid="film-dialog">
           <DialogTitle className="font-serif text-2xl text-ink">{film?.name} · film</DialogTitle>
