@@ -3,11 +3,11 @@
 Scope: Pocket 2 only. The EXISTING profile flow (Confirmed selections → Create PDF / Download / Make again) can now make a **New design book**. Pocket 1 (Design books section) was dropped; its WIP sits unapplied in `git stash@{0}` "BOOK3-pocket1-WIP-dropped" — do not apply it.
 
 ## Switch
-- Studio → "New design book" (`data-testid="new-design-book-setting"` / `new-design-book-toggle`). Owner only (`PATCH /api/design3/settings {new_design}`; others 403). **Default OFF** (classic book) until the Owner approves the sheets.
+- Studio → "New design book" (`data-testid="new-design-book-setting"` / `new-design-book-toggle`). Owner only (`PATCH /api/design3/settings {new_design}`; others 403). **ON** — the Owner approved the v2 sheets (Root, 26 Dec): switched ON in preview and the default is ON when unset; OFF → the classic book (kept as the fallback).
 - ON → the next Create PDF / Make again of a **VV** version makes the new layout (stored as the next rN, `pdfs[].design = "new"`). Older families (`older` versions) always get the classic book. Any failure in the new layout → the classic book, logged with a Ref. Earlier copies never change.
 
 ## Fixture
-- `python e1_tests/uitest_book3_fixture.py` (`--drop` removes it). Family "uitest BOOK3 VV A family" — ids in `memory/product/book3/fixture.json` (family 182f4dabed08, version 19f292219602, project 86d0fbde44b5). 8 rooms, 47 hearts, real room photos, 2D plan, 6 Home Jewels, NOTE1 room / whole notes + Remarks, NOTE2 step + item notes.
+- `python e1_tests/uitest_book3_fixture.py` (`--drop` removes it). Family "uitest BOOK3 VV A family" — ids in `memory/product/book3/fixture.json` (family 182f4dabed08, version — see fixture.json (rebuilt for v2), project 86d0fbde44b5). 8 rooms, 47 hearts, real room photos, 2D plan, 6 Home Jewels, NOTE1 room / whole notes + Remarks, NOTE2 step + item notes.
 - Profile: `/vv/customers/182f4dabed08?project=86d0fbde44b5` → Confirmed selections → Version 1 (r1 classic, r2/r3 new design).
 
 ## The new book (design3.py → design3_pdf.py)

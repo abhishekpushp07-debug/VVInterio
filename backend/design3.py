@@ -1,6 +1,6 @@
 """BOOK3 — the "New design book": the VV final-design book from a confirmed version's FROZEN choices (MEET3 'rich'), one premium layout:
 cover · contents · Your home (ft-in + m, plan) · one section per room (hero, palette, materials, notes, then every kept item) · Home Jewels ·
-Colours & materials · What the family said · closing (brand kit contact). Never an amount. Owner Studio switch, default OFF (classic book)."""
+Colours & materials · What the family said · closing (brand kit contact). Never an amount. Owner Studio switch, default ON (OFF → the classic book)."""
 import math
 import re
 from datetime import datetime
@@ -19,10 +19,10 @@ LABEL = {"hearted": "You chose", "default": "Suggested", "vibe": "From your vibe
 
 
 async def is_on() -> bool:
-    return bool((await db.settings.find_one({"id": "book3"}, {"_id": 0, "new_design": 1}) or {}).get("new_design"))
+    return (await db.settings.find_one({"id": "book3"}, {"_id": 0, "new_design": 1}) or {}).get("new_design", True)  # Owner approved (book3 v2): default ON
 
 
-@router.get("/settings", summary="BOOK3: is the 'New design book' on (default OFF — the classic book)")
+@router.get("/settings", summary="BOOK3: is the 'New design book' on (default ON since the Owner's approval; OFF = the classic book)")
 async def get_settings(user=Depends(current_user)):
     return {"new_design": await is_on()}
 

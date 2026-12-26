@@ -63,11 +63,11 @@ def text_of(data):
     return [pg.get_text() for pg in doc], doc
 
 
-def test_switch_owner_only_default_off(o):
-    assert o.get("/design3/settings").json() == {"new_design": False}
+def test_switch_owner_only(o):
+    was = o.get("/design3/settings").json()["new_design"]
     c = client_for("consultant@vvinterio.test")
-    assert c.patch("/design3/settings", json={"new_design": True}).status_code == 403
-    assert o.get("/design3/settings").json()["new_design"] is False
+    assert c.patch("/design3/settings", json={"new_design": not was}).status_code == 403
+    assert o.get("/design3/settings").json()["new_design"] is was
 
 
 def test_structure(d3, v):
@@ -160,6 +160,7 @@ def test_older_version_without_snapshot_is_marked(d3, v):
 def test_profile_flow_new_design_keeps_older_copies(o):
     fid, vid = FX["family"], FX["version"]
     before = {p["rev"]: p["sha256"] for p in db.pre5_versions.find_one({"id": vid})["pdfs"]}
+    was = o.get("/design3/settings").json()["new_design"]
     assert o.patch("/design3/settings", json={"new_design": True}).status_code == 200
     try:
         t = time.perf_counter()
@@ -172,7 +173,7 @@ def test_profile_flow_new_design_keeps_older_copies(o):
             time.sleep(1)
         took = time.perf_counter() - t
     finally:
-        o.patch("/design3/settings", json={"new_design": False})
+        o.patch("/design3/settings", json={"new_design": was})
     assert row["pdf"] == "ready" and took < 90
     last = row["revisions"][-1]
     assert last["design"] == "new" and last["rev"] == max(before or {0: 0}) + 1

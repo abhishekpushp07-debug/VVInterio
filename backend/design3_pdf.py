@@ -251,7 +251,7 @@ def footer(c, b, p, x0=M):
     c.setFillColorRGB(*INK)
     c.drawRightString(W - M, 23, f"{p['n']:02d}")
     if b.get("footer_note"):
-        eyebrow(c, b["footer_note"], (x0 + W - M) / 2 + 40, 24, BRASS, 5.8, "center")
+        txt(c, b["footer_note"], (x0 + W - M) / 2 + 40, 23, "D3SerifIt", 9, BRASS, None, None, None, "center")
 
 
 def paper(c):
