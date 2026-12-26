@@ -15,7 +15,7 @@
 - The legacy "Designs" sub-tab (only when the Owner re-enabled the old tabs) also shows "Made for your flat" first.
 
 ## COPY1
-- **Choose tree:** a group "InDesigns" (`copy-tree-space---indesign`); preview / history have an "InDesigns" column.
+- **Choose tree:** a group "InDesigns" (`copy-tree-space--indesign`); preview / history have an "InDesigns" column.
 - **Conflict** is matched by name (or the same file / link): Skip / Replace / Add alongside.
 - **20 limit on targets:** never pushes a target flat past 20, counting what its flats already see from the tower / project. Extras are skipped and named (`copy-limited-<target>`).
 - **Files and Undo:** copies reuse the same stored files (same asset ids). Undo works for 30 days through the batch.
