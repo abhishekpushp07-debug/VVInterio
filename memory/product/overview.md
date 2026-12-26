@@ -121,7 +121,8 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-100 | Notes at every presentation step (InDesign, Pattern, Spaces, Products/WoA, Inspirational, Home Jewels, Vibe board) + per-item note when selecting; frozen into the version, PDF and profile; never on TV | Consultant / Family | NOTE2 |
 | F-101 | Public website: beautiful vibrant home page with VV Interio contact details and every calculator one tap away; designs, products, flats, societies, inspiration and portfolio closed to the public (family share links keep working) | Public visitor | WEB2 |
 | F-102 | Veena Vatika "Design books": every family listed with "Make PDF book" / View / Download / Share next to the name; a more beautiful, detailed final-design book (room sections, items, palettes, notes, no prices) | Consultant / Family | BOOK3 |
-| F-103 | Upload up to 20 flat-specific InDesigns on each VV flat (like Patterns), shown first in the meeting as "Made for your flat", copied with Copy to another flat | Owner / Designer / Family | IND3 |
+| F-103 | Upload up to 20 flat-specific InDesigns on each VV flat (like Patterns), shown first in the meeting as "Made for your flat", copied with Copy to another flat | Owner / Designer / Family | IND3 (superseded by F-104) |
+| F-104 | InDesign chapter = "Home ♥" (custom boards uploaded per space, ≤20 per space, spaces vertical / boards horizontal like Pattern, PDF cutter upload) + "World of Vibes" (today's Vibe Board); boards open in the Vibe Board viewer with ♥ and its tools | Owner / Designer / Family | IND4 |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |
 | F-16 | Default resolution & safe changes: replace / omit / retain overrides, multi-room apply, undo, change log | Consultant | 4 |
@@ -201,6 +202,7 @@ Build cycles (each has its own requirement.md + journeys.md, written right befor
 - 24 Dec 2026 · DEPLOYED by Owner. OWNER LIVE FEEDBACK: CONF2 → [conf2/requirement](conf2/requirement.md) · [journeys](conf2/journeys.md) (confirm broken on Heart + Summary) → NOTE2 (notes everywhere) → WEB2 (public home page + lock designs/products/flats).
 - 24 Dec 2026 · CONF2 DONE (it169→170; 04940ed, 1ebc8c1). NOTE2 DONE (it171→172; cafc743, 3ab556c, 94d4738). WEB2 DONE (it173 7/8 + builder fixture check for favourites/quote; 60a2605, 952da1c). Brand kit contact fields empty in preview — Owner fills live. Quote-link 409 in pod = test write guard (server.py:133), not a live issue. Not deployed. Expo parity pending for LIVE3/CONF2/NOTE2.
 - 26 Dec 2026 · BOOK3 DONE (book3-v2: existing profile book redesigned, "New design book" switch ON, classic fallback; 4d98da0, 6336017, 1f9322c; it174). IND3 DONE (flat InDesigns max 20 + COPY1; 6984809; it174 + it175 browser). Not deployed. Pocket1 Design-books list parked in git stash "BOOK3-pocket1-WIP-dropped".
+- 26 Dec 2026 · IND4 DONE (InDesign = Home ♥ per-space boards ≤20 via existing pdf2/pdf1 cutter + World of Vibes; IND3 switched off; eefc02f, db89402, d2a7097; it176 5/5 → it177 8/8). Not deployed.
 
 Pocket mapping: each phase lists the PDF pocket IDs it covers; the builder updates the in-app ledger only for pockets that were actually tested.
 
