@@ -376,6 +376,8 @@ app.include_router(quote_links.router)
 app.include_router(review_queue.router)
 app.include_router(designs.router)
 app.include_router(designs.public_router)
+import pkg1  # noqa: E402
+app.include_router(pkg1.router)
 
 app.add_middleware(CORSMiddleware, allow_credentials=True,
                    allow_origins=ORIGINS or ["*"],
