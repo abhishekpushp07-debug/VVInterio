@@ -100,3 +100,10 @@
 - **Changes**: src/components/FtIn.tsx shared (keyboardType decimal-pad, decimal inches, inches ≥12 roll into feet on blur); src/format.ts gains decimal() + rollIn() next to split/join/ftin; measure.tsx uses it (local FtIn + num removed, stored value still join() decimal ft); chapters.tsx / Designs.tsx show ftin() (15′ 6″, 14′) instead of "L × W ft". Quotation.tsx shows no lengths (qty in sq ft / rft / nos) — unchanged.
 - **Files modified**: mobile/src/components/FtIn.tsx, mobile/src/format.ts, mobile/app/(staff)/families/[id]/measure.tsx, mobile/src/present/chapters.tsx, mobile/src/present/Designs.tsx
 - **Web files referenced**: frontend/src/lib/ftin.js, frontend/src/components/FtIn.jsx
+
+## Iteration 8 — APP7 (CONF2/CONF3 Confirm, NOTE2 notes, IND4 Home ♥, LIVE3 Home Jewels)
+- **Commit**: b9ed57d, c9e3a14
+- **Date**: 2026-12-27T21:52:19Z
+- **Changes**: shared ConfirmControl on Heart + Summary (all 5 states, Heart → Summary after confirm); NOTE2 shared meeting store, Notes · N sheet with room chips/30×500/Undo/Retry, item notes + Keep/Delete, Summary "What the family said"; InDesign Home ♥ rows + board viewer (direct heart, notes, prev/next, zoom, TV) and World of Vibes tab; Home Jewels category rows + Show all grid + crumbs, walkthrough bar (logo · project · tower · Not loading?)
+- **Files modified**: mobile/src/p2/notes2.tsx (new), mobile/src/p2/homeboards.tsx (new), mobile/src/p2/heart.tsx, views.tsx, jewels.tsx, meeting.tsx, mobile/app/(staff)/present/[sid].tsx
+- **Web files referenced**: present2/ChooseHub.jsx, HeartHub.jsx, VibeBoard.jsx, vibe/HomeBoards.jsx, RoomHeart.jsx, Welcome.jsx, notes/*, pages/p5/Present.jsx
