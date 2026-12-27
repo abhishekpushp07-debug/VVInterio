@@ -123,6 +123,7 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-102 | Veena Vatika "Design books": every family listed with "Make PDF book" / View / Download / Share next to the name; a more beautiful, detailed final-design book (room sections, items, palettes, notes, no prices) | Consultant / Family | BOOK3 |
 | F-103 | Upload up to 20 flat-specific InDesigns on each VV flat (like Patterns), shown first in the meeting as "Made for your flat", copied with Copy to another flat | Owner / Designer / Family | IND3 (superseded by F-104) |
 | F-104 | InDesign chapter = "Home ♥" (custom boards uploaded per space, ≤20 per space, spaces vertical / boards horizontal like Pattern, PDF cutter upload) + "World of Vibes" (today's Vibe Board); boards open in the Vibe Board viewer with ♥ and its tools | Owner / Designer / Family | IND4 |
+| F-105 | Presentation module package for the Private Limited: concept book + code + API + integration guide, no assets/secrets/customer data; Owner-only Studio Downloads page + private GitHub repo | Owner | PKG1 |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |
 | F-16 | Default resolution & safe changes: replace / omit / retain overrides, multi-room apply, undo, change log | Consultant | 4 |
