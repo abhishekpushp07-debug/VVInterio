@@ -1,0 +1,21 @@
+{
+ "phase": "CONF3",
+ "passed": 9, "failed": 0,
+ "bugs": [],
+ "action_items": [
+  {"type": "note", "detail": "Live Veena Vatika failure not reproducible in preview (real models absent) - verified on 'uitest CONF3' fixture only; the next live Ref should be looked up in /studio/error-log."},
+  {"type": "note", "detail": "Error log entries visible come from the test's deliberately broken note part (KeyError 'item_key' in note2.grouped on POST /api/card1/{sid}/confirm for fixture family B) - expected test residue."}
+ ],
+ "retest_needed": false,
+ "checks": [
+  {"criterion": "JRN-2180/2182/2961/2184/2185 backend", "name": "e1_tests/test_tscheck_conf3.py", "lane": "backend", "status": "passed", "evidence": "6 passed: production-shape confirm + idempotent, broken optional part skipped[] + Ref logged, errlog owner-only + search, masking, BSON/size guard, every model dry-run"},
+  {"criterion": "JRN-2186 regression (CONF2 backend)", "name": "e1_tests/test_tscheck_conf2.py + test_tscheck_conf2_roles.py", "lane": "backend", "status": "passed", "evidence": "11 passed (17 total with conf3) in 46s, run alone (no MEET3 in parallel)"},
+  {"criterion": "JRN-2180/2182 production-shaped confirm + JRN-2183 no raw null", "name": "conf3-heart-confirm-then-summary-final", "lane": "browser", "status": "passed", "evidence": "Fixture family A /present/f9ca76290bba: Heart shows 'Confirmed · version 1', Living Room & Dining Area listed, no 'pattern: null' on Heart or Summary; Summary keep switch toggled -> Final confirmation -> 'Confirmed · version 2'"},
+  {"criterion": "JRN-2184 Error log", "name": "conf3-error-log-search-ref", "lane": "browser", "status": "passed", "evidence": "Owner /studio/error-log lists rows; search by first 5 chars of newest Ref finds errlog-row-<id>; expanded shows Ref, POST, /api/card1/..., Owner, KeyError, trace; no e-mail pattern in row"},
+  {"criterion": "JRN-2185 roles (UI)", "name": "conf3-errlog-designer-no-menu", "lane": "browser", "status": "passed", "evidence": "Designer signed in: no 'Error log' menu item"},
+  {"criterion": "JRN-2185 roles (API)", "name": "curl GET /api/errlog", "lane": "backend", "status": "passed", "evidence": "signed-out 401; designer 403; consultant 403; owner 200 {errors:[...]} (also asserted in test_error_log_owner_only_and_search)"},
+  {"criterion": "JRN-2186 regression nothing new to confirm", "name": "conf2-nothing-new-disabled", "lane": "browser", "status": "passed", "evidence": "hub-confirm disabled (opacity 0.5) top+bottom; summary 3 keep switches"},
+  {"criterion": "JRN-2186 regression no-flat message", "name": "conf2-no-flat-bring-flat", "lane": "browser", "status": "passed", "evidence": "no-flat reason shown; after linking flat label 'Confirm' and confirms"},
+  {"criterion": "JRN-2186 regression Retry", "name": "conf2-error-ref-retry", "lane": "browser", "status": "passed", "evidence": "'Couldn't load Confirm — something went wrong — try again. Ref ABCD1234' then Retry recovers"}
+ ]
+}
