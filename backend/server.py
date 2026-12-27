@@ -378,6 +378,9 @@ app.include_router(designs.router)
 app.include_router(designs.public_router)
 import pkg1  # noqa: E402
 app.include_router(pkg1.router)
+import errlog  # noqa: E402
+errlog.install(app)
+app.include_router(errlog.router)
 
 app.add_middleware(CORSMiddleware, allow_credentials=True,
                    allow_origins=ORIGINS or ["*"],

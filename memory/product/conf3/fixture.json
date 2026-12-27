@@ -1,0 +1,28 @@
+{
+ "project": "cc69da5cc5de",
+ "tower": "904877b43e00",
+ "model": "701dd85df8ac",
+ "spaces": {
+  "Living Room & Dining Area": "bd9d6222b7",
+  "Master Bedroom": "090053b6e6",
+  "Balcony": "b158c20ec0"
+ },
+ "shared_status": 200,
+ "board": "MB-098",
+ "families": {
+  "A": {
+   "family": "00d368a232d7",
+   "flat": "1101",
+   "present": "/present/f9ca76290bba",
+   "session": "f9ca76290bba"
+  },
+  "B": {
+   "family": "de33761454ff",
+   "flat": "1102",
+   "present": "/present/cf3eeb1e4ecf",
+   "session": "cf3eeb1e4ecf"
+  }
+ },
+ "look_heart": 200,
+ "product_heart": 200
+}

@@ -95,7 +95,7 @@ export function PlanStrip({ room, sid, setPlan }) {
   if (!room || (!room.products.length && !room.vibe)) return null;
   return <div className="rounded-3xl bg-white/70 px-5 py-3 ring-1 ring-ink/5" data-testid={`plan-room-${room.id}`}>
     {room.vibe?.planner === "vb1" ? <div className="flex flex-wrap items-center justify-between gap-2 pb-2"><VibeHead room={room} testid={`plan-vibe-${room.id}`} />{room.pattern && <span className="text-xs text-ink/55">Pattern: {room.pattern.title}</span>}</div>
-      : <p className="text-xs text-ink/55">Room plan{room.vibe ? ` · vibe: ${room.vibe.title}${room.vibe.whole_home ? " (Whole home)" : ""}` : ""}{room.pattern ? ` · pattern: ${room.pattern.title}` : ""}</p>}
+      : <p className="text-xs text-ink/55">Room plan{room.vibe ? ` · vibe: ${room.vibe.title}${room.vibe.whole_home ? " (Whole home)" : ""}` : ""}{room.pattern?.title ? ` · pattern: ${room.pattern.title}` : ""}</p>}
     <ul className="divide-y divide-ink/5">{room.products.map((p, i) => <Row key={`${p.category}${i}`} p={p} room={room} sid={sid} setPlan={setPlan} />)}</ul>
   </div>;
 }

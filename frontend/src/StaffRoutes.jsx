@@ -25,6 +25,7 @@ import VibeSearch from "./pages/lib1/VibeSearch";
 import HomeJewels from "./pages/hj1/HomeJewels";
 import AiSettings from "./pages/studio/AiSettings";
 import Downloads from "./pages/studio/Downloads";
+import ErrorLog from "./pages/studio/ErrorLog";
 import FreshStart from "./pages/studio/FreshStart";
 import LibraryImport from "./pages/studio/LibraryImport";
 import VibeSources from "./pages/studio/VibeSources";
@@ -228,6 +229,7 @@ export default function StaffRoutes() {
         <Route path="studio/home-jewels" element={<HomeJewels />} />
         <Route path="studio/ai" element={<AiSettings />} />
         <Route path="studio/downloads" element={<OwnerDownloads />} />
+        <Route path="studio/error-log" element={<OwnerOnly><ErrorLog /></OwnerOnly>} />
         <Route path="studio/fresh-start" element={<FreshStart />} />
         <Route path="studio/library-import" element={<LibraryImport />} />
         <Route path="studio/live-setup" element={<LiveSetup />} />
@@ -255,4 +257,9 @@ export default function StaffRoutes() {
 function OwnerDownloads() {
   const { user } = useAuth();
   return user?.role === "Owner" ? <Downloads /> : <p data-testid="studio-downloads-forbidden" className="p-10 text-sm text-muted-foreground">This page is for the Owner only.</p>;
+}
+
+function OwnerOnly({ children }) {
+  const { user } = useAuth();
+  return user?.role === "Owner" ? children : <p data-testid="owner-only-forbidden" className="p-10 text-sm text-muted-foreground">This page is for the Owner only.</p>;
 }

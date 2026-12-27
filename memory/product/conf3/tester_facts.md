@@ -1,0 +1,21 @@
+# CONF3 tester facts
+
+- Fixture: `python3 backend/e1_tests/uitest_conf3_fixture.py` (`--drop`). Writes `memory/product/conf3/fixture.json`.
+  - TEST-ONLY project "uitest CONF3", tower Olive, flats 1101 and 1102.
+  - The model has three spaces:
+    - "Living Room & Dining Area", 17′ × 9′ 11″, with upper-case categories TV FEATURE WALL, FALSE CEILING, SOFA FEATURE WALL, SEATING CONFIGURATION, LOUNGE CHAIR and CHAIRS. The defaults are unnamed and show as "Product", except two named "OLIVE / TV WALLS" and "OLIVE / FEATURE WALLS".
+    - Master Bedroom: BED, plus WARDROBE left empty, which gives "1 to choose".
+    - Balcony: TEAK LATTICE and FALSE CEILING. Its only pattern is an unnamed one shared at tower level, so it shows as "Pattern".
+  - Family A has the "Ivory Neo-classical" vibe board hearted as the Living room look, plus one CHAIRS product.
+  - Family B has the same flat shape with nothing hearted.
+- The real Veena Vatika models are not in the preview database. The only non-test model here is "Model 101" on an sdet site. Q-2960 was therefore run over every model in this database (test `test_every_vv_model_confirm_parts_dry_run`) and over 289 saved meetings (diagnostic script): all passed.
+- Confirm (`pre5._confirm`):
+  - The optional parts (book inputs, counts, room plan, selection signature, notes, the version index, audit and TV ping) are each guarded.
+  - A part that fails is logged with a Ref, recorded on the version as `skipped: [{part, ref, error}]`, and returned as `confirm_skipped`.
+  - The version is made BSON-safe and kept under 15 MB (optional parts are dropped in order and recorded).
+- The Room plan line now hides an unnamed pattern, instead of showing "pattern: null".
+- Error log: Studio → Error log (`/studio/error-log`, Owner only; `GET /api/errlog?q=`; Designer and Consultant get 403).
+  - The logging handler stores every ERROR line that carries a `ref=`: Ref(s), time, method, endpoint, role, error type, path ids, and the last 16 trace lines.
+  - E-mails and phone numbers are masked. Rows are kept 30 days (TTL index on `at_dt`).
+  - Test ids: `errlog-search-input`, `errlog-search-btn`, `errlog-row-<id>`, `errlog-row-toggle`, `errlog-row-trace`.
+- Tests: `e1_tests/test_tscheck_conf3.py`, 6 passed. Running it in parallel with MEET3 trips MEET3's whole-collection version guard, because CONF3 resets its own test families' versions; each suite passes when run alone.

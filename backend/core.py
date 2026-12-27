@@ -128,6 +128,8 @@ async def current_user(request: Request) -> dict:
         raise AppError(401, "Your access has been revoked")
     request.state.session_jti = claims["jti"]
     await _slide(request, claims, sess)
+    import errlog  # CONF3: the role of the signed-in user goes with any error this request logs
+    errlog.note_role(user)
     return user
 
 

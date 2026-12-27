@@ -370,33 +370,91 @@ async def _confirm(sid, b, user):
     snap, lst = (await older_snap(fid, uid)) if older else (await hub_data(fid, uid, lst), lst)
     if snap["missing"] and not b.anyway:
         raise AppError(409, f"{len(snap['missing'])} to choose", fields=[f"{m['space']} · {m['category']}" for m in snap["missing"]])
-    await db.pre5_versions.create_index([("family_id", 1), ("unit_id", 1), ("n", 1)], unique=True)
+    try:  # CONF3: the unique index guards double taps; if it can't be built (e.g. old duplicate rows) the version is still saved
+        await db.pre5_versions.create_index([("family_id", 1), ("unit_id", 1), ("n", 1)], unique=True)
+    except Exception as e:  # noqa: BLE001
+        failure("Confirm", "version index", e, "confirm_index")
     last = await db.pre5_versions.find_one({"family_id": fid, "unit_id": uid}, {"_id": 0, "n": 1, "hash": 1, "at": 1, "plan_sig": 1, "sel_sig": 1}, sort=[("n", -1)])
     h = digest(snap)
-    if last and not await changed(last, fid, uid, h):  # a second tap / nothing new (hearts and room plan, as the badge): the same version, no duplicate
+    if last and not await _safe(changed(last, fid, uid, h), True, "change check", []):  # a second tap / nothing new: the same version, no duplicate
         out = await older_hub(fid, uid) if older else await hub_for(fid, uid, lst)
         out["confirm_note"] = f"Already confirmed as version {last['n']}"
         return out
     n, at = (last or {}).get("n", 0) + 1, now_iso()
     import book2
-    try:
-        rich = None if older else await book2.rich_inputs(fid, uid)  # MEET3: the choices the VV book is built from, frozen with the version
-    except Exception:  # noqa: BLE001 — CONF2: the book can be built from current choices later; the freeze must still happen
-        rich = None
-    counts = {"picked": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "picked"),
-              "default": sum(1 for g in groups_of(snap) for x in g["items"] if x["state"] == "default"), "missing": len(snap["missing"])}
-    v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user["name"], "counts": counts,
-         "snapshot": snap, "hash": h, "lst": lst, "older": older, "rich": None if older else rich, "book": None, "pdf_path": None, "pdf_status": "to_make", "pdfs": [], "meet3": True,
-         **await plan_record(fid, uid), "sel_sig": await sel_sig(fid, uid), "notes2": await note2.grouped(fid, uid)}
+    skipped = []  # CONF3 REQ-2961: an optional part that can't be read is left out of the version (recorded here), never a failed Confirm
+    rich = None if older else await _safe(book2.rich_inputs(fid, uid), None, "book inputs", skipped)  # MEET3: the choices the VV book is built from
+    counts = _safe_sync(lambda: {"picked": sum(1 for g in groups_of(snap) for x in g["items"] if x.get("state") == "picked"),
+                                 "default": sum(1 for g in groups_of(snap) for x in g["items"] if x.get("state") == "default"), "missing": len(snap["missing"])},
+                        {"picked": 0, "default": 0, "missing": len(snap.get("missing") or [])}, "counts", skipped)
+    plan = await _safe(plan_record(fid, uid), {"plan_sig": None, "plan": []}, "room plan", skipped)
+    v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user.get("name") or user.get("email") or "Staff",
+         "counts": counts, "snapshot": snap, "hash": h, "lst": lst, "older": older, "rich": rich, "book": None, "pdf_path": None, "pdf_status": "to_make", "pdfs": [], "meet3": True,
+         **plan, "sel_sig": await _safe(sel_sig(fid, uid), None, "selection signature", skipped), "notes2": await _safe(note2.grouped(fid, uid), [], "notes", skipped)}
+    v = _storable(v, skipped)
+    v["skipped"] = skipped
     try:
         await db.pre5_versions.insert_one(v)
     except DuplicateKeyError:  # two taps at once: the unique (family, flat, n) index keeps one
         raise AppError(409, "Someone just confirmed — please refresh")
-    await card1.audit(user, fid, "confirm", f"v{n}", f"Version {n}", [f"{counts['picked']} picked · {counts['default']} default · {counts['missing']} not chosen"])
-    await card1.ping(sid, None)
+    try:
+        await card1.audit(user, fid, "confirm", f"v{n}", f"Version {n}", [f"{counts['picked']} picked · {counts['default']} default · {counts['missing']} not chosen"]
+                          + [f"Skipped: {x['part']} (Ref {x['ref']})" for x in skipped])
+        await card1.ping(sid, None)
+    except Exception as e:  # noqa: BLE001 — the version is saved; an audit / TV ping failure must not report a failed Confirm
+        failure("Confirm", "audit / TV ping", e, "confirm_after")
     out = await older_hub(fid, uid) if older else await hub_for(fid, uid, lst)
     out["confirm_note"] = f"Confirmed as version {n}"
+    if skipped:
+        out["confirm_skipped"] = [x["part"] for x in skipped]
     return out
+
+
+async def _safe(coro, default, part, skipped):
+    """CONF3: an optional part of Confirm — on any error: logged with its Ref (Studio → Error log), recorded as skipped, default used."""
+    try:
+        return await coro
+    except AppError:
+        raise
+    except Exception as e:  # noqa: BLE001
+        skipped.append({"part": part, "ref": failure("Confirm", part, e, "confirm_part").message[-8:], "error": type(e).__name__})
+        return default
+
+
+def _safe_sync(fn, default, part, skipped):
+    try:
+        return fn()
+    except Exception as e:  # noqa: BLE001
+        skipped.append({"part": part, "ref": failure("Confirm", part, e, "confirm_part").message[-8:], "error": type(e).__name__})
+        return default
+
+
+OPTIONAL = (("rich", None, "book inputs"), ("notes2", [], "notes"), ("plan", [], "room plan"), ("lst", [], "space list"))
+
+
+def _storable(v, skipped):
+    """CONF3: the version must be a valid Mongo document under 16 MB — computed parts are made BSON-safe (sets → lists, keys → text);
+    if it is still too big, optional parts are dropped in order and recorded as skipped."""
+    import bson
+    from fastapi.encoders import jsonable_encoder
+    for k, default, part in OPTIONAL + (("snapshot", None, None),):
+        try:
+            bson.encode({k: v[k]})
+        except Exception as e:  # noqa: BLE001
+            try:
+                v[k] = jsonable_encoder(v[k])
+                bson.encode({k: v[k]})
+            except Exception as e2:  # noqa: BLE001
+                if not part:
+                    raise
+                skipped.append({"part": part, "ref": failure("Confirm", part, e2, "confirm_part").message[-8:], "error": type(e).__name__})
+                v[k] = default
+    for k, default, part in OPTIONAL:
+        if len(bson.encode(v)) < 15_000_000:
+            break
+        skipped.append({"part": part, "ref": failure("Confirm", part, ValueError("version over 15 MB"), "confirm_part").message[-8:], "error": "TooLarge"})
+        v[k] = default
+    return v
 
 
 async def book_of(v):
