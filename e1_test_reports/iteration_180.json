@@ -1,0 +1,13 @@
+{
+ "passed": 3, "failed": 1, "retest_needed": true,
+ "bugs": [],
+ "action_items": [
+  {"type": "fixture_note", "severity": "low", "detail": "app7-walk-bar-measure-regression fails at the measure step because the family it uses (6e828fe5dcdf, IND4 family A, home AQUA-103) has no rooms: GET /api/cus/families/6e828fe5dcdf/homes returns rooms:[], so the screen correctly shows no ft-in boxes. The walk-bar part of the check still passes. The ft-in boxes were checked instead on family ad6b3885cebe (uitest IND4 BOOK1 family, 13 rooms) in the check app7-measure-ftin-rollover, which passed. Fix: point the persisted check's measure step at a family whose home has rooms."}
+ ],
+ "checks": [
+  {"criterion": "Re-run app7-notes-sheet-item-summary (fixed Undo selector)", "name": "app7-notes-sheet-item-summary", "lane": "browser", "status": "passed", "evidence": "Summary showed notes from every step; after delete, items={}; 'undo restored note'; cleanup heart undo, rm step and rm item all returned 200"},
+  {"criterion": "Re-run app7-indesign-home-heart-viewer (fixed family C assertion)", "name": "app7-indesign-home-heart-viewer", "lane": "browser", "status": "passed", "evidence": "Family A subtabs Home ♥ + World of Vibes; heart/unheart 200; 'Board 2 of 4 in Living room'; family C subs [] (no Home ♥), sw 390"},
+  {"criterion": "Re-run app7-walk-bar-measure-regression (measure part)", "name": "app7-walk-bar-measure-regression", "lane": "browser", "status": "failed", "evidence": "Walk bar OK (bar name 'uitest IND4 · Aqua', sw 390). Measure step: [data-testid$=-lft] not found because the fixture home has rooms:[] in the API. This is a fixture problem, not an app bug."},
+  {"criterion": "Re-run app7-walk-bar-measure-regression (measure part)", "name": "app7-measure-ftin-rollover", "lane": "browser", "status": "passed", "evidence": "/families/ad6b3885cebe/measure: measure-MBR01 length 10 ft 14 in became ['11','2'] (11′ 2″); nothing saved"}
+ ]
+}
