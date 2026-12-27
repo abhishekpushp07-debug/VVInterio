@@ -6,11 +6,13 @@ import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
 import { api, errMsg } from "@/src/api";
 import { Crumbs, useBackLevel } from "@/src/backstack";
+import { setRoomInView } from "./notes2";
 import { filterCats } from "@/src/catsearch";
 import { makeStyles } from "@/src/theme";
 import { Btn, F, Loading, Seg, ToggleRow } from "@/src/ui";
 import { useToast } from "@/src/toast";
 import { CardList, Sheet, useCardHearts, type Card } from "./cards";
+import { HomeBoards } from "./homeboards";
 import { VibeBoard } from "./vibe";
 
 export const SUBS = [["designs", "Designs"], ["inspiration", "Inspiration"], ["vibe", "Home Vibe"], ["rooms", "Room by Room"], ["colours", "Colours"]];
@@ -93,21 +95,26 @@ function CardTab({ sid, tab, classic, fid, unitId }: { sid: string; tab: string;
   );
 }
 
-const VB = ["vibeboard", "Vibe Board"];  // VB1: the only InDesign sub-tab unless the Owner brings the old ones back (/vb1/settings legacy_tabs)
+const VB = ["vibeboard", "World of Vibes"];  // IND4 label
+const HOME = ["home", "Home ♥"];  // IND4: the flat's own boards — only when it has some, opened first  // VB1: the only InDesign sub-tab unless the Owner brings the old ones back (/vb1/settings legacy_tabs)
 export function InDesign({ sid, sub, onSub, fid, unitId, patch }: { sid: string; sub?: string; onSub: (k: string) => void; fid?: string; unitId?: string; patch?: (b: Record<string, unknown>) => void }) {
   const [legacy, setLegacy] = useState<boolean | null>(null);
+  const [home, setHome] = useState<any[] | null>(null);
   useEffect(() => { api("/vb1/settings").then((r) => setLegacy(!!r.legacy_tabs)).catch(() => setLegacy(false)); }, []);
-  const subs = legacy ? [VB, ...SUBS] : [VB];
-  const [want, setTab] = useState(sub || "vibeboard");
-  const tab = subs.some(([k]) => k === want) ? want : "vibeboard";
-  useEffect(() => { if (legacy !== null && sub !== tab) onSub(tab); }, [legacy]); // eslint-disable-line react-hooks/exhaustive-deps -- a stale old sub-tab → the meeting / TV move to Vibe Board
+  useEffect(() => { if (fid && unitId) api(`/vv/families/${fid}/home-boards`, { params: { unit_id: unitId } }).then((r) => setHome((r.spaces || []).filter((x: any) => x.boards?.length))).catch(() => setHome([])); else setHome([]); }, [fid, unitId]);
+  const subs = [...(home?.length ? [HOME] : []), VB, ...(legacy ? SUBS : [])];
+  const [want, setTab] = useState<string | null>(sub && sub !== "vibeboard" ? sub : null);
+  const first = home?.length ? "home" : "vibeboard";
+  const tab = want && subs.some(([k]) => k === want) ? want : first;
+  useEffect(() => { if (legacy !== null && home !== null && sub !== tab) onSub(tab); }, [legacy, home]); // eslint-disable-line react-hooks/exhaustive-deps -- a stale sub-tab → the meeting / TV move with it
   const [view, setView] = useState<string | null>(null);  // IND2: classic (one ♥ → room) by default, or the card grid (Studio setting)
   useEffect(() => { api("/studio/settings/indesign-view").then((r) => setView(r.view)).catch(() => setView("classic")); }, []);
-  if (legacy === null) return <Loading testID="p2-indesign-loading" />;
+  if (legacy === null || home === null) return <Loading testID="p2-indesign-loading" />;
   return (
     <View style={{ gap: 14 }} testID="p2-indesign">
       {subs.length > 1 && <Seg value={tab} onChange={(k) => { setTab(k); onSub(k); }} testID="p2-sub" options={opts(subs)} />}
-      {tab === "vibeboard" ? <View testID="p2-vibeboard"><VibeBoard sid={sid} patch={patch} /></View>
+      {tab === "home" && home?.length ? <HomeBoards sid={sid} spaces={home} patch={patch} />
+        : tab === "vibeboard" ? <View testID="p2-vibeboard"><VibeBoard sid={sid} patch={patch} /></View>
         : view ? <CardTab key={tab} sid={sid} tab={tab} classic={view === "classic"} fid={fid} unitId={unitId} /> : <Loading />}
     </View>
   );
@@ -267,7 +274,7 @@ function Browse({ sid, tab }: { sid: string; tab: string }) {
         ...(room ? [{ label: d.rooms?.find((x: any) => x.id === room)?.name || "Room", onPress: () => setCat("") }] : []),
         ...(cat ? [{ label: d.categories?.find((x: any) => x.id === cat)?.name || "Category" }] : [])]} />}
       {tab === "woa" && <CatSearch q={q} setQ={setQ} />}
-      <Seg value={room} onChange={setRoom} testID={`p4-room-${tab}`} options={[{ value: "", label: "All rooms" }, ...(d.rooms || []).map((r: any) => ({ value: r.id, label: `${r.name} ${r.count ?? ""}`.trim() }))]} />
+      <Seg value={room} onChange={(r) => { setRoomInView(r); setRoom(r); }} testID={`p4-room-${tab}`} options={[{ value: "", label: "All rooms" }, ...(d.rooms || []).map((r: any) => ({ value: r.id, label: `${r.name} ${r.count ?? ""}`.trim() }))]} />
       {!sc && catList.length > 0 && <CatBar prefix="p4" items={catList} active={cat || null} onPick={jump} />}
       {cat ? <Btn kind="plain" icon="x" label="All categories" onPress={() => setCat("")} testID="p4-cat-all" /> : null}
       <Text style={s.count} testID="p4-count">{ideas}</Text>

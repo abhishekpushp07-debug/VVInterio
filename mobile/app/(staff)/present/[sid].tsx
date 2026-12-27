@@ -14,6 +14,7 @@ import { Welcome2 } from "@/src/p2/meeting";
 import { InDesign, Inspiration, ScrollCtx } from "@/src/p2/views";
 import { DreamPanel } from "@/src/p2/dream";
 import { SummaryNotes } from "@/src/p2/notes";
+import { NotesButton, noteStep, roomInView, StepNotesSummary } from "@/src/p2/notes2";
 import { Screen } from "@/src/screen";
 import { NoteSheet, ShareSheet } from "@/src/sheets";
 import { makeStyles } from "@/src/theme";
@@ -107,6 +108,7 @@ export default function Present() {
       <View style={s.header} testID="present-header">
         {!vv && <IconBtn name="chevron-left" label="Back to the family" onPress={() => leave(home)} testID="present-back-btn" />}
         <BrandMark size={36} testID="present-brand-mark" />
+        <NotesButton sid={sid} step={noteStep(p.chapter, p.sub)} room={() => roomInView() || p.focus?.p3_space || jroom || p.focus?.jewel_room || null} />
         <Text style={s.fam} numberOfLines={1}>{vv ? "Present" : f.name}</Text>
         <IconBtn name="more-horizontal" label="Staff tools" onPress={() => setMenu(!menu)} testID="present-staff-menu" />
         <Btn label="End" onPress={finish} testID="end-meeting-btn" />
@@ -127,10 +129,10 @@ export default function Present() {
         {p.chapter === "indesign" && <InDesign sid={sid} sub={p.sub} onSub={(k) => sub({ sub: k })} fid={f.id} unitId={p.unit_id} patch={sub} />}
         {p.chapter === "inspiration" && <Inspiration key={inspoKey} sid={sid} init={inspo || { sub: p.sub, space: p.focus?.p3_space }} onSub={(k) => sub({ sub: k })} />}
         {p.chapter === "jewels" && <JewelStore key={jroom || "jw"} sid={sid} initRoom={jroom || p.focus?.jewel_room} onRoom={(room) => sub({ focus: { jewel_room: room, jewel_aisle: null } })} />}
-        {p.chapter === "customise" && <HeartHub onJewels={jw ? (room) => { setJroom(room); sub({ focus: { jewel_room: room } }); go("jewels"); } : null} sid={sid} canConfirm={canReadSites(user?.role)} older={typed} name={f.name} focus={origin?.space} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onGo={(k, space, cat) => {
+        {p.chapter === "customise" && <HeartHub onReview={() => go("review")} onJewels={jw ? (room) => { setJroom(room); sub({ focus: { jewel_room: room } }); go("jewels"); } : null} sid={sid} canConfirm={canReadSites(user?.role)} older={typed} name={f.name} focus={origin?.space} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onGo={(k, space, cat) => {
           setInspo({ sub: k, space, cat }); setInspoKey((n) => n + 1); setBack(true); sub({ sub: k, focus: { p3_space: space, p3_cat: cat || null } }); go("inspiration");
         }} />}
-        {p.chapter === "review" && <><Summary3 sid={sid} fid={f.id} unitId={flat?.unit_id} family={f.name} staff={canReadSites(user?.role)} /><View style={{ gap: 18, marginTop: 18 }}><DreamPanel sid={sid} /><SummaryNotes sid={sid} /></View></>}
+        {p.chapter === "review" && <><Summary3 sid={sid} fid={f.id} unitId={flat?.unit_id} family={f.name} staff={canReadSites(user?.role)} /><View style={{ gap: 18, marginTop: 18 }}><DreamPanel sid={sid} /><StepNotesSummary sid={sid} /><SummaryNotes sid={sid} /></View></>}
         {next && <Btn kind="quiet" icon="arrow-right" label={`Next: ${next.title}`} onPress={() => go(next.key)} testID="present-next-btn" full />}
       </ScrollView>
       </ScrollCtx.Provider>

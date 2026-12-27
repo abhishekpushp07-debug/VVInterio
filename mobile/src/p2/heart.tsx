@@ -1,9 +1,10 @@
 // HRT1 Heart + BOOK2 Summary on the phone: present2/HeartHub.jsx, BookDraft.jsx, VvSummary.jsx, ChooseHub ConfirmSheet.
 // Same endpoints: /hrt1/{sid}/heart|remove|move|undo, /card1/{sid}/hub|confirm|versions, /book2/{sid}/book|draft.pdf, /book2/options/{fid}. No prices.
+import { router } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, Switch, Text, useWindowDimensions, View } from "react-native";
 
-import { abs, api, ApiError, errMsg, mediaUrl } from "@/src/api";
+import { abs, api, ApiError, errMsg, errWithRef, mediaUrl } from "@/src/api";
 import { AuthImage } from "@/src/AuthImage";
 import { Reader } from "@/src/book/Book";
 import { sharePdf } from "@/src/files";
@@ -13,6 +14,7 @@ import { Banner, Btn, F, Loading, Pill } from "@/src/ui";
 import { Sheet } from "@/src/vv/parts";
 import { ZoomViewer, type ViewItem } from "@/src/ZoomViewer";
 import { DreamPanel } from "./dream";
+import { ItemNote, useAskKeep } from "./notes2";
 
 const FAIL = "Couldn't save — try again";
 const BOOK_FAIL = "Couldn't build the book — try again";
@@ -32,7 +34,7 @@ const hubs = new Set<() => void>();
 const hubChanged = () => hubs.forEach((f) => f());
 function useHub(sid: string) {
   const [d, setD] = useState<any>(null);
-  const load = useCallback(() => api(`/card1/${sid}/hub`).then(setD).catch(() => setD({})), [sid]);
+  const load = useCallback(() => { setD(null); return api(`/card1/${sid}/hub`).then(setD).catch((e) => setD({ error: errWithRef(e, "Couldn't load Confirm") })); }, [sid]);
   useEffect(() => { load(); hubs.add(load); return () => { hubs.delete(load); }; }, [load]);
   return { d, setD, load };
 }
@@ -60,24 +62,45 @@ export function ConfirmSheet({ d, busy, onConfirm, onClose }: { d: any; busy: bo
   </Sheet>;
 }
 
-function VvTools({ sid, hub, setHub, canConfirm, name }: { sid: string; hub: any; setHub: (d: any) => void; canConfirm: boolean; name?: string }) {
+// CONF2/CONF3 (ChooseHub.jsx ConfirmControl): exactly one of Checking… / Confirm · version N+1 / Confirmed · version N · Nothing new to confirm /
+// the no-flat reason + Bring the flat (or Open profile) / the error with Ref + Retry. Never hidden, never silently disabled.
+export function ConfirmControl({ sid, hub, load, onConfirmed, onLinkFlat, big, testID }: { sid: string; hub: any; load: () => void; onConfirmed?: (d: any) => void; onLinkFlat?: () => void; big?: boolean; testID: string }) {
   const toast = useToast();
-  const pdf = usePdfOn();
   const [sheet, setSheet] = useState(false);
   const [busy, setBusy] = useState(false);
-  if (!hub?.vv) return null;
-  if (hub.no_flat) return <Text style={{ fontFamily: F.sans, fontSize: 14 }} testID="hub-confirm-no-flat">Add the family{"'"}s flat to confirm</Text>;
-  const confirm = async () => {
-    setBusy(true);
-    try { const r = await confirmNow(sid); setHub(r); setSheet(false); toast(r.confirm_note || `v${r.version.n} confirmed`); }
-    catch (e) { toast(errMsg(e), "error"); } finally { setBusy(false); }
+  const [msg, setMsg] = useState<{ ok?: string; err?: string } | null>(null);
+  const line = (t: string, color = "#5B6676") => <Text style={{ fontFamily: F.sans, fontSize: 14, color, flexShrink: 1 }} accessibilityRole="text" testID={`${testID}-status`}>{t}</Text>;
+  const wrap = (kids: React.ReactNode) => <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10, justifyContent: big ? "center" : "flex-start" }} testID={`${testID}-row`}>{kids}</View>;
+  const go = async () => {
+    setBusy(true); setMsg(null);
+    try { const r = await confirmNow(sid); setSheet(false); const t = r.confirm_note || `Confirmed · version ${r.version.n}`; setMsg({ ok: t }); toast(r.confirm_note || `v${r.version.n} confirmed`, "info"); onConfirmed?.(r); }
+    catch (e) { setSheet(false); setMsg({ err: errWithRef(e, "Couldn't confirm") }); if (e instanceof ApiError && e.status === 409) load(); }
+    finally { setBusy(false); }
   };
+  if (!hub) return wrap(<Btn label="Checking…" disabled onPress={() => {}} testID={testID} />);
+  if (hub.error) return wrap(<>{line(hub.error, "#A2384B")}<Btn label="Retry" onPress={load} testID={`${testID}-retry`} /></>);
+  if (hub.no_flat) return wrap(<>{line(hub.reason || "Link the family's flat to this meeting to confirm")}
+    {onLinkFlat ? <Btn label="Bring the flat" onPress={onLinkFlat} testID={`${testID}-link-flat`} />
+      : <Btn label="Open profile" onPress={() => router.push((hub.family_id ? `/customers/${hub.family_id}` : "/customers") as any)} testID={`${testID}-link-flat`} />}</>);
+  const done = hub.version && !hub.version.changed;
+  return wrap(<>
+    <Btn label={busy ? "Confirming…" : done ? `Confirmed · version ${hub.version.n}` : hub.version ? `Confirm · version ${hub.version.n + 1}` : "Confirm"} disabled={busy || !!done} loading={busy} onPress={() => setSheet(true)} testID={testID} />
+    {done && !msg ? line("Nothing new to confirm") : null}
+    {msg?.ok ? line(msg.ok, "#1E5B2E") : null}
+    {msg?.err ? <>{line(msg.err, "#A2384B")}<Btn kind="quiet" label="Retry" onPress={go} testID={`${testID}-retry`} /></> : null}
+    {sheet && <ConfirmSheet d={hub} busy={busy} onConfirm={go} onClose={() => setSheet(false)} />}
+  </>);
+}
+
+function VvTools({ sid, hub, load, onConfirmed, canConfirm, name }: { sid: string; hub: any; load: () => void; onConfirmed: (d: any) => void; canConfirm: boolean; name?: string }) {
+  const toast = useToast();
+  const pdf = usePdfOn();
+  if (hub && !hub.error && !hub.no_flat && !hub.vv) return null;
   const dl = () => sharePdf(`/card1/${sid}/versions/${hub.version.n}/pdf`, `${name || "Your selections"} v${hub.version.n}`).catch(() => toast(BOOK_FAIL, "error"));
   return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" }} testID="heart-vv-tools">
-    <Badge v={hub.version} />
-    {pdf && hub.version && <Btn kind="quiet" icon="download" label="Download book (PDF)" onPress={dl} testID="hub-download" />}
-    {canConfirm && <Btn label={hub.version ? (hub.version.changed ? `Confirm v${hub.version.n + 1}` : "Confirmed") : "Confirm"} disabled={!!hub.version && !hub.version.changed} onPress={() => setSheet(true)} testID="hub-confirm" />}
-    {sheet && <ConfirmSheet d={hub} busy={busy} onConfirm={confirm} onClose={() => setSheet(false)} />}
+    {hub?.version ? <Badge v={hub.version} /> : null}
+    {pdf && hub?.version && <Btn kind="quiet" icon="download" label="Download book (PDF)" onPress={dl} testID="hub-download" />}
+    {canConfirm && <ConfirmControl sid={sid} hub={hub} load={load} onConfirmed={onConfirmed} testID="hub-confirm" />}
   </View>;
 }
 
@@ -95,6 +118,7 @@ function Tile({ it, name, t, a, go, onOpen }: { it: any; name: string; t: string
     </Pressable>
     <Text style={s.eyebrow} numberOfLines={1}>{name}</Text>
     <Text style={s.body} numberOfLines={1} testID={`${t}-title`}>{it.state === "missing" ? "Not chosen" : it.title}</Text>
+    {a.sid && it.state !== "missing" && <ItemNote sid={a.sid} c={{ key: it.key || it.id, title: it.title }} hearted step="heart" room={it.room_id || null} testID={`${t}-note`} />}
     <View style={s.acts}>
       {go && <Btn kind="plain" label={it.state === "missing" ? "Choose" : "Change"} onPress={go} testID={`${t}-${it.state === "missing" ? "choose" : "change"}`} style={s.link} />}
       {it.favourite && it.state === "picked" && <Text style={s.small} testID={`${t}-manage`}>Items &amp; swaps — open on the tablet</Text>}
@@ -129,12 +153,13 @@ function Room({ sp, a, vv, onLayoutY, plan }: { sp: any; a: any; vv: boolean; on
 }
 
 type HubProps = { sid: string; canConfirm: boolean; older: boolean; name?: string; onGo: (sub: string, space: string, cat?: string) => void; focus?: string | null; onScrollTo?: (y: number) => void; onJewels?: ((room: string) => void) | null };
-export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo, onJewels }: HubProps) {
+export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo, onJewels, onReview }: HubProps & { onReview?: () => void }) {
   const s = useStyles();
   const toast = useToast();
   const { d, setD, load: reload } = useHeart(sid);
   const hub = useHub(sid);
-  const rp = useRoomPlan(sid, d?.n);  // SEL1: each room's plan under its hearts
+  const rp = useRoomPlan(sid, d?.n);
+  const askKeep = useAskKeep(sid);  // SEL1: each room's plan under its hearts
   const [view, setView] = useState<{ list: ViewItem[]; i: number } | null>(null);
   const [move, setMove] = useState<any>(null);
   const [ask, setAsk] = useState<any>(null);
@@ -153,9 +178,10 @@ export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo
   const a = {
     targets: d.targets || [], whole: d.kinds_whole || [],
     go: onGo,
+    sid,
     jewels: onJewels,
     open: (list: any[], i: number) => { if (i >= 0) setView({ list: list.map((x) => ({ key: x.key || x.id, uri: x.asset_id ? mediaUrl(x.asset_id, "large") : abs(x.img), title: x.title, raw: x })), i }); },
-    remove: async (it: any) => { try { after(await api(`/hrt1/${sid}/remove`, { method: "POST", body: { id: it.id } }), `Removed ${it.title}`); } catch (e) { toast((e as ApiError).status === 409 ? errMsg(e) : FAIL, "error"); } },
+    remove: async (it: any) => { try { after(await api(`/hrt1/${sid}/remove`, { method: "POST", body: { id: it.id } }), `Removed ${it.title}`); askKeep(it.key || it.id); } catch (e) { toast((e as ApiError).status === 409 ? errMsg(e) : FAIL, "error"); } },
     pickMove: setMove,
   };
   const at = (id: string, y: number) => { pos.current.rooms[id] = y; tryScroll(); };
@@ -163,7 +189,7 @@ export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo
     <View style={{ gap: 8 }}>
       <Text style={s.h1} testID="heart-heading">♥ Heart</Text>
       <Text style={s.body} testID="heart-top">{plural(d.n, "heart")}{d.vv ? ` · ${d.to_choose} to choose` : ""}</Text>
-      <VvTools sid={sid} hub={hub.d} setHub={hub.setD} canConfirm={canConfirm} name={name} />
+      <VvTools sid={sid} hub={hub.d} load={hub.load} onConfirmed={(r) => { hub.setD(r); onReview?.(); }} canConfirm={canConfirm} name={name} />
     </View>
     {older && <Banner tone="neutral" text="Items & swaps — open on the tablet" testID="heart-older-note" />}
     {!d.n && <Text style={s.empty} testID="heart-empty">No hearts yet — tap ♥ on anything you love</Text>}
@@ -237,18 +263,9 @@ function PlanList({ sid, room, onChange }: { sid: string; room: any; onChange: (
 }
 
 function FinalConfirm({ sid }: { sid: string }) {
-  const toast = useToast();
   const hub = useHub(sid);
-  const [sheet, setSheet] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const d = hub.d;
-  if (!d || d.error || d.no_flat || !d.vv) return null;
-  const done = d.version && !d.version.changed;
-  const go = async () => { setBusy(true); try { const r = await confirmNow(sid); hub.setD(r); setSheet(false); toast(r.confirm_note || `v${r.version.n} confirmed`); } catch (e) { toast(errMsg(e, "Couldn't confirm"), "error"); } finally { setBusy(false); } };
-  return <View style={{ alignItems: "center", paddingTop: 8 }} testID="summary-final-row">
-    <Btn label={done ? `v${d.version.n} confirmed` : d.version ? `Final confirmation · v${d.version.n + 1}` : "Final confirmation"} disabled={!!done} onPress={() => setSheet(true)} testID="summary-final-confirm" />
-    {sheet && <ConfirmSheet d={d} busy={busy} onConfirm={go} onClose={() => setSheet(false)} />}
-  </View>;
+  if (hub.d && !hub.d.error && !hub.d.no_flat && !hub.d.vv) return null;
+  return <View style={{ paddingTop: 8 }} testID="summary-final-row"><ConfirmControl sid={sid} hub={hub.d} load={hub.load} onConfirmed={hub.setD} big testID="summary-final-confirm" /></View>;
 }
 
 // ---- BOOK2 Summary -------------------------------------------------------------------------------

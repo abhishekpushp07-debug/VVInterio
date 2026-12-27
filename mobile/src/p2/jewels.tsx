@@ -1,7 +1,7 @@
 // HJ3 Home Jewels on the phone (present2/JewelStore.jsx): room chips + Whole home, hero "Little things that make <Room> yours",
 // aisles as horizontal rows ("Goes with your pattern" first), Grid toggle, filter chips as bottom-sheet menus, viewer with
 // title · description · credit (±3 prefetch), ♥ = CARD1 kind `jewel` (several per room, 10 s Undo), "Your jewels" tray. No prices.
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 
 import { abs, api, errMsg } from "@/src/api";
@@ -12,6 +12,8 @@ import { Btn, F, Loading, Seg } from "@/src/ui";
 import { Chip, Sheet } from "@/src/vv/parts";
 import { ZoomViewer } from "@/src/ZoomViewer";
 import { Crumbs, useBackLevel } from "@/src/backstack";
+import { setRoomInView } from "./notes2";
+import { CatBar, ScrollCtx } from "./views";
 import { CardTile, HeartSheet, type Card, type Hearts } from "./cards";
 
 const FILTERS: [string, string][] = [["style", "Style"], ["material", "Material"], ["colours", "Colour"], ["placement", "Placement"], ["size", "Size"]];
@@ -50,6 +52,13 @@ export function JewelStore({ sid, initRoom, onRoom }: { sid: string; initRoom?: 
   const [grid, setGrid] = useState(false);
   const [view, setView] = useState<{ list: any[]; i: number } | null>(null);
   const filtered = Object.values(f).some(Boolean);
+  const [all, setAll] = useState<string | null>(null);  // LIVE3: "Show all (N)" → that category as a grid
+  const [only, setOnly] = useState<string | null>(null);  // LIVE3: a category chip → just that row
+  const sc = useContext(ScrollCtx);
+  const rowRefs = useRef<Record<string, any>>({});
+  const backFromAll = () => { const k = all; setAll(null); setTimeout(() => k && sc?.scrollToView(rowRefs.current[k]), 60); };
+  useBackLevel(!!all, backFromAll);
+  useBackLevel(!!only, () => setOnly(null));
   useBackLevel(grid, () => setGrid(false));  // LIVE2: back leaves the grid, then the filter
   useBackLevel(filtered, () => setF({}));
   const [sheet, setSheet] = useState<any>(null);
@@ -69,7 +78,7 @@ export function JewelStore({ sid, initRoom, onRoom }: { sid: string; initRoom?: 
   const done = (r: any, msg: string) => { setHearts(r.hearts); toast(msg, "info", { label: "Undo", onPress: () => api(`/card1/${sid}/undo`, { method: "POST", body: { undo_id: r.undo_id } }).then((u) => setHearts(u.hearts)).catch((e) => toast(errMsg(e), "error")) }); };
   const save = async (c: any, sel: Record<string, unknown>) => { const r = await api(`/card1/${sid}/heart`, { method: "POST", body: { key: c.key, kind: "jewel", title: c.title, asset_id: c.asset_id, img: c.large, source: "Home Jewels", ...sel } }); setSheet(null); done(r, `♥ ${c.title}`); };
   const remove = async (c: any) => { try { const r = await api(`/card1/${sid}/unheart`, { method: "POST", body: { key: c.key } }); setSheet(null); done(r, "Removed"); } catch (e) { toast(errMsg(e), "error"); } };
-  const pick = (id: string) => { setRoom(id); setF({}); onRoom?.(id); };
+  const pick = (id: string) => { setRoomInView(id); setRoom(id); setF({}); onRoom?.(id); };
   const tile = (c: any, list: any[], t: string) => <CardTile c={{ ...c, look_ok: false } as Card} chip={chipOf(c)} hearted={!!hearts[c.key]} onOpen={() => open(c, list)} onInfo={() => open(c, list)} onHeart={() => setSheet(c)} testID={t} w={tablet ? 960 : 480} />;
   return <View style={{ gap: 20 }} testID="chapter-jewels">
     {(grid || filtered) && <Crumbs testID="jewels-crumbs" onBack={() => (grid ? setGrid(false) : setF({}))} items={[
@@ -87,9 +96,15 @@ export function JewelStore({ sid, initRoom, onRoom }: { sid: string; initRoom?: 
     {d.items?.length > 0 && <View style={s.row}><View style={{ flex: 1 }}><Filters items={d.items} f={f} setF={setF} /></View>
       <Btn kind="quiet" icon={grid ? "list" : "grid"} label={grid ? "Aisles" : "Grid"} onPress={() => setGrid(!grid)} testID="jewels-grid-toggle" /></View>}
     {d.items?.length > 0 && !items.length && <View style={s.row} testID="jewels-nomatch"><Text style={s.body}>Nothing matches —</Text><Btn kind="plain" label="Clear filters" onPress={() => setF({})} testID="jewels-nomatch-clear" /></View>}
-    {grid ? <View style={s.grid} testID="jewels-grid">{items.map((c: any) => <View key={c.key} style={{ width: tablet ? "33.333%" : "50%", padding: 6 }}>{tile(c, items, `jewel-grid-${c.id}`)}</View>)}</View>
-      : aisles.map((a: any) => <View key={a.key} style={{ gap: 10 }} testID={`jewels-aisle-${a.key}`}>
-        <Text style={s.aisle}>{a.name} <Text style={s.small}>{a.cards.length}</Text></Text>
+    {!grid && !all && aisles.length > 1 && <CatBar prefix="jewels" items={aisles.map((a: any) => ({ id: a.key, name: a.name, count: a.cards.length }))} active={only} onPick={(k) => setOnly(only === k ? null : k)} />}
+    {all && aisles.find((a: any) => a.key === all) ? (() => { const a = aisles.find((x: any) => x.key === all); return <View style={{ gap: 12 }} testID="jewels-showall">
+      <Crumbs testID="jewels-showall-crumbs" onBack={backFromAll} items={[{ label: "Home Jewels", onPress: backFromAll }, { label: a.name }]} />
+      <View style={s.grid} testID="jewels-showall-grid">{a.cards.map((c: any) => <View key={c.key} style={{ width: tablet ? "33.333%" : "50%", padding: 6 }}>{tile(c, a.cards, `jewel-all-${c.id}`)}</View>)}</View>
+    </View>; })()
+    : grid ? <View style={s.grid} testID="jewels-grid">{items.map((c: any) => <View key={c.key} style={{ width: tablet ? "33.333%" : "50%", padding: 6 }}>{tile(c, items, `jewel-grid-${c.id}`)}</View>)}</View>
+      : aisles.filter((a: any) => !only || a.key === only).map((a: any) => <View key={a.key} ref={(v) => { rowRefs.current[a.key] = v; }} style={{ gap: 10 }} testID={`jewels-aisle-${a.key}`}>
+        <View style={[s.row, { justifyContent: "space-between" }]}><Text style={[s.aisle, { flexShrink: 1 }]}>{a.name} <Text style={s.small}>{a.cards.length}</Text></Text>
+          <Btn kind="plain" label={`Show all (${a.cards.length})`} onPress={() => setAll(a.key)} testID={`jewels-showall-${a.key}`} /></View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingRight: 16 }}>
           {a.cards.map((c: any) => <View key={c.key} style={{ width: cardW }} testID={`jewel-${a.key}-${c.id}`}>{tile(c, a.cards, `jewel-${a.key}-${c.id}-card`)}</View>)}
         </ScrollView></View>)}

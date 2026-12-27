@@ -1,5 +1,5 @@
 // PRE1 Welcome (resolved walkthrough, Auto walk) + Your home (this flat only, Gallery mode); PRE5 Choose items hub + Confirm + book; Summary.
-import { BrandLogo } from "@/src/brand";
+import { BrandLogo, BrandMark } from "@/src/brand";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Linking, Modal, Pressable, Text, useWindowDimensions, View } from "react-native";
 
@@ -15,12 +15,16 @@ import { WebFrame } from "@/src/WebFrame";
 const url = (u?: string | null) => (u ? (u.startsWith("/") ? `${BASE}${u}` : u) : "");
 const vvHosted = (u: string) => u.startsWith(BASE) || /\.chatgpt\.site\//.test(u) || /vv-interio/.test(u);
 
-export function Walk({ w, mode, testID }: { w: any; mode: "auto" | "gallery"; testID: string }) {
+// LIVE3: a slim dark bar ABOVE the walkthrough — the VV mark, "project · tower" beside it (one line), "Not loading?" at its right; nothing on the embed
+export function Walk({ w, mode, testID, project, tower }: { w: any; mode: "auto" | "gallery"; testID: string; project?: string; tower?: string }) {
   const s = useStyles();
   const [failed, setFailed] = useState(false);
   const [skip, setSkip] = useState(false);
+  const [alt, setAlt] = useState(0);
   if (!w) return <Text style={s.muted} testID={`${testID}-none`}>No walkthrough for this flat yet.</Text>;
-  const src = url(w[mode] || w.gallery || w.auto || w.fallback);
+  const srcs = [...new Set([w[mode], w.gallery, w.auto, w.fallback].filter(Boolean))];
+  const src = url(srcs[alt]);
+  const next = () => (alt + 1 < srcs.length ? setAlt(alt + 1) : setFailed(true));
   if (skip) return null;
   if (failed || !src) return (
     <View style={{ gap: 8 }} testID={`${testID}-failed`}>
@@ -30,8 +34,15 @@ export function Walk({ w, mode, testID }: { w: any; mode: "auto" | "gallery"; te
   );
   if (!vvHosted(src)) return <Btn icon="external-link" label={`Open ${w.label || "walkthrough"}`} onPress={() => Linking.openURL(src).catch(() => setFailed(true))} testID={`${testID}-external`} />;
   return (
-    <View style={s.frame} testID={testID}>
-      <WebFrame src={src} title={w.label || "Walkthrough"} testID={`${testID}-web`} onError={() => setFailed(true)} />
+    <View style={{ gap: 0 }}>
+      <View style={s.walkBar} testID={`${testID}-bar`}>
+        <BrandMark size={34} testID={`${testID}-bar-logo`} />
+        <Text style={s.walkName} numberOfLines={1} testID={`${testID}-bar-name`}>{project || "Welcome"}{tower ? <Text style={s.walkTower}>  · {tower}</Text> : null}</Text>
+        <Pressable onPress={next} accessibilityRole="button" style={s.walkTrouble} testID={`${testID}-trouble`}><Text style={s.walkTroubleText}>Not loading?</Text></Pressable>
+      </View>
+      <View style={[s.frame, { borderTopLeftRadius: 0, borderTopRightRadius: 0 }]} testID={testID}>
+        <WebFrame key={src} src={src} title={w.label || "Walkthrough"} testID={`${testID}-web`} onError={next} />
+      </View>
     </View>
   );
 }
@@ -46,7 +57,7 @@ export function Welcome2({ sid, family }: { sid: string; family: string }) {
       <Text style={s.hero}>Welcome, {family}</Text>
       {!d ? <Loading /> : <>
         <Text style={s.lead}>{[d.project, d.tower].filter(Boolean).join(" · ")}</Text>
-        <Walk w={d.walkthrough} mode="auto" testID="p2-welcome-walk" />
+        <Walk w={d.walkthrough} mode="auto" testID="p2-welcome-walk" project={d.project} tower={d.tower} />
       </>}
     </View>
   );
@@ -65,7 +76,7 @@ export function Home2({ sid, noWalk }: { sid: string; noWalk?: boolean }) {
       <View style={s.spaces} testID="p2-home-spaces">
         {d.spaces.map((x: any, i: number) => <View key={x.name} style={s.space} testID={`p2-home-space-${i}`}><Text style={s.name}>{x.name}</Text><Text style={s.muted}>{x.size}</Text></View>)}
       </View>
-      {!noWalk && <Walk w={d.walkthrough} mode="gallery" testID="p2-home-walk" />}
+      {!noWalk && <Walk w={d.walkthrough} mode="gallery" testID="p2-home-walk" project={d.project} tower={d.tower} />}
     </View>
   );
 }
@@ -191,6 +202,11 @@ export function Summary2({ sid }: { sid: string }) {
 }
 
 const useStyles = makeStyles((c) => ({
+  walkBar: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, backgroundColor: "#1F2A37", borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingHorizontal: 10 },
+  walkName: { flex: 1, minWidth: 0, fontFamily: F.serif, fontSize: 18, color: "#FFFFFF" },
+  walkTower: { fontFamily: F.sans, fontSize: 13, color: "rgba(255,255,255,0.75)" },
+  walkTrouble: { minHeight: 44, justifyContent: "center", borderRadius: 999, backgroundColor: "rgba(255,255,255,0.12)", paddingHorizontal: 12 },
+  walkTroubleText: { fontFamily: F.semi, fontSize: 12, color: "rgba(255,255,255,0.85)" },
   hero: { fontFamily: F.serif, fontSize: 36, lineHeight: 40, color: c.onSurface },
   lead: { fontFamily: F.sans, fontSize: 15, color: c.muted },
   title: { fontFamily: F.serif, fontSize: 24, color: c.onSurface },
