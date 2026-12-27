@@ -209,7 +209,7 @@ def terms(_):
     people = {p for p in people - common if p.lower() not in {"uitest", "tscheck"}}
     rules = [("secret", re.compile(r"sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}")),
              ("email", re.compile(r"[A-Za-z0-9._%+-]+@(?!example\.(?:com|org))[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
-             ("phone", re.compile(r"(?<![\d.])(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?![\d.])")),
+             ("phone", re.compile(r"(?<![\w.])(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?![\w.])")),
              ("fixture", re.compile(r"\buitest\b|\btscheck\b", re.I))]
     name_re = re.compile(r"\b(" + "|".join(sorted(map(re.escape, people))) + r")\b") if people else None
     TERMS.update(env=env, rules=rules, name_re=name_re)
@@ -294,6 +294,7 @@ def main():
     manifest = {"name": NAME, "version": version, "commit": commit, "files": [{"path": p, "sha256": hashlib.sha256(d).hexdigest(), "bytes": len(d), "source": src.get(p)}
                                                                              for p, d in sorted(files.items())]}
     files[f"{NAME}/MANIFEST.json"] = json.dumps(manifest, indent=1).encode()
+    hits += scan({f"{NAME}/MANIFEST.json": files[f"{NAME}/MANIFEST.json"]})
     report = {"version": version, "frontend_files": len(fe), "backend_modules": len(be), "api_paths": len(spec["paths"]), "unresolved": unresolved, "api_unmatched": api_miss, "api_modules": len(api_mods), "asset_imports": fe_assets,
               "scan_hits": len(hits), "files": len(files)}
     if hits or unresolved:

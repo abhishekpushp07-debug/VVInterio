@@ -22,7 +22,7 @@ async function fetchZip(version, setBusy) {
   }
 }
 
-function BuildRow({ b, busy, setBusy }) {
+function BuildRow({ b, busy, setBusy, older }) {
   return (
     <li data-testid={`pkg-build-${b.version}`} className="rounded-2xl border border-border bg-card p-5 flex flex-wrap items-center gap-x-8 gap-y-3">
       <div className="min-w-[16rem]">
@@ -35,7 +35,7 @@ function BuildRow({ b, busy, setBusy }) {
             <Github className="h-4 w-4" /> GitHub: {b.github.url.replace("https://", "")}
           </a>
         ) : (
-          <p data-testid="pkg-build-github-pending" className="mt-1 text-sm text-muted-foreground inline-flex items-center gap-1.5"><Github className="h-4 w-4" /> GitHub: not pushed yet</p>
+          <p data-testid="pkg-build-github-pending" className="mt-1 text-sm text-muted-foreground inline-flex items-center gap-1.5"><Github className="h-4 w-4" /> GitHub: {older ? "not pushed (older version)" : "not pushed yet"}</p>
         )}
       </div>
       <button data-testid="pkg-build-download" disabled={!!busy} onClick={() => fetchZip(b.version, setBusy)}
@@ -64,7 +64,7 @@ export default function Downloads() {
         <p data-testid="pkg-builds-empty" className="mt-4 text-sm text-muted-foreground">No package has been built yet.</p>
       ) : (
         <ul className="mt-4 space-y-3" data-testid="pkg-builds-list">
-          {builds.map((b) => <BuildRow key={b.version} b={b} busy={busy} setBusy={setBusy} />)}
+          {builds.map((b, i) => <BuildRow key={b.version} b={b} busy={busy} setBusy={setBusy} older={builds.slice(0, i).some((x) => x.github?.url)} />)}
         </ul>
       )}
     </div>

@@ -6,4 +6,4 @@
 - API: `GET /api/pkg1/builds`, `GET /api/pkg1/builds/{version}/download`. Owner gets 200; other roles get 403; signed-out gets 401.
 - UI: `/studio/downloads` (Owner nav item `studio-downloads`). Test ids: `studio-downloads-page`, `pkg-build-<version>`, `pkg-build-download`, `pkg-build-github` / `pkg-build-github-pending`, `studio-downloads-forbidden`.
 - Standalone check: unzip, then `compileall` passes, every backend module imports (with a fonts dir supplied) and 0 JS relative imports are unresolved. There is no runnable demo; see docs/run.md.
-- GitHub: not pushed yet. Waiting for Root's connection_id.
+- GitHub: pushed `pkg1-20261227-b5d396e` to the PRIVATE repo https://github.com/abhishekpushp07-debug/vv-presentation-module as one commit on main (57dad61). Verified: private, 273 files, every blob sha1 matches the MANIFEST-checked package. Re-run: `python3 scripts/pkg1_github.py <version> <connection_id>`; it stops if the repo exists (`--resume-empty` only resumes our own empty repo after a failed push).
