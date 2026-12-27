@@ -69,8 +69,8 @@ export function ConfirmControl({ sid, hub, load, onConfirmed, onLinkFlat, big, t
   const [sheet, setSheet] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok?: string; err?: string } | null>(null);
-  const line = (t: string, color = "#5B6676") => <Text style={{ fontFamily: F.sans, fontSize: 14, color, flexShrink: 1 }} accessibilityRole="text" testID={`${testID}-status`}>{t}</Text>;
-  const wrap = (kids: React.ReactNode) => <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10, justifyContent: big ? "center" : "flex-start" }} testID={`${testID}-row`}>{kids}</View>;
+  const line = (t: string, color = "#5B6676") => <Text style={{ fontFamily: F.sans, fontSize: 14, color, flexShrink: 1, maxWidth: "100%" }} accessibilityRole="text" testID={`${testID}-status`}>{t}</Text>;
+  const wrap = (kids: React.ReactNode) => <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 10, flexShrink: 1, maxWidth: "100%", justifyContent: big ? "center" : "flex-start" }} testID={`${testID}-row`}>{kids}</View>;
   const go = async () => {
     setBusy(true); setMsg(null);
     try { const r = await confirmNow(sid); setSheet(false); const t = r.confirm_note || `Confirmed · version ${r.version.n}`; setMsg({ ok: t }); toast(r.confirm_note || `v${r.version.n} confirmed`, "info"); onConfirmed?.(r); }
@@ -97,7 +97,7 @@ function VvTools({ sid, hub, load, onConfirmed, canConfirm, name }: { sid: strin
   const pdf = usePdfOn();
   if (hub && !hub.error && !hub.no_flat && !hub.vv) return null;
   const dl = () => sharePdf(`/card1/${sid}/versions/${hub.version.n}/pdf`, `${name || "Your selections"} v${hub.version.n}`).catch(() => toast(BOOK_FAIL, "error"));
-  return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" }} testID="heart-vv-tools">
+  return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center", alignSelf: "stretch", maxWidth: "100%" }} testID="heart-vv-tools">
     {hub?.version ? <Badge v={hub.version} /> : null}
     {pdf && hub?.version && <Btn kind="quiet" icon="download" label="Download book (PDF)" onPress={dl} testID="hub-download" />}
     {canConfirm && <ConfirmControl sid={sid} hub={hub} load={load} onConfirmed={onConfirmed} testID="hub-confirm" />}
