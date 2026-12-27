@@ -8,11 +8,24 @@
 4. Replace the platform's auth dependency (`core.py`: current user + role checks) with your site's, keeping the same contract: a user with `id`, `name` and `role`.
 5. Files go through `storage.py` (private object storage: put / get / stream). Point it at your bucket or provider.
 
+## What it needs
+
+| Need | Used for | Where |
+|---|---|---|
+| **Auth** | A signed-in staff user with `id`, `name` and `role` on every request (bearer or cookie session) | `core.current_user`, `roles_only`, `owner_only` |
+| **MongoDB** | The collections in `03-data-model.md` | `core.db` (motor) |
+| **Object storage (private)** | Pictures, boards, PDFs, books; streamed through authenticated endpoints, never public URLs | `storage.py` (`put_object`, `get_object`) |
+| **PDF engine** | Design book and PDF cutter: ReportLab + PyMuPDF, Tesseract OCR, TTF fonts | `design3_pdf.py`, `book1_pdf.py`, `pdf2.py` |
+| **TV pairing** | Public read-only endpoints with a short-lived token | `/public/tv/claim`, `/public/tv/state`, `/public/tv/media/…` |
+| **Background work** | Gallery imports, PDF jobs, book builds (in-process tasks today) | `pdf2.py`, `meet3.py`, `present2.py` |
+
+The environment variable **names** the code reads are listed at the end of `closure.md`, computed from the code. No values are shipped.
+
 ## Frontend
 
 1. React 18 with Tailwind and shadcn/ui, built with CRA + craco. Use `code/frontend/package.json` as the dependency subset.
-2. Mount the screens from your router: meeting `pages/p5/Present.jsx` at `/present/:sid`, TV `pages/p5/Tv.jsx` at `/tv`, staff setup `pages/vv/*`, family profile `pages/vv/VvCustomer.jsx`.
-3. `lib/api` reads `REACT_APP_BACKEND_URL` and sends the bearer token. Wire it to your auth.
+2. Mount the screens from your router: meeting `pages/p5/Present.jsx` at `/present/:sid`, TV `pages/p5/Tv.jsx` at `/tv`, staff setup `pages/vv/*`, Confirmed selections `components/cus/ConfirmedSelections.jsx` inside your family profile.
+3. `lib/api.js` is one axios instance on `<origin>/api` (or `REACT_APP_BACKEND_URL` when running locally), sending the session cookie (`withCredentials`); `lib/auth.jsx` supplies `useAuth()` (`user.role`). Wire both to your auth.
 4. Supply fonts and brand imagery (none shipped). Placeholder boxes in a neutral grey are fine during development.
 
 ## Consumer self-serve

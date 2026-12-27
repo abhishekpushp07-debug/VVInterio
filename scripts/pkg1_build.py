@@ -17,9 +17,9 @@ ROOT, FE, BE = "/app", "/app/frontend/src", "/app/backend"
 DOCS = "/app/scripts/pkg1_docs"
 NAME = "vv-presentation-module"
 FE_ENTRIES = ["pages/p5/Present.jsx", "pages/p5/Tv.jsx", "pages/vv/VvModel.jsx", "pages/vv/VvTower.jsx", "pages/vv/VeenaVatika.jsx", "pages/vv/VvPdf.jsx",
-              "pages/vv/VvCustomer.jsx", "pages/hj1/HomeJewels.jsx", "pages/studio/VibeSources.jsx"]
+              "components/cus/ConfirmedSelections.jsx", "pages/hj1/HomeJewels.jsx", "pages/studio/VibeSources.jsx"]
 BE_ENTRIES = ["selection", "families", "card1", "hrt1", "pre5", "book1", "book1_pdf", "book2", "design3", "design3_pdf", "meet3", "note1", "note2", "pat1", "ind4",
-              "pdf1", "pdf2", "copy1", "mod1", "vb1", "vb2", "hj1", "hj3", "present2", "vv1", "vvc1", "ind2", "conf2", "sel1"]
+              "pdf1", "pdf2", "copy1", "mod1", "vb1", "vb2", "hj1", "hj3", "present2", "vv1", "vvc1", "ind2", "conf2", "sel1", "insp6"]
 CODE_EXT = (".js", ".jsx", ".ts", ".tsx", ".css", ".py", ".json", ".md", ".txt", ".toml", ".cfg", ".ini")
 BANNED_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".ttf", ".otf", ".woff", ".woff2", ".pdf", ".heic", ".mp4", ".mov", ".zip", ".env", ".log", ".db")
 IMP = re.compile(r"""(?:import\s[^'"]*?from\s*|import\s*\(\s*|import\s+|require\(\s*|export\s[^'"]*?from\s*)['"]([^'"]+)['"]""")
@@ -63,10 +63,10 @@ def be_path(mod):
     return next((c for c in (base + ".py", os.path.join(base, "__init__.py")) if os.path.isfile(c)), None)
 
 
-def be_closure():
+def be_closure(extra=()):
     """Module-level imports make the closure (what the code needs to import and run); imports inside functions are optional feature paths — listed, not copied.
     → (dotted modules, third-party tops, soft-only local modules)"""
-    seen, third, soft, todo = set(), set(), set(), list(BE_ENTRIES)
+    seen, third, soft, todo = set(), set(), set(), list(BE_ENTRIES) + list(extra)
     while todo:
         m = todo.pop()
         if m in seen or not be_path(m):
@@ -116,20 +116,52 @@ def py_requirements(third):
     return "\n".join(lines) + "\n", sorted(want - {ln.split("==")[0].lower().replace("_", "-") for ln in lines})
 
 
-def openapi_subset(mods):
+SHELL_API = ("auth",)  # the platform shell's sign-in: the consumer site brings its own (docs/integration.md)
+
+
+def app_routes():
+    """→ {module: [(path, methods)]} for every APIRouter of every backend module the platform mounts."""
     sys.path.insert(0, BE)
     from dotenv import load_dotenv
     load_dotenv(os.path.join(BE, ".env"))
+    import server  # noqa: F401 — imports every module
+    from fastapi.routing import APIRoute, APIRouter
+    out = {}
+    for name, mod in list(sys.modules.items()):
+        if not mod or not (getattr(mod, "__file__", "") or "").startswith(BE + "/") or "/tests/" in mod.__file__ or "/e1_tests/" in mod.__file__:
+            continue
+        for rt in {id(v): v for v in vars(mod).values() if isinstance(v, APIRouter)}.values():
+            out.setdefault(name, []).extend((r.path, r.methods) for r in rt.routes if isinstance(r, APIRoute))
+    return out
+
+
+def api_closure(fe_files, routes):
+    """Backend modules serving the API calls the frontend closure makes (computed from api.<verb>(`/path…`) literals). → (modules, unmatched calls)"""
+    call = re.compile(r"api\.(get|post|put|patch|delete)\(\s*([`'\"])(/[^`'\"?]*)")
+    want, mods, miss = set(), set(), set()
+    for f in fe_files:
+        for verb, _, path in call.findall(open(f, encoding="utf-8").read()):
+            want.add((verb.upper(), re.sub(r"\$\{[^}]*\}", "\x00", path.rstrip("/"))))
+    table = [(m, re.compile("^" + re.sub(r"\\\{[^}]*\\\}", "[^/]+", re.escape(p)) + "$"), meth) for m, rs in routes.items() for p, meth in rs]
+    for verb, path in want:
+        if path.split("/")[1] in SHELL_API:
+            continue
+        hit = [m for m, rx, meth in table if verb in meth and rx.match("/api" + path.replace("\x00", "x"))]
+        if not hit and "\x00" in path:  # a dynamic tail ("/x/${a}${b}") — match the static head
+            head = "/api" + path.split("\x00")[0]
+            hit = [m for m, rx, meth in table if verb in meth and rx.pattern[1:].replace("\\", "").startswith(head)]
+        mods |= set(hit[:1]) if hit else set()
+        miss |= set() if hit else {f"{verb} {path.replace(chr(0), '{…}')}"}
+    return sorted(mods), sorted(miss)
+
+
+def openapi_subset(mods, routes):
     import server
-    import importlib
-    from fastapi.routing import APIRoute
     keep, routed = set(), set()
     for m in sorted(mods):
-        rt = getattr(importlib.import_module(m), "router", None)
-        for r in getattr(rt, "routes", []):
-            if isinstance(r, APIRoute):
-                routed.add(m)
-                keep |= {(pre + r.path, x) for x in r.methods for pre in ("", "/api")}
+        for path, meth in routes.get(m, []):
+            routed.add(m)
+            keep |= {(path, x) for x in meth}
     spec = server.app.openapi()
     paths = {p: {m: op for m, op in ops.items() if (p, m.upper()) in keep} for p, ops in spec["paths"].items()}
     spec["paths"] = {p: ops for p, ops in paths.items() if ops}
@@ -207,7 +239,9 @@ def main():
     date = datetime.now(timezone.utc).strftime("%Y%m%d")
     version = f"pkg1-{date}-{commit}"
     fe, bare, fe_assets, unresolved = fe_closure()
-    be, third, soft = be_closure()
+    routes = app_routes()
+    api_mods, api_miss = api_closure(fe, routes)
+    be, third, soft = be_closure(api_mods)
     terms(set())
     files, src = {}, {}
 
@@ -227,12 +261,12 @@ def main():
     for m in be:
         rel = os.path.relpath(be_path(m), BE)
         put(f"code/backend/{rel}", redact(open(be_path(m), encoding="utf-8").read()), f"backend/{rel}")
-    spec, routed = openapi_subset(set(be))
+    spec, routed = openapi_subset(set(be), routes)
     req, unknown = py_requirements(third)
     put("code/backend/requirements.txt", req)
     put("code/backend/main.py", "\"\"\"Mount the module's routers on one FastAPI app (the platform's server.py does the same for every module).\"\"\"\nfrom fastapi import FastAPI\n\n"
         + "\n".join(f"import {m}  # noqa: E402" for m in routed) + "\n\napp = FastAPI(title=\"" + NAME + "\")\n"
-        + "\n".join(f"app.include_router({m}.router)" for m in routed if "router" in open(be_path(m)).read()) + "\n", None)
+        + "".join(f"for _r in [v for v in vars({m}).values() if type(v).__name__ == 'APIRouter']:\n    app.include_router(_r)\n" for m in routed), None)
     put("api/openapi.json", json.dumps(spec, indent=1))
     put("api/README.md", api_readme(spec))
     for f in sorted(os.listdir(DOCS)):
@@ -243,7 +277,9 @@ def main():
         f"- Contents: concept book, {len(fe)} frontend files, {len(be)} backend modules, API subset ({len(spec['paths'])} paths). No assets, no data, no secrets.\n")
     put("docs/closure.md", "# Code closure (computed, not hand-picked)\n\nFrontend entry points: " + ", ".join(f"`{e}`" for e in FE_ENTRIES)
         + f"\n\nFrontend files: {len(fe)} · npm packages: {', '.join(bare)}\n\nAsset imports left out (supply your own): " + (", ".join(f"`{a}`" for a in fe_assets) or "none")
-        + "\n\nBackend entry modules: " + ", ".join(f"`{e}`" for e in BE_ENTRIES) + f"\n\nBackend modules: {len(be)} · third-party: {', '.join(third)}"
+        + "\n\nBackend entry modules: " + ", ".join(f"`{e}`" for e in BE_ENTRIES)
+        + "\n\nBackend modules added because the frontend closure calls their API (computed from the `api.<verb>(\"/…\")` calls): " + ", ".join(f"`{m}`" for m in api_mods)
+        + "\n\nFrontend API calls with no route in the package (platform shell — sign-in — is excluded on purpose): " + (", ".join(f"`{x}`" for x in api_miss) or "none") + f"\n\nBackend modules: {len(be)} · third-party: {', '.join(third)}"
         + "\n\nOptional platform modules imported inside functions only (not copied; those feature paths need your own implementation or stay off): " + ", ".join(f"`{x}`" for x in soft)
         + "\n\nRedaction: demo / seed person names, e-mail addresses, test-fixture markers and environment-specific values in the copied code are replaced by neutral placeholders (Family, user@example.com, fixture, <env>)."
         + (f"\n\nThird-party imports with no pinned line in the platform's requirements (install as needed): {', '.join(unknown)}" if unknown else "") + "\n")
@@ -251,11 +287,14 @@ def main():
                    for _ in [0]} - {b""})
     files[f"{NAME}/docs/closure.md"] += ("\n\nAsset / data files the code refers to by name but which are not shipped (supply your own or leave the feature off):\n"
                                          + "".join(f"- `{r.decode()}`\n" for r in refs)).encode()
+    envs = sorted({m.group(1).decode() for p, d in files.items() if p.endswith(".py") for m in re.finditer(rb"(?:environ(?:\.get)?\(|environ\[|getenv\()\s*[\"']([A-Z][A-Z0-9_]+)[\"']", d)}
+                  | {m.group(1).decode() for p, d in files.items() if p.endswith((".js", ".jsx")) for m in re.finditer(rb"process\.env\.([A-Z][A-Z0-9_]+)", d)})
+    files[f"{NAME}/docs/closure.md"] += ("\n\nEnvironment variable NAMES the included code reads (values are never shipped):\n" + "".join(f"- `{e}`\n" for e in envs)).encode()
     hits = scan(files)
     manifest = {"name": NAME, "version": version, "commit": commit, "files": [{"path": p, "sha256": hashlib.sha256(d).hexdigest(), "bytes": len(d), "source": src.get(p)}
                                                                              for p, d in sorted(files.items())]}
     files[f"{NAME}/MANIFEST.json"] = json.dumps(manifest, indent=1).encode()
-    report = {"version": version, "frontend_files": len(fe), "backend_modules": len(be), "api_paths": len(spec["paths"]), "unresolved": unresolved, "asset_imports": fe_assets,
+    report = {"version": version, "frontend_files": len(fe), "backend_modules": len(be), "api_paths": len(spec["paths"]), "unresolved": unresolved, "api_unmatched": api_miss, "api_modules": len(api_mods), "asset_imports": fe_assets,
               "scan_hits": len(hits), "files": len(files)}
     if hits or unresolved:
         print(json.dumps({**report, "matches": hits[:200]}, indent=1))

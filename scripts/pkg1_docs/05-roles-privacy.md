@@ -4,11 +4,14 @@
 
 | Role | In this module |
 |---|---|
-| Owner | Everything, including Studio switches and the Downloads page |
-| Designer | Staff setup (spaces, patterns, custom boards, PDF cutter, copy), runs meetings |
-| Consultant | Runs meetings, adds notes, confirms with the family |
-| Front desk | Opens a family's meeting and the TV link; no setup |
-| Publisher, Estimator, Finance maker / checker | Outside this module (catalogue publishing, estimates, money) |
+| Owner | Everything: setup, meetings, PDFs, every Studio switch, Coverage, Downloads |
+| Designer | Staff setup (spaces, patterns, Specific, custom boards, PDF cutter, copy, Home Jewels review); runs meetings; makes PDFs |
+| Consultant | Runs meetings, hearts, notes, Confirm; makes PDFs; views setup |
+| Front desk | Opens meetings, pairs the TV, hearts, notes, Confirm; views setup; no PDFs |
+| Estimator | Reads notes (read-only); no presentation access |
+| Publisher, Finance maker / checker | Outside this module |
+
+The full matrix is in `10-business-rules.md` §I.
 
 Roles are checked on the server, on every endpoint. The client only hides what a role cannot use. A request from a role without access is answered with **403** and never with partial data.
 

@@ -7,7 +7,7 @@ There is **no runnable demo** in this package. The code is the module's import c
 | Missing | Why | What to provide |
 |---|---|---|
 | MongoDB with data | no data is shipped | A MongoDB instance; create projects, towers, models (with spaces) and a family through the staff API or your own seed. Use grey placeholder images. |
-| Environment | secrets are never shipped | `MONGO_URL`, `DB_NAME`, `CORS_ORIGINS`, session / JWT secret, object-storage credentials (see `storage.py`); `EMERGENT_LLM_KEY` only if you enable the optional paid "Read with AI" PDF step |
+| Environment | secrets are never shipped | the names listed at the end of `closure.md`. Required: `MONGO_URL`, `DB_NAME`, `JWT_SECRET`, `PUBLIC_BASE_URL`, plus private storage (`SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`, or `EMERGENT_STORAGE_KEY`). Optional: `EMERGENT_LLM_KEY` (only for the paid "Read with AI" PDF step), image-source keys, YouTube OAuth. `VV_TESTS` / `VV_SEED_TEST_ACCOUNTS` / `VV_FAKE_STORE` are test switches; leave them unset. |
 | Fonts for the PDF book | assets are excluded | TTF files in `code/backend/fonts/` named as listed in `docs/closure.md` (Cormorant Garamond 500 + italic, Manrope 400/600, DejaVu Sans), plus a FreeSerif system font for Devanagari. `book1_pdf.py` and `design3_pdf.py` register them at import time. |
 | System tools | not Python packages | `tesseract-ocr` (PDF cutter OCR) and `poppler` / MuPDF runtime libraries used by the PDF renderer |
 | Staff sign-in | platform shell | the platform's auth endpoints are not part of the module; supply a user with a role (`core.py` contract) |
