@@ -1,0 +1,19 @@
+{
+  "passed": 7,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"severity": "note", "item": "The briefing's testids differ from the build: jewel buttons are hj4-upload-<id>-delete / -restore (not hj4-mine-*); the documents dialog is doc-<id>-delete-dialog. Checks use the real testids."},
+    {"severity": "note", "item": "Pattern where-used warning: the new test pattern is not used anywhere, so the dialog showed only the frozen-copy line. The usage list (vv-pattern-<id>-delete-usage) is not exercised in the UI. The API usage endpoint is covered by test_tscheck_edit1.py."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "Backend delete/restore suite (builder)", "name": "test_tscheck_edit1.py", "lane": "backend", "status": "passed", "evidence": "rerun: 7 passed across edit1 + edit1_qa in 31.9s"},
+    {"criterion": "Products in-use delete, roles, plan2d", "name": "test_tscheck_edit1_qa.py", "lane": "backend", "status": "passed", "evidence": "included in 7 passed"},
+    {"criterion": "Home InDesign board delete + Undo (regression)", "name": "edit1-board-delete-undo", "lane": "browser", "status": "passed", "evidence": "rerun by name: dialog 'Delete this board?' + 'Hearted by 1 family'; card removed; sonner Undo restored it"},
+    {"criterion": "Customer documents delete UI", "name": "edit1-doc-delete-undo", "lane": "browser", "status": "passed", "evidence": "tscheck family + uploaded PDF (POST /cus/families/{fid}/docs 200). Dialog 'Delete tscheck-edit1doc-….pdf?'; Keep it kept the row; Delete removed doc-delete-<id>; toast Undo restored it; GET docs contains the id"},
+    {"criterion": "Specific pictures Delete icon UI", "name": "edit1-spec-picture-delete-undo", "lane": "browser", "status": "passed", "evidence": "tscheck society/tower + 1 photo (POST /spec/tower/{tid}/photos 200). spec-tower-item-0-archive has aria-label 'Delete …', title 'Delete'; dialog 'Delete tscheck.jpg?'; confirm removed the card; toast Undo restored it"},
+    {"criterion": "Home Jewels My uploads delete/restore UI", "name": "edit1-hj-myuploads-delete-restore", "lane": "browser", "status": "passed", "evidence": "tscheck jewel uploaded (POST /hj4/pictures 200). Upload tab: dialog 'Delete tscheck-edit1hj-…?'; confirm -> card shows 'undone' and its Delete button is gone; hj4-upload-<id>-restore brought it back. The 2 test jewels were removed from the DB afterwards"},
+    {"criterion": "Pattern and walkthrough link delete UI", "name": "edit1-pattern-walk-delete-undo", "lane": "browser", "status": "passed", "evidence": "model bd3532642e8d: uploaded test pattern cc97f8a7eaa7. Dialog 'Delete this pattern?' + 'Confirmed versions and PDFs already made keep their own copy.'; card removed; toast Undo restored it. Test walkthrough link: vv-model-walk-link-delete -> API walkthrough null; toast Undo -> url restored. Cleanup: link removed and the test pattern deleted again"}
+  ]
+}

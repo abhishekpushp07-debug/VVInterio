@@ -125,6 +125,8 @@ World of Aesthetics is also directly reachable from the top menu with 4 options:
 | F-104 | InDesign chapter = "Home ♥" (custom boards uploaded per space, ≤20 per space, spaces vertical / boards horizontal like Pattern, PDF cutter upload) + "World of Vibes" (today's Vibe Board); boards open in the Vibe Board viewer with ♥ and its tools | Owner / Designer / Family | IND4 |
 | F-105 | Presentation module package for the Private Limited: concept book + code + API + integration guide, no assets/secrets/customer data; Owner-only Studio Downloads page + private GitHub repo | Owner | PKG1 |
 | F-106 | Phone app parity: Confirm control, Notes everywhere, InDesign Home ♥ / World of Vibes, Home Jewels rows + Show all, walkthrough bar | Consultant (phone) | APP7 |
+| F-107 | Book PDF must build on live (self-contained fonts/engine, fallback chain new → classic → plain summary, Book health check) | Consultant | PDFX |
+| F-108 | Visible Edit + Delete on every staff upload / link (InDesign boards first), Undo + 30-day restore, versions/PDFs keep frozen copies | Owner / Designer | EDIT1 |
 | F-14 | Sites & layouts: developments, towers, units, layout revisions, rooms (seed fictional B-502 / L05, 15 rooms) | Designer | 4 |
 | F-15 | Theme packages per layout: included default per room slot, compatible alternatives, readiness check, immutable release | Designer / Publisher | 4 |
 | F-16 | Default resolution & safe changes: replace / omit / retain overrides, multi-room apply, undo, change log | Consultant | 4 |

@@ -1,0 +1,17 @@
+{
+ "passed": 6, "failed": 0, "retest_needed": false,
+ "bugs": [],
+ "action_items": [
+  {"type":"note","detail":"Check 'pdfx-jewels-viewer-no-page-errors' actually tests Studio → Designs picture viewer (ViewerDialog). The Home Jewels card viewer turned out to be a different component (present2 cards Viewer), so it does not cover the useCallback fix."},
+  {"type":"note","detail":"Old check app2-inspirational-woa-viewer fails at 'insp2-specific' not found. That looks like stale data or selectors, and it is outside this matrix, so it was not counted."},
+  {"type":"note","detail":"The fixture's IND4 family A present session was PATCHed to chapter=jewels and then back to indesign/home. Make again added new revisions to CONF3 fixture versions (A r6, B r2). No non-fixture data was touched."}
+ ],
+ "checks": [
+  {"criterion":"JRN-2223/2224 fallback chain (+ JRN-2225 API roles, JRN-2226 older copies)","name":"e1_tests/test_tscheck_pdfx.py","lane":"backend","status":"passed","evidence":"pytest -n 0: 6 passed in 43s (fallback chain + Error log Refs, plain summary no prices, GET /api/meet3/health Owner 200 / Designer 403 / Consultant 403, create PDF end to end keeps older copies)"},
+  {"criterion":"JRN-2220/2221 Create PDF both shapes","name":"pdfx-create-pdf-both-shapes","lane":"browser","status":"passed","evidence":"/vv/customers/<fid> Confirmed selections: Olive 1101 (V2, 2 chosen) Make again → Download r6; Olive 1102 (0 chosen) → Download r2; downloads begin %PDF- (2.5 MB / 2.0 MB). pdftotext: 0 ₹/Rs/INR matches"},
+  {"criterion":"JRN-2225 Book health","name":"pdfx-book-health-owner","lane":"browser","status":"passed","evidence":"/studio/error-log and /studio/live-setup: 'Everything a PDF needs is here'; Fonts: own fonts folder | PDF engine: ReportLab 5.1.3 · Pillow | Storage: saved and read back | Test book: made in 1.5 s"},
+  {"criterion":"Home ♥ full screen","name":"home-board-fullscreen","lane":"browser","status":"passed","evidence":"IND4 /present/2c711e8374c4 at 1280 and 390: hb-open → hb-detail-zoom → viewer-image loaded, object-fit contain, counter '1 / N'; next→2, prev→1 (1280); Esc removes viewer, hb-detail still visible; 0 page errors"},
+  {"criterion":"Other full-screen viewers (useCallback regression)","name":"pdfx-jewels-viewer-no-page-errors","lane":"browser","status":"passed","evidence":"/studio/designs 'Open picture 1' → ViewerDialog visible with image, counter 1/N, Esc closes; 0 page errors"},
+  {"criterion":"JRN-2226 no loss","name":"api-older-revisions-crosscheck","lane":"backend","status":"passed","evidence":"GET /api/meet3/families/{fid}/versions/{vid}/pdf/1 → 200 %PDF- for both families after the new revisions; Earlier revisions still listed"}
+ ]
+}
