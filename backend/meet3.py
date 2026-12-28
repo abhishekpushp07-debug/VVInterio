@@ -206,11 +206,11 @@ async def book_health(user=Depends(owner_only("Book health is for the Owner only
 
     out = [_check("Fonts", fonts), _check("PDF engine", engine)]
 
-    def storage():
+    def storage():  # the same write path the books use (put_bytes), a fresh test file each time, deleted afterwards when on Supabase
         import supa1
         from storage import get_object
-        body = f"book health {now_iso()}".encode()
-        put = supa1.put_bytes("health/book-check.txt", body, "text/plain", "pdf")
+        body = f"book health {uuid.uuid4().hex}".encode()
+        put = supa1.put_bytes(f"{supa1.TEST_PREFIX}book-health-{uuid.uuid4().hex[:10]}.txt", body, "text/plain", "pdf")
         back, _ = get_object(put["path"])
         return (back == body, "Saved and read back a test file" if back == body else "The test file came back different")
     out.append(await run_in_threadpool(_check, "Storage", storage))

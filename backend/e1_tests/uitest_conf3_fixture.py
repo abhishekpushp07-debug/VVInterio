@@ -56,6 +56,7 @@ def make():
     for case, code in (("A", "1101"), ("B", "1102")):
         f = o.post("/families", json={"name": f"{NAME} {case}", "mobile": f"9{random.SystemRandom().randint(100000000, 999999999)}", "unit_id": fl[code], "consent": True}).json()
         fid = f.get("id") or f.get("family", {}).get("id")
+        db.projects.update_one({"id": fid, "kind": "family"}, {"$set": {"project_scope": p["project"]["id"]}})  # a VV customer, like live
         s = o.post(f"/families/{fid}/present").json()
         out["families"][case] = {"family": fid, "flat": code, "present": f"/present/{s['id']}", "session": s["id"]}
     sid = out["families"]["A"]["session"]

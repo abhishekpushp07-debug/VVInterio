@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Search, Bug } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "../../lib/api";
+import { BookHealth } from "./BookHealth";
 
 const when = (iso) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "medium" });
 
@@ -45,6 +46,7 @@ export default function ErrorLog() {
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
         Every error that showed a Ref in the last 30 days. Search the Ref from a screenshot, open it, and send a screenshot of the details to support.
       </p>
+      <div className="mt-6"><BookHealth /></div>
       <form onSubmit={submit} className="mt-6 flex gap-2">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
