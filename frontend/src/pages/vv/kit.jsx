@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Check, ExternalLink, Eye, Footprints, Images, Loader2, Pencil, Undo2 } from "lucide-react";
 import { toast } from "sonner";
+import { ItemActions } from "../../components/edit1/ItemActions";
 import { api, errMsg } from "../../lib/api";
 import "./vv.css";
 
@@ -57,6 +58,13 @@ export function InlineName({ value, onSave, canEdit, testid, className }) {
   </form>;
 }
 
+// EDIT1: Edit (focus the link box) + Delete (remove the link; Undo / History restores it) for a walkthrough link
+export function WalkActions({ canEdit, path, testid, onDone, edit, className = "" }) {
+  return <ItemActions name="this walkthrough link" canEdit={canEdit} className={className} testid={`${testid}-link`} onEdit={edit}
+    onDelete={async () => { const r = await api.delete(path); onDone({}); return r; }}
+    onUndo={(r) => api.post(`/vv/changes/${r.data.undo_id}/undo`).then(() => onDone(undefined, true))} />;
+}
+
 export function WalkLink({ walk, canEdit, path, onSaved, testid = "vv-walk" }) {
   const [url, setUrl] = useState(walk?.url || "");
   const [busy, setBusy] = useState(false);
@@ -72,7 +80,8 @@ export function WalkLink({ walk, canEdit, path, onSaved, testid = "vv-walk" }) {
   };
   return (
     <div className="glass rounded-[22px] p-5" data-testid={testid}>
-      <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink/80"><Footprints className="h-4 w-4 vv-text" />Walkthrough</div>
+      <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink/80"><Footprints className="h-4 w-4 vv-text" />Walkthrough
+        {walk && <WalkActions canEdit={canEdit} path={path} testid={testid} onDone={onSaved} edit={() => document.querySelector(`[data-testid="${testid}-input"]`)?.focus()} className="ml-auto" />}</div>
       {canEdit && <form onSubmit={save} className="flex flex-col gap-2 sm:flex-row">
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://… walkthrough link" className="glass min-h-[44px] min-w-0 flex-1 rounded-2xl px-4 text-sm text-ink" data-testid={`${testid}-input`} />
         <VvButton type="submit" loading={busy} className="whitespace-nowrap" data-testid={`${testid}-save`}>Save link</VvButton>

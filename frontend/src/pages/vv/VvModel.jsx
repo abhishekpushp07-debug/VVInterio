@@ -4,7 +4,8 @@ import { Link, useParams } from "react-router-dom";
 import { AlertTriangle, Archive, Check, Circle, Eye, FileText, Footprints, Images, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg, media } from "../../lib/api";
-import { Changes, InlineName, VvButton, VvQuiet, VvShell, cx } from "./kit";
+import { ItemActions } from "../../components/edit1/ItemActions";
+import { Changes, InlineName, VvButton, VvQuiet, VvShell, WalkActions, cx } from "./kit";
 import { Spaces } from "./spaces";
 import { ModelPatterns } from "./patternRows";
 import { CustomInDesigns } from "./boards";
@@ -15,7 +16,7 @@ import { RecentlyDeleted, SavedPill, StillToAdd, useItemsChanged } from "./fix1P
 import { LinkPreview, ModelGallery } from "./galStudio";
 import { InDesignType } from "./ind2Parts";
 
-function Walk({ m, onSaved }) {
+function Walk({ m, onSaved, reload }) {
   const [url, setUrl] = useState(m.walkthrough?.url || "");
   const [mode, setMode] = useState(m.walkthrough?.default_mode || "auto_walk");
   const save = async (e) => {
@@ -26,7 +27,8 @@ function Walk({ m, onSaved }) {
   const w = m.walkthrough;
   const [pv, setPv] = useState(null);
   return <section id="vv-target-walkthrough" className="glass rounded-[24px] p-6" data-testid="vv-model-walk">
-    <h2 className="mb-4 flex items-center gap-2 text-base font-semibold md:text-lg"><Footprints className="h-4 w-4 vv-text" />Walkthrough</h2>
+    <h2 className="mb-4 flex items-center gap-2 text-base font-semibold md:text-lg"><Footprints className="h-4 w-4 vv-text" />Walkthrough
+      {w && <WalkActions canEdit={m.can_edit} path={`/vv/models/${m.id}/walkthrough`} testid="vv-model-walk" onDone={() => { setUrl(""); reload(); }} edit={() => document.querySelector('[data-testid="vv-model-walk-input"]')?.focus()} className="ml-auto" />}</h2>
     {m.can_edit && <form onSubmit={save} className="space-y-3">
       <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://… walkthrough link" className="glass min-h-[44px] w-full rounded-2xl px-4 text-sm text-ink" data-testid="vv-model-walk-input" />
       <div className="flex flex-wrap items-center gap-2"><span className="text-xs font-semibold text-ink/55">Opens in</span>
@@ -42,12 +44,20 @@ function Walk({ m, onSaved }) {
   </section>;
 }
 
+// EDIT1: Edit + Delete (Undo / History restores) for the gallery link and the 2D / 3D plans
+function MediaActions({ m, what, name, reload, edit }) {
+  return <ItemActions name={name} canEdit={m.can_edit} className="ml-auto" testid={`vv-model-${what}`} onEdit={edit}
+    onDelete={async () => { const r = await api.delete(`/vv/models/${m.id}/media/${what}`); reload(); return r; }}
+    onUndo={(r) => api.post(`/vv/changes/${r.data.undo_id}/undo`).then(reload)} />;
+}
+
 function Gallery({ m, onSaved, reload }) {
   const [url, setUrl] = useState(m.gallery_url || "");
   const [pv, setPv] = useState(false);
   const save = async (e) => { e.preventDefault(); try { const r = await api.put(`/vv/models/${m.id}/gallery`, { url }); toast.success("Gallery saved"); onSaved(r.data); } catch (er) { toast.error(errMsg(er)); } };
   return <section id="vv-target-gallery" className="glass rounded-[24px] p-6" data-testid="vv-model-gallery">
-    <h2 className="mb-4 flex items-center gap-2 text-base font-semibold md:text-lg"><Images className="h-4 w-4 vv-text" />Gallery</h2>
+    <h2 className="mb-4 flex items-center gap-2 text-base font-semibold md:text-lg"><Images className="h-4 w-4 vv-text" />Gallery
+      {m.gallery_url && <MediaActions m={m} what="gallery" name="the gallery link" reload={() => { setUrl(""); reload(); }} edit={() => document.querySelector('[data-testid="vv-model-gallery"] input')?.focus()} />}</h2>
     {m.can_edit ? <form onSubmit={save} className="flex gap-2">
       <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://… gallery link" className="glass min-h-[44px] min-w-0 flex-1 rounded-2xl px-4 text-sm text-ink" data-testid="vv-model-gallery-input" />
       <VvButton type="submit" data-testid="vv-model-gallery-save">Save</VvButton></form>
@@ -58,7 +68,7 @@ function Gallery({ m, onSaved, reload }) {
   </section>;
 }
 
-function Plan({ m, kind, onSaved }) {
+function Plan({ m, kind, onSaved, reload }) {
   const ref = useRef();
   const [busy, setBusy] = useState(false);
   const p = m[`plan${kind}`];
@@ -69,7 +79,8 @@ function Plan({ m, kind, onSaved }) {
     try { const r = await api.post(`/vv/models/${m.id}/plans/${kind}`, fd); toast.success(`${kind.toUpperCase()} plan saved`); onSaved(r.data); } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
   };
   return <div id={`vv-target-plan${kind}`} className="rounded-2xl border border-forest/10 bg-white/50 p-4" data-testid={`vv-plan-${kind}`}>
-    <div className="mb-3 text-sm font-semibold">{kind.toUpperCase()} plan</div>
+    <div className="mb-3 flex items-center text-sm font-semibold">{kind.toUpperCase()} plan
+      {p && <MediaActions m={m} what={`plan${kind}`} name={`the ${kind.toUpperCase()} plan`} reload={reload} edit={() => ref.current.click()} />}</div>
     {p ? <a href={`${API_BASE}/api${p.file}`} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl bg-paper-2" data-testid={`vv-plan-${kind}-open`}>
       {p.asset_id ? <img src={media(p.asset_id, "card")} alt={p.name} className="aspect-[4/3] w-full object-cover" data-testid={`vv-plan-${kind}-thumb`} />
         : <div className="grid aspect-[4/3] place-items-center text-sm font-semibold text-ink/60" data-testid={`vv-plan-${kind}-model`}>3D model · {p.ext?.toUpperCase()}</div>}
@@ -123,10 +134,10 @@ export default function VvModel() {
         <ModelProducts key={`r${m.spaces.map((s) => s.id + s.name).join()}`} mid={m.id} onChange={load} stamp={m.changes?.map((c) => c.id + (c.undone_at || "")).join()} />
         {m.can_edit && <RecentlyDeleted mid={m.id} />}
         {m.can_edit && <ModelPdfs mid={m.id} />}
-        <Walk key={`w${m.walkthrough?.url}`} m={m} onSaved={setM} />
+        <Walk key={`w${m.walkthrough?.url}`} m={m} onSaved={setM} reload={load} />
         <Gallery key={`g${m.gallery_url}`} m={m} onSaved={setM} reload={load} />
         <section className="glass rounded-[24px] p-6" data-testid="vv-model-plans"><h2 className="mb-4 text-base font-semibold md:text-lg">Plans</h2>
-          <div className="grid gap-4 sm:grid-cols-2"><Plan m={m} kind="2d" onSaved={setM} /><Plan m={m} kind="3d" onSaved={setM} /></div></section>
+          <div className="grid gap-4 sm:grid-cols-2"><Plan m={m} kind="2d" onSaved={setM} reload={load} /><Plan m={m} kind="3d" onSaved={setM} reload={load} /></div></section>
       </div>
       <Side m={m} onSaved={setM} reload={load} />
     </div>

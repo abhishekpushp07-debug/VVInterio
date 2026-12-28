@@ -93,3 +93,32 @@ async def _undo_walk(x, user):
 
 
 vv1.UNDO_HOOKS["walk_remove"] = _undo_walk
+
+
+MEDIA = {"gallery": ("gallery_url", "gallery link"), "plan2d": ("plan2d", "2D plan"), "plan3d": ("plan3d", "3D plan")}
+
+
+@router.delete("/models/{mid}/media/{what}", summary="EDIT1: remove a model's gallery link / 2D / 3D plan (the stored file is kept; Undo from History for 30 days)")
+async def remove_media(mid: str, what: str, user=Depends(editor)):
+    if what not in MEDIA:
+        raise AppError(404, "Unknown item")
+    field, label = MEDIA[what]
+    m = await db.models.find_one({"id": mid}, {"_id": 0})
+    if not m or not m.get(field):
+        raise AppError(404, f"There is no {label} to delete")
+    await db.models.update_one({"id": mid}, {"$set": {field: None, "updated_at": now_iso(), "updated_by": user["name"]}})
+    cid = uid()
+    await vv1.log(m["site_id"], "media_remove", f"{m['name']}: {label} deleted", user, m.get("tower_id"), id=cid, model_id=mid, field=field, prev=m[field],
+                  undo_until=(datetime.now(timezone.utc) + timedelta(days=vv1.UNDO_DAYS)).isoformat())
+    return {"removed": True, "undo_id": cid}
+
+
+async def _undo_media(x, user):
+    m = await db.models.find_one({"id": x["model_id"]}, {"_id": 0, x["field"]: 1})
+    if m and m.get(x["field"]):
+        raise AppError(409, "A new one was added since — delete it first to bring the old one back")
+    await db.models.update_one({"id": x["model_id"]}, {"$set": {x["field"]: x["prev"]}})
+    return {"message": "Restored"}
+
+
+vv1.UNDO_HOOKS["media_remove"] = _undo_media
