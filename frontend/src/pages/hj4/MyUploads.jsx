@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Pencil, RotateCcw, Search, Undo2 } from "lucide-react";
+import { ItemActions } from "../../components/edit1/ItemActions";
 import { api, BASE, errWithRef } from "../../lib/api";
 import { CategorySelect, TagChips, emptyTags } from "./chips";
 
@@ -43,7 +44,10 @@ export function MyUploads({ cats, vocab, bump }) {
         <img src={`${BASE}${it.card}`} alt={it.jewel_title || it.title} className="aspect-square w-full rounded-xl bg-ink/5 object-cover" loading="lazy" />
         <div className="px-1 text-xs"><b className="line-clamp-1 text-ink">{it.jewel_title || it.title}</b>
           <span className="text-ink/55">{name(it.category)} · {it.undone ? "undone" : it.status === "approved" ? "approved" : it.status}</span></div>
-        {!it.undone && <button type="button" onClick={() => setEdit(edit === it.id ? null : it.id)} className="flex min-h-[36px] items-center gap-1 px-1 text-xs font-semibold text-ink/60" data-testid={`hj4-upload-${it.id}-edit`}><Pencil className="h-3.5 w-3.5" />Edit</button>}
+        {!it.undone && <ItemActions canEdit name={it.jewel_title || it.title || "this jewel"} testid={`hj4-upload-${it.id}`} usage={`/vv/usage/jewel/${it.id}`}
+          btnClass="flex min-h-[36px] items-center gap-1 px-1 text-xs font-semibold text-ink/60" onEdit={() => setEdit(edit === it.id ? null : it.id)}
+          onDelete={() => api.post(`/hj4/items/${it.id}/delete`).then((r) => { load(); return r; })} onUndo={() => api.post(`/hj4/items/${it.id}/restore`).then(load)} />}
+        {it.undone?.one && <button type="button" onClick={() => api.post(`/hj4/items/${it.id}/restore`).then(() => { toast.success("Restored"); load(); }, (e) => toast.error(errWithRef(e, "Couldn't restore")))} className="flex min-h-[36px] items-center gap-1 px-1 text-xs font-semibold text-ink/60" data-testid={`hj4-upload-${it.id}-restore`}><RotateCcw className="h-3.5 w-3.5" />Restore</button>}
         {edit === it.id && <Editor it={it} cats={cats} vocab={vocab} onDone={() => { setEdit(null); load(); }} />}
       </div>)}
     </div>

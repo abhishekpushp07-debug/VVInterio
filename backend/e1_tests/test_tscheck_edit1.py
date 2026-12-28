@@ -90,3 +90,34 @@ def test_walkthrough_and_gallery_links_delete_and_undo(o):
     # tidy: back to the fixture's state (no links)
     assert o.delete(f"/vv/models/{MID}/walkthrough").status_code == 200 and o.delete(f"/vv/models/{MID}/media/gallery").status_code == 200
     db.tour_links.delete_many({"target_id": f"removed:{MID}"})
+
+
+def test_jewel_upload_delete_and_restore(o):
+    import io
+    import random
+    import uuid
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (900, 900), tuple(random.randint(40, 220) for _ in range(3))).save(buf, "JPEG")
+    cat = db.hj_categories.find_one({"excluded": None})["key"]
+    r = o.post("/hj4/pictures", data={"category": cat, "batch": f"edit1-{uuid.uuid4().hex[:6]}", "title": "EDIT1 test jewel"},
+               files={"file": ("edit1.jpg", buf.getvalue(), "image/jpeg")})
+    assert r.status_code == 200, r.text
+    j = db.hj_items.find_one({"source": "upload", "batch": r.json().get("batch") or {"$regex": "^edit1-"}}, sort=[("uploaded_at", -1)])
+    st = j["status"]
+    assert "lines" in o.get(f"/vv/usage/jewel/{j['id']}").json()
+    assert client_for("consultant@vvinterio.test").post(f"/hj4/items/{j['id']}/delete").status_code == 403
+    assert o.post(f"/hj4/items/{j['id']}/delete").json()["deleted"] == 1
+    x = db.hj_items.find_one({"id": j["id"]})
+    assert x["status"] == "rejected" and x["undone"]["one"]
+    assert j["id"] not in {i["id"] for i in o.get("/hj4/uploads").json()["items"] if not i.get("undone")}
+    assert o.post(f"/hj4/items/{j['id']}/restore").json()["restored"] == 1
+    assert db.hj_items.find_one({"id": j["id"]})["status"] == st
+    db.hj_items.delete_one({"id": j["id"]})  # test-made jewel
+
+
+def test_document_delete_still_has_undo(o):
+    import inspect
+    src = open("/app/frontend/src/components/cus/ProfileSections.jsx").read()
+    assert "doc-delete-${x.id}" in src and "/cus/docs/${x.id}/restore" in src and "ItemActions" in src
+    assert inspect  # the doc endpoints themselves are covered by the CUS document tests

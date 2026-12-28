@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, Eye, FileText, Home as HomeIcon, Plus, Ruler, Star, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
+import { ItemActions } from "../edit1/ItemActions";
 import { api, errMsg, media } from "../../lib/api";
 import { PrimaryButton, QuietButton } from "../glass";
 import { StatusPill } from "../kit";
@@ -156,7 +157,6 @@ export function Documents({ fid }) {
     setBusy(false); load();
   };
   const patch = async (x, body) => { try { await api.patch(`/cus/docs/${x.id}`, body); load(); } catch (e) { toast.error(errMsg(e)); } };
-  const del = async (x) => { try { const r = await api.post(`/cus/docs/${x.id}/delete`); load(); toast.success(r.data.message, { duration: 10000, action: { label: "Undo", onClick: async () => { await api.post(`/cus/docs/${x.id}/restore`); load(); } } }); } catch (e) { toast.error(errMsg(e)); } };
   const rename = (x) => { const n = window.prompt("Rename document", x.name); if (n && n.trim() && n !== x.name) patch(x, { name: n.trim() }); };
   return <div className="space-y-3">
     <div className={`${card} flex flex-wrap items-center gap-3`} data-testid="docs-upload">
@@ -171,7 +171,8 @@ export function Documents({ fid }) {
         <QuietButton onClick={() => openBlob(`/cus/docs/${x.id}/file`, x.name, false)} className="min-h-[44px]" data-testid={`doc-view-${x.id}`}><Eye className="h-4 w-4" />View</QuietButton>
         <QuietButton onClick={() => openBlob(`/cus/docs/${x.id}/file?download=true`, x.name, true)} className="min-h-[44px]" data-testid={`doc-download-${x.id}`}><Download className="h-4 w-4" /></QuietButton>
         <QuietButton onClick={() => rename(x)} className="min-h-[44px]" data-testid={`doc-rename-${x.id}`}>Rename</QuietButton>
-        <QuietButton onClick={() => del(x)} className="min-h-[44px]" data-testid={`doc-delete-${x.id}`}><Trash2 className="h-4 w-4" /></QuietButton></div>)}</div>; })}
+        <ItemActions canEdit name={x.name} testid={`doc-${x.id}`} deleteTestid={`doc-delete-${x.id}`} btnClass="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/10 bg-white/70 px-3 text-ink/75 transition-colors hover:bg-white"
+          onDelete={async () => { const r = await api.post(`/cus/docs/${x.id}/delete`); load(); return r; }} onUndo={() => api.post(`/cus/docs/${x.id}/restore`).then(load)} /></div>)}</div>; })}
     {!d.docs.length && <p className="text-sm text-ink/55" data-testid="docs-empty">No documents yet.</p>}
   </div>;
 }

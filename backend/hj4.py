@@ -477,3 +477,40 @@ async def restore(bid: str, user=Depends(writer)):
     await hj2._audit([r["id"] for r in full], "upload_restore", user, {"batch": bid})
     hj3._CACHE["at"] = 0
     return {"restored": len(full), "message": f"Restored {len(full)} {'jewel' if len(full) == 1 else 'jewels'}"}
+
+
+async def _mine(iid, user):
+    x = await db.hj_items.find_one({"id": iid, "source": "upload"}, {"_id": 0, "id": 1, "status": 1, "undone": 1, "uploaded_by": 1})
+    if not x:
+        raise AppError(404, "That upload isn't here any more")
+    if user["role"] != "Owner" and x.get("uploaded_by") != user["name"]:
+        raise AppError(403, "Only the Owner or the person who uploaded can change this upload")
+    return x
+
+
+@router.post("/items/{iid}/delete", summary="EDIT1: delete one uploaded jewel — the same soft 'undone' as Undo this upload (hidden from Studio lists + meetings; "
+             "file kept; Restore any time; hearts and confirmed versions keep their frozen copy)")
+async def delete_one(iid: str, user=Depends(writer)):
+    import hj3
+    x = await _mine(iid, user)
+    if x.get("undone"):
+        return {"deleted": 0, "message": "Already deleted"}
+    await db.hj_items.update_one({"id": iid}, {"$set": {"status": "rejected", "reason_label": "undone", "undone": {"was": x["status"], "by": user["name"], "at": now_iso(), "one": True}}})
+    await hj2._audit([iid], "upload_delete", user, {})
+    hj3._CACHE["at"] = 0
+    return {"deleted": 1, "message": "Jewel deleted"}
+
+
+@router.post("/items/{iid}/restore", summary="EDIT1: restore one deleted jewel to the status it had")
+async def restore_one(iid: str, user=Depends(writer)):
+    import hj3
+    x = await _mine(iid, user)
+    if not x.get("undone"):
+        return {"restored": 0, "message": "Nothing to restore"}
+    was = x["undone"]["was"]
+    if was == "approved" and user["role"] != "Owner":
+        was = "ready"
+    await db.hj_items.update_one({"id": iid}, {"$set": {"status": was}, "$unset": {"undone": "", "reason_label": ""}})
+    await hj2._audit([iid], "upload_restore", user, {})
+    hj3._CACHE["at"] = 0
+    return {"restored": 1, "message": "Restored"}
