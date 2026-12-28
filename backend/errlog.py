@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api/errlog", tags=["CONF3 Error log"])
 OWNER = owner_only("The Error log is for the Owner only")
 CTX = contextvars.ContextVar("errlog_ctx", default=None)  # {"request": Request, "role": str} — set per request by the middleware / current_user
 KEEP_DAYS = 30
-REF = re.compile(r"\bref=([A-Za-z0-9][A-Za-z0-9-]{5,23})")
+REF = re.compile(r"\b[Rr]ef(?:=|:\s?|\s)([A-Z0-9][A-Za-z0-9-]{5,23})\b")  # "ref=X", "Ref X", "Ref: X"
 MASK = [(re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "<email>"), (re.compile(r"(?<![\w.])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?![\w.])"), "<phone>")]
 _sync = None
 

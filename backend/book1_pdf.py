@@ -12,10 +12,11 @@ from reportlab.pdfgen import canvas
 
 from storage import get_object
 
-FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
-for name, path in (("BkSerif", "/usr/share/fonts/truetype/freefont/FreeSerif.ttf"), ("BkSerifIt", "/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf"),
-                   ("BkSans", os.path.join(FONTS, "DejaVuSans.ttf")), ("BkSansB", os.path.join(FONTS, "DejaVuSans-Bold.ttf"))):
-    pdfmetrics.registerFont(TTFont(name, path))
+import bookfonts  # noqa: E402 — PDFX: bundled fonts (backend/fonts) with built-in fallbacks; no system font paths
+FONTS = bookfonts.DIR
+for name, file, kind in (("BkSerif", "FreeSerif.ttf", "serif"), ("BkSerifIt", "FreeSerifItalic.ttf", "serif"), ("BkSans", "DejaVuSans.ttf", "sans"),
+                         ("BkSansB", "DejaVuSans-Bold.ttf", "sansb")):
+    bookfonts.register(name, file, kind)
 W, H = landscape(A4)
 M = 48
 PAPER, INK, MUTED, LINE, CARD = (0.969, 0.953, 0.925), (0.12, 0.10, 0.08), (0.48, 0.44, 0.40), (0.79, 0.73, 0.65), (0.93, 0.91, 0.87)

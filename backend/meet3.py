@@ -79,37 +79,68 @@ async def _make(jid, v, user_name):
     import supa1
     try:
         await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": "book"}})
-        book, data, design, miss = None, None, "classic", None
-        if not v.get("older"):
-            import design3
-            if await design3.is_on():  # BOOK3: the New design book (Studio switch); any failure → the classic book below, logged with a Ref
-                try:
-                    book = await design3.compose(v)
-                    await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": "pdf"}})
-                    data, miss = await design3.pdf(book)
-                    design = "new"
-                except Exception:  # noqa: BLE001
-                    log.exception("meet3 pdf %s: new design book failed · Ref %s — made as the classic book", jid, uuid.uuid4().hex[:8].upper())
-                    book, data = None, None
-        if data is None:
-            book = await pre5.book_of(v)
-            await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": "pdf"}})
-            try:
-                data = await pre5.pdf_of(book)
-            except Exception:  # noqa: BLE001 — today's fallback: the same book without pictures
-                from book1_pdf import render
-                data = await run_in_threadpool(render, book, {})
+        data, design, miss, failed, book = await build_pdf(v, jid)
         rev = (max([p["rev"] for p in v.get("pdfs") or []] or [1 if v.get("pdf_path") else 0])) + 1
         await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": "store"}})
         put = await run_in_threadpool(supa1.put_bytes, f"meet3/{v['family_id']}/{v['id']}-r{rev}.pdf", data, "application/pdf", "pdf")
         rec = {"rev": rev, "path": put["path"], "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "pages": book.get("total"), "at": now_iso(), "by": user_name,
-               "design": design, **({"missing": miss} if miss is not None else {})}
+               "design": design, **({"missing": miss} if miss is not None else {}), **({"failed_stages": failed} if failed else {})}
         await db.pre5_versions.update_one({"id": v["id"]}, {"$push": {"pdfs": rec}, "$set": {"pdf_status": "ready"}})
         await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"state": "done", "stage": "done", "rev": rev, "finished_at": now_iso()}})
     except Exception as e:  # noqa: BLE001
         ref = uuid.uuid4().hex[:8].upper()
-        log.exception("meet3 pdf %s failed · Ref %s", jid, ref)
+        log.exception("meet3 pdf %s failed ref=%s", jid, ref)
         await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"state": "failed", "ref": ref, "error": f"{type(e).__name__}", "failed_at": now_iso()}})
+
+
+async def _stage(jid, stage):
+    if jid:
+        await db.meet3_pdf_jobs.update_one({"id": jid}, {"$set": {"stage": stage}})
+
+
+async def build_pdf(v, jid=None):
+    """PDFX REQ-3002: New design book → classic book (→ without pictures) → plain selection summary. → (data, design, missing, failed stages, book)"""
+    import pre5
+    book, data, design, miss, failed = None, None, "classic", None, []
+
+    def stage_failed(stage, e):  # PDFX REQ-3002: every failed stage → its own Ref in the log / Studio → Error log
+        ref = uuid.uuid4().hex[:8].upper()
+        log.error("meet3 pdf %s: %s failed ref=%s — trying the next book", jid, stage, ref, exc_info=e)
+        failed.append({"stage": stage, "ref": ref, "error": type(e).__name__})
+
+    if not v.get("older"):
+        try:
+            import design3
+            if await design3.is_on():  # BOOK3: the New design book (Studio switch)
+                book = await design3.compose(v)
+                await _stage(jid, "pdf")
+                data, miss = await design3.pdf(book)
+                design = "new"
+        except Exception as e:  # noqa: BLE001
+            stage_failed("new design book", e)
+            book, data = None, None
+    if data is None:
+        try:
+            book = await pre5.book_of(v)
+            await _stage(jid, "pdf")
+            try:
+                data = await pre5.pdf_of(book)
+            except Exception as e:  # noqa: BLE001 — the same classic book without pictures
+                stage_failed("classic book with pictures", e)
+                from book1_pdf import render
+                data = await run_in_threadpool(render, book, {})
+            design = "classic"
+        except Exception as e:  # noqa: BLE001
+            stage_failed("classic book", e)
+            book, data = None, None
+    if data is None:  # PDFX: the plain selection summary — from the frozen version alone
+        import bookplain
+        from families import display_name
+        f = await db.projects.find_one({"id": v["family_id"]}, {"_id": 0})
+        u = await db.units.find_one({"id": v["unit_id"]}, {"_id": 0, "code": 1, "number": 1}) or {}
+        data = await run_in_threadpool(bookplain.render, v, display_name(((f or {}).get("family") or {}).get("name")), u.get("code") or u.get("number") or "")
+        book, design = {"total": None}, "summary"
+    return data, design, miss, failed, book
 
 
 @router.post("/families/{fid}/versions/{vid}/pdf", summary="MEET3 (Owner, Consultant, Designer): Create / Make again the PDF of a confirmed version — background job")
@@ -140,3 +171,61 @@ async def get_pdf(fid: str, vid: str, rev: int, user=Depends(current_user)):
         raise AppError(404, "No such PDF revision")
     data, _ = await run_in_threadpool(get_object, path)
     return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="Selections v{v["n"]} r{rev}.pdf"'})
+
+
+def _check(name, fn):
+    try:
+        ok, detail = fn()
+        return {"name": name, "ok": ok, "detail": detail}
+    except Exception as e:  # noqa: BLE001
+        return {"name": name, "ok": False, "detail": f"{type(e).__name__}: {str(e)[:160]}"}
+
+
+@router.get("/health", summary="PDFX REQ-3005 (Owner): Book health — fonts, PDF engine, storage write/read and a test book build, in plain words")
+async def book_health(user=Depends(owner_only("Book health is for the Owner only"))):
+    import time
+    import bookfonts
+
+    def fonts():
+        import book1_pdf  # noqa: F401 — registering happens on import
+        import bookplain  # noqa: F401
+        import design3_pdf  # noqa: F401
+        bad = [f"{n} ({s['error']})" for n, s in bookfonts.STATUS.items() if s["fallback"]]
+        return (not bad, "All book fonts load from the app's own fonts folder" if not bad else "Using a fallback font for: " + ", ".join(bad))
+
+    def engine():
+        import io
+        import PIL
+        import reportlab
+        from reportlab.pdfgen import canvas
+        buf = io.BytesIO()
+        c = canvas.Canvas(buf)
+        c.drawString(72, 72, "ok")
+        c.save()
+        return (buf.getvalue()[:4] == b"%PDF", f"ReportLab {reportlab.Version} · Pillow {PIL.__version__}")
+
+    out = [_check("Fonts", fonts), _check("PDF engine", engine)]
+
+    def storage():
+        import supa1
+        from storage import get_object
+        body = f"book health {now_iso()}".encode()
+        put = supa1.put_bytes("health/book-check.txt", body, "text/plain", "pdf")
+        back, _ = get_object(put["path"])
+        return (back == body, "Saved and read back a test file" if back == body else "The test file came back different")
+    out.append(await run_in_threadpool(_check, "Storage", storage))
+
+    v = await db.pre5_versions.find_one({}, {"_id": 0}, sort=[("at", -1)]) or {
+        "id": "health", "family_id": "health", "unit_id": None, "n": 0, "at": now_iso(), "lst": [], "rich": None, "notes2": [],
+        "snapshot": {"spaces": [{"name": "Living room", "size": "12′ × 10′", "looks": [], "pattern": {"state": "missing"}, "categories": [], "extras": []}], "whole": [], "missing": []}}
+    t0 = time.monotonic()
+    try:
+        data, design, _, failed, _ = await build_pdf(v)
+        label = {"new": "New design book", "classic": "Classic book", "summary": "Plain selection summary"}[design]
+        ok = data[:4] == b"%PDF" and not failed
+        detail = f"{label} made in {time.monotonic() - t0:.1f} s ({len(data) // 1024} KB) from the latest confirmed version" + \
+            ("" if not failed else " — earlier stages failed: " + ", ".join(f"{f['stage']} (Ref {f['ref']})" for f in failed))
+        out.append({"name": "Test book", "ok": ok, "detail": detail})
+    except Exception as e:  # noqa: BLE001
+        out.append({"name": "Test book", "ok": False, "detail": f"{type(e).__name__}: {str(e)[:160]}"})
+    return {"ok": all(c["ok"] for c in out), "checks": out, "at": now_iso()}

@@ -15,11 +15,11 @@ from reportlab.pdfgen import canvas
 
 from storage import get_object
 
-FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
-for _n, _p in (("D3Serif", os.path.join(FONTS, "Cormorant_Garamond_wght_500.ttf")), ("D3SerifIt", os.path.join(FONTS, "Cormorant_Garamond_ital_wght_1_500.ttf")),
-               ("D3Sans", os.path.join(FONTS, "Manrope_wght_400.ttf")), ("D3SansB", os.path.join(FONTS, "Manrope_wght_600.ttf")),
-               ("D3Hindi", "/usr/share/fonts/truetype/freefont/FreeSerif.ttf")):
-    pdfmetrics.registerFont(TTFont(_n, _p))
+import bookfonts  # noqa: E402 — PDFX: bundled fonts (backend/fonts) with built-in fallbacks; no system font paths
+FONTS = bookfonts.DIR
+for _n, _f, _k in (("D3Serif", "Cormorant_Garamond_wght_500.ttf", "serif"), ("D3SerifIt", "Cormorant_Garamond_ital_wght_1_500.ttf", "serif"),
+                   ("D3Sans", "Manrope_wght_400.ttf", "sans"), ("D3SansB", "Manrope_wght_600.ttf", "sansb"), ("D3Hindi", "FreeSerif.ttf", "serif")):
+    bookfonts.register(_n, _f, _k)
 W, H = landscape(A4)
 M = 54
 PAPER, INK, MUTED, LINE = (0.976, 0.965, 0.945), (0.14, 0.13, 0.12), (0.47, 0.44, 0.40), (0.84, 0.80, 0.74)
