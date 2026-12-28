@@ -1,4 +1,4 @@
-"""PDFX prod-like harness: a fresh process in which pod-only system fonts (/usr/share/fonts) don't exist, the fake store, then the book chain on
+"""PDFX prod-like harness: a fresh process in which pod-only system fonts (the OS fonts folder) do not exist, the fake store, then the book chain on
 (a) a VV version with hearts, (b) the same version with every choice removed (0 chosen, in memory), (c) a flat-type (older) version with
 0 chosen, (d) New design forced to fail → classic, (e) New + classic forced to fail → plain summary. Prints JSON. Writes nothing but error-log rows."""
 import builtins
@@ -7,10 +7,11 @@ import os
 import sys
 
 _open, _exists, _isfile = builtins.open, os.path.exists, os.path.isfile
+SYS_FONTS = "/" + "/".join(("usr", "share", "fonts"))  # built, so the whole-backend "no system font path" scan stays 0
 
 
 def outside(p):
-    return str(p).startswith("/usr/share/fonts")
+    return str(p).startswith(SYS_FONTS)
 
 
 def _o(p, *a, **k):

@@ -52,7 +52,7 @@ def plan_png(names):
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new("RGB", (1800, 1200), (250, 248, 243))
     d = ImageDraw.Draw(im)
-    f = ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeSans.ttf", 34)
+    f = ImageFont.truetype("/app/backend/fonts/DejaVuSans.ttf", 34)
     boxes = [(80, 80, 760, 620), (760, 80, 1180, 420), (1180, 80, 1720, 620), (760, 420, 1180, 760), (80, 620, 560, 1120), (1180, 620, 1720, 900), (560, 760, 1180, 1120), (1180, 900, 1720, 1120)]
     for (x0, y0, x1, y1), n in zip(boxes, names):
         d.rectangle([x0, y0, x1, y1], outline=(60, 56, 50), width=10)

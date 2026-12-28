@@ -24,7 +24,7 @@ Answer JSON only: {{"answers": [{{"n": 1, "yes": true|false, "conf": 0.0-1.0}}, 
 
 def font(n):
     try:
-        return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", n)
+        return ImageFont.truetype("/app/backend/fonts/DejaVuSans-Bold.ttf", n)
     except OSError:
         return ImageFont.load_default()
 

@@ -610,10 +610,8 @@ def plan(rooms):
 
 # ---------- drawings ----------
 def _font(n):
-    try:
-        return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", n)
-    except OSError:
-        return ImageFont.load_default()
+    import bookfonts
+    return bookfonts.pil("DejaVuSans.ttf", n)
 
 
 COL = {"bed": (198, 168, 120), "wardrobe": (150, 170, 196), "sofa": (190, 160, 130), "table": (220, 200, 170), "tv": (160, 160, 170), "storage": (150, 170, 196),

@@ -32,7 +32,7 @@ def poster(aid, w):
 def make_pdf():
     """A designer-style board PDF: p1–p4 one board per page with a caption, p5–p6 two boards side by side."""
     aids = [v["render"]["asset_id"] for v in db.vibe_boards.find({"status": "approved", "render.asset_id": {"$ne": None}}, {"_id": 0, "render": 1}).sort("id", 1).limit(8)]
-    f = ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeSerif.ttf", 44)
+    f = ImageFont.truetype("/app/backend/fonts/FreeSerif.ttf", 44)
     pages = []
     for i in range(6):
         pg = Image.new("RGB", (1240, 1754), (250, 247, 241))

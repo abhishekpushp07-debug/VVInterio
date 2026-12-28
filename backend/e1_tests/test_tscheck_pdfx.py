@@ -1,6 +1,7 @@
 """PDFX (REQ-3000..3006): the book build is self-contained (bundled fonts, no system font paths), the New → classic → plain-summary chain always
 gives a PDF (0 chosen too), each failed stage has a Ref in the Error log, Book health is Owner-only, Create PDF works end to end and keeps
 older copies. 0 paid AI. Uses the CONF3 fixture (memory/product/conf3/fixture.json)."""
+import glob
 import json
 import os
 import re
@@ -30,9 +31,12 @@ def prod():
     assert db.ai_calls.count_documents({"mock": {"$ne": True}}) == a0
 
 
-def test_no_system_font_paths_in_the_book_path():
+def test_no_system_font_paths_anywhere_in_the_backend():
+    sysdir = "/" + "/".join(("usr", "share"))
+    hits = [p for p in glob.glob("/app/backend/**/*.py", recursive=True) if sysdir in open(p, encoding="utf-8", errors="replace").read()]
+    assert hits == []
     for f in BOOK:
-        assert "/usr/share" not in open(f"/app/backend/{f}").read(), f
+        assert os.path.exists(f"/app/backend/{f}")
     for f in ("FreeSerif.ttf", "FreeSerifItalic.ttf", "DejaVuSans.ttf", "Manrope_wght_400.ttf", "Cormorant_Garamond_wght_500.ttf"):
         assert subprocess.run(["git", "ls-files", "--error-unmatch", f"backend/fonts/{f}"], cwd="/app", capture_output=True).returncode == 0, f
 

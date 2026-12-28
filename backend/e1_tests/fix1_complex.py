@@ -9,7 +9,7 @@ import pymupdf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 A4 = (595, 842)
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONT = "/app/backend/fonts/DejaVuSans.ttf"
 KINDS = ["Lamp", "Vase", "Chair", "Stool", "Mirror", "Planter", "Rug", "Clock", "Side table", "Pendant", "Bench", "Cushion"]
 
 

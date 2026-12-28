@@ -27,7 +27,7 @@ export function ViewerProvider({ children }) {
   const mirror = useRef(null);
   const back = useRef(null);
   const seen = useRef(false);
-  const open = useCallback((items, index = 0, opts = {}) => { if (items?.length) { seen.current = true; back.current = document.activeElement; setSt({ items, i: index, opts }); } }, []);
+  const open = useCallback((items, index = 0, opts = {}) => { if (items?.length) { seen.current = true; back.current = document.activeElement; setSt({ items: items.map((x) => (x.src || !x.asset_id ? x : { ...x, src: imgUrl(x.asset_id) })), i: index, opts }); } }, []);  // an item may come as an asset id only (Home ♥ boards)
   const close = useCallback(() => setSt(null), []);
   const setI = useCallback((f) => setSt((s) => ({ ...s, i: typeof f === "function" ? f(s.i) : f })), []);
   const cur = st ? st.items[st.i] : null;

@@ -50,8 +50,8 @@ def sheet(data, out, title):
     s = Image.new("RGB", (W, H), (236, 232, 224))
     dr = ImageDraw.Draw(s)
     try:
-        f1 = ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeSerif.ttf", 30)
-        f2 = ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeSans.ttf", 14)
+        f1 = ImageFont.truetype("/app/backend/fonts/FreeSerif.ttf", 30)
+        f2 = ImageFont.truetype("/app/backend/fonts/DejaVuSans.ttf", 14)
     except Exception:  # noqa: BLE001
         f1 = f2 = ImageFont.load_default()
     dr.text((gap, 18), title, fill=(30, 26, 22), font=f1)

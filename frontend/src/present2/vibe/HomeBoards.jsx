@@ -36,8 +36,8 @@ function Detail({ s, b, onMove, onClose }) {
   const viewer = useViewer();
   useBackLevel(true, onClose);
   const i = s.boards.findIndex((x) => x.id === b.id);
-  useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowRight" && i < s.boards.length - 1) onMove(s.boards[i + 1]); if (e.key === "ArrowLeft" && i > 0) onMove(s.boards[i - 1]); };
-    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [i, s, onMove, onClose]);
+  useEffect(() => { const k = (e) => { if (document.querySelector("[data-testid=viewer-stage]")) return;  /* the full-screen viewer has the keys (Esc closes only it) */ if (e.key === "Escape") onClose(); if (e.key === "ArrowRight" && i < s.boards.length - 1) onMove(s.boards[i + 1]); if (e.key === "ArrowLeft" && i > 0) onMove(s.boards[i - 1]); };
+    window.addEventListener("keydown", k, true); return () => window.removeEventListener("keydown", k, true); }, [i, s, onMove, onClose]);  // capture: runs before the viewer's Esc closes it
   const zoom = () => viewer.open(s.boards.map((x) => ({ asset_id: x.asset_id, caption: x.title || s.name })), i);
   return <div className="fixed inset-x-0 bottom-0 z-[15] overflow-y-auto rounded-t-[28px] bg-paper shadow-[0_-20px_40px_-30px_rgba(31,42,55,0.4)]" style={{ top }} role="dialog" aria-modal="true" aria-label={b.title || s.name} data-testid="hb-detail">
     <header className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-paper/90 px-4 py-3 backdrop-blur-xl sm:px-8">

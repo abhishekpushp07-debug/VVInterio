@@ -4,6 +4,7 @@ import io
 import os
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+import bookfonts  # noqa: E402 — PDFX: bundled fonts
 
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 W, M, GAP = 1400, 88, 20
@@ -17,14 +18,14 @@ def font(name, size):
 SERIF, ITAL, SANS, SANSB = "Cormorant_Garamond_wght_500.ttf", "Cormorant_Garamond_ital_wght_1_500.ttf", "Manrope_wght_400.ttf", "Manrope_wght_600.ttf"
 
 
-CJK = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"  # glyphs Manrope/Cormorant lack (e.g. a Chinese photographer name in a credit)
+CJK = bookfonts.CJK  # PDFX: bundled only (backend/fonts/wqy-zenhei.ttc if added); glyphs Manrope/Cormorant lack (e.g. a Chinese photographer name in a credit)
 
 
 def runs(text, f):
     """Split text into (segment, font) runs; characters beyond Latin Extended use the CJK fallback when it exists."""
     out = []
     for ch in text:
-        ff = ImageFont.truetype(CJK, f.size) if ord(ch) > 0x24F and os.path.exists(CJK) else f
+        ff = ImageFont.truetype(CJK, f.size) if ord(ch) > 0x24F and CJK else f
         if out and out[-1][1].path == ff.path:
             out[-1][0] += ch
         else:

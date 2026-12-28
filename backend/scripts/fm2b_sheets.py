@@ -12,8 +12,8 @@ E = dotenv_values("/app/backend/.env")
 db = MongoClient(E["MONGO_URL"])[E["DB_NAME"]]
 BASE = dotenv_values("/app/frontend/.env")["REACT_APP_BACKEND_URL"]
 H = {"Authorization": "Bearer " + requests.post(f"{BASE}/api/auth/login", json={"email": "designer@vvinterio.test", "password": E["SEED_STAFF_PASSWORD"]}).json()["token"]}
-F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
-FB = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 13)
+F = ImageFont.truetype("/app/backend/fonts/DejaVuSans.ttf", 13)
+FB = ImageFont.truetype("/app/backend/fonts/DejaVuSans-Bold.ttf", 13)
 OUT = "/app/test_reports/fm2b_review"
 LV = {"minimal": "Minimal", "modern": "Modern", "royal": "Luxe"}
 

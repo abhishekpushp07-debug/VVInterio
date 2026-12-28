@@ -17,6 +17,7 @@ from PIL import Image
 
 import taxonomy as tx
 from core import db, now_iso
+import bookfonts  # noqa: E402 — PDFX: bundled fonts
 
 CAP_INR, WARN_INR = 1000.0, 800.0
 KINDS_AI = ["lib1_tag", "lib1_board", "vb1_lookalike"]  # VB1 look-alike verify counts toward the same ₹1,000 cap
@@ -251,7 +252,7 @@ def marks(data):
     im = Image.open(io.BytesIO(data)).convert("RGB")
     tiles = tiles_of(im) or [(0, 0, im.width, im.height)]
     d = ImageDraw.Draw(im)
-    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", max(14, im.width // 45))
+    f = bookfonts.pil("DejaVuSans-Bold.ttf", max(14, im.width // 45))
     for i, (x0, y0, x1, y1) in enumerate(tiles):
         d.rectangle([x0, y0, x1, y1], outline=(230, 30, 30), width=max(2, im.width // 600))
         d.rectangle([x0, y0, x0 + 4 * f.size, y0 + int(1.3 * f.size)], fill=(230, 30, 30))

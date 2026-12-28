@@ -12,8 +12,8 @@ API = dotenv_values("/app/frontend/.env")["REACT_APP_BACKEND_URL"] + "/api"
 H = {"Authorization": "Bearer " + requests.post(f"{API}/auth/login", json={"email": "designer@vvinterio.test", "password": E["SEED_STAFF_PASSWORD"]}).json()["token"]}
 rows, out = json.load(open(sys.argv[1])), sys.argv[2]
 COLS, W, PH, TH = 5, 360, 240, 92
-F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
-FB = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 13)
+F = ImageFont.truetype("/app/backend/fonts/DejaVuSans.ttf", 13)
+FB = ImageFont.truetype("/app/backend/fonts/DejaVuSans-Bold.ttf", 13)
 asset = {}
 for r in rows:
     lib = requests.get(f"{API}/fm2/library", headers=H, params={"room": r["card"]["room"], "level": r["card"]["level"], "size": r["card"]["size"], "page": 0}).json()

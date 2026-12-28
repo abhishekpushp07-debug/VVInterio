@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 D = "/app/memory/product/hj4/files"
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT = "/app/backend/fonts/DejaVuSans-Bold.ttf"
 
 
 def pic(seed, w, h):

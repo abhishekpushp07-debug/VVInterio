@@ -26,3 +26,15 @@ def register(name, file, kind="sans"):
     pdfmetrics.registerFont(pdfmetrics.Font(name, FALLBACK[kind][1], "WinAnsiEncoding"))  # the same name on a built-in face
     STATUS[name] = {"file": None, "fallback": True, "error": err, "face": name}
     return name
+
+
+def pil(file, size):
+    """PIL font from backend/fonts (DejaVuSans*.ttf / FreeSerif*.ttf…); Pillow's built-in font when it can't be loaded — a picture never fails on a font."""
+    from PIL import ImageFont
+    try:
+        return ImageFont.truetype(os.path.join(DIR, file), size)
+    except OSError:
+        return ImageFont.load_default(size)
+
+
+CJK = next((p for p in (os.path.join(DIR, "wqy-zenhei.ttc"),) if os.path.exists(p)), None)  # optional: drop a CJK font here to draw such names

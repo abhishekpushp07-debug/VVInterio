@@ -21,7 +21,7 @@ W, H, C, LBL = 420, 340, 6, 46
 
 def font(n, bold=True):
     try:
-        return ImageFont.truetype(f"/usr/share/fonts/truetype/dejavu/DejaVuSans{'-Bold' if bold else ''}.ttf", n)
+        return ImageFont.truetype(f"/app/backend/fonts/DejaVuSans{'-Bold' if bold else ''}.ttf", n)
     except OSError:
         return ImageFont.load_default()
 

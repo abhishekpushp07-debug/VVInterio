@@ -226,7 +226,7 @@ def sheets(cat, rnd):
     os.makedirs(OUT, exist_ok=True)
     rows = queue(cat)[:60]
     F = FC.feats()
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 15) if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else ImageFont.load_default()
+    font = ImageFont.truetype("/app/backend/fonts/DejaVuSans-Bold.ttf", 15) if os.path.exists("/app/backend/fonts/DejaVuSans-Bold.ttf") else ImageFont.load_default()
     idx = []
     for half, part in (("a", rows[:30]), ("b", rows[30:])):
         if not part:

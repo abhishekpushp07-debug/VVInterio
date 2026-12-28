@@ -38,7 +38,7 @@ async def main():
     sheet = Image.new("RGB", (W * C, (H + 26) * ((len(rows) + C - 1) // C)), "white")
     d = ImageDraw.Draw(sheet)
     try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 15)
+        font = ImageFont.truetype("/app/backend/fonts/DejaVuSans-Bold.ttf", 15)
     except OSError:
         font = ImageFont.load_default()
     for n, i in enumerate(rows):

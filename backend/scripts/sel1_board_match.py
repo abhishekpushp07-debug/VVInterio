@@ -40,8 +40,8 @@ async def main():
                 src[m["from"]] += 1
     print(json.dumps({"board_items": n, "matched": len(got), "rate": round(len(got) / max(n, 1), 3), "by_rule": how, "by_source": src}, indent=1))
     sample = random.Random(1).sample(got, min(50, len(got)))
-    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
-    fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16)
+    f = ImageFont.truetype("/app/backend/fonts/DejaVuSans.ttf", 15)
+    fb = ImageFont.truetype("/app/backend/fonts/DejaVuSans-Bold.ttf", 16)
     W, H, cols = 900, 170, 2
     sheet = Image.new("RGB", (W * cols, H * ((len(sample) + cols - 1) // cols)), "white")
     d = ImageDraw.Draw(sheet)

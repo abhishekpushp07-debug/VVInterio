@@ -24,8 +24,8 @@ from storage import get_object  # noqa: E402
 
 OUT = "/app/memory/product/lib1"
 CATS = [k for k in tx.T if k != "other"]
-F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
-FB = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
+F = ImageFont.truetype("/app/backend/fonts/DejaVuSans.ttf", 13)
+FB = ImageFont.truetype("/app/backend/fonts/DejaVuSans-Bold.ttf", 14)
 
 
 def palette(im):

@@ -15,6 +15,7 @@ from starlette.concurrency import run_in_threadpool
 
 import hj1
 from core import db, now_iso
+import bookfonts  # noqa: E402 — PDFX: bundled fonts
 
 CAP5, WARN5, GOAL, PER_CAT, MIN_CAT = 1000.0, 800.0, 2000, 95, 50
 MIN_SHORT5 = 800  # CTO: same as the VB2 gate (was 1,000); earlier rejects stay rejected — never re-checked
@@ -288,7 +289,7 @@ def sheet(rows, path):
     T, C = 240, 8
     im = Image.new("RGB", (C * T, ((len(rows) + C - 1) // C) * (T + 28)), (250, 248, 244))
     d = ImageDraw.Draw(im)
-    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16)
+    f = bookfonts.pil("DejaVuSans-Bold.ttf", 16)
     for i, (n, data, label) in enumerate(rows):
         x, y = (i % C) * T, (i // C) * (T + 28)
         t = Image.open(io.BytesIO(data)).convert("RGB")
@@ -296,7 +297,7 @@ def sheet(rows, path):
         im.paste(t, (x + (T - t.width) // 2, y + 4 + (T - 8 - t.height) // 2))
         d.rectangle([x + 6, y + 6, x + 44, y + 30], fill=(0, 0, 0))
         d.text((x + 10, y + 8), str(n), fill=(255, 255, 255), font=f)
-        d.text((x + 6, y + T), label[:28], fill=(40, 40, 40), font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12))
+        d.text((x + 6, y + T), label[:28], fill=(40, 40, 40), font=bookfonts.pil("DejaVuSans.ttf", 12))
     im.save(path, optimize=True)
 
 
