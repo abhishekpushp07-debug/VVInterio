@@ -7,17 +7,21 @@ import { AddPictures } from "./patterns";
 import { PdfDrop } from "./pdfDrop";
 import { VvButton, VvQuiet, cx } from "./kit";
 import { useItemsChanged } from "./fix1Parts";
+import { ItemActions } from "../../components/edit1/ItemActions";
 
 // IND4: "Upload custom InDesigns" — the flat's spaces, each with its boards "n / 20"; pictures or a PDF (the shared cutter) per space
 const inp = "min-h-[44px] w-full rounded-xl border border-ink/15 bg-white px-3 text-sm";
 const undo = (msg, id, done) => toast.success(msg, { duration: 10000, action: id ? { label: "Undo", onClick: () => api.post(`/vv/changes/${id}/undo`).then(() => { toast.success("Undone"); done(); }).catch((e) => toast.error(errMsg(e))) } : undefined });
 
-function Board({ c, i, n, canEdit, move, open }) {
+function Board({ c, i, n, canEdit, move, open, onDone }) {
   return <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-paper-2" data-testid={`ind4-board-${c.id}`}>
     <img src={media(c.asset_id, "thumb")} alt={c.title || "Board"} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
     {c.title && <span className="absolute bottom-2 left-2 max-w-[70%] truncate rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-ink/75">{c.title}</span>}
-    {c.hidden_units.length > 0 && <span className="absolute left-2 top-2 rounded-full bg-ink/80 px-2 py-0.5 text-[10px] font-semibold text-white">Hidden on {c.hidden_units.length}</span>}
+    {c.hidden_units.length > 0 && <span className="absolute left-2 top-11 rounded-full bg-ink/80 px-2 py-0.5 text-[10px] font-semibold text-white">Hidden on {c.hidden_units.length}</span>}
     <button type="button" onClick={() => open(c)} className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-ink/70 shadow-sm" aria-label="Details" data-testid={`ind4-info-${c.id}`}><Info className="h-4 w-4" /></button>
+    <ItemActions compact name={c.title || "this board"} canEdit={canEdit} className="absolute left-2 top-2" testid={`ind4-card-${c.id}`} usage={`/vv/usage/board/${c.id}`}
+      onEdit={() => open(c)} onDelete={async () => { const r = await api.delete(`/vv/items/${c.id}`, { params: { force: true } }); onDone(); return r; }}
+      onUndo={() => api.post(`/vv/items/${c.id}/restore`).then(onDone)} />
     {canEdit && <span className="absolute bottom-2 right-2 flex gap-1 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100">
       <button type="button" disabled={!i} onClick={() => move(-1)} className="grid h-7 w-7 place-items-center rounded-full bg-white/90 disabled:opacity-30" aria-label="Move left" data-testid={`ind4-left-${c.id}`}><ArrowLeft className="h-3.5 w-3.5" /></button>
       <button type="button" disabled={i === n - 1} onClick={() => move(1)} className="grid h-7 w-7 place-items-center rounded-full bg-white/90 disabled:opacity-30" aria-label="Move right" data-testid={`ind4-right-${c.id}`}><ArrowRight className="h-3.5 w-3.5" /></button></span>}
@@ -72,7 +76,7 @@ export function CustomInDesigns({ mid, stamp }) {
         {d.can_edit && s.count < s.max && <span className="ml-auto flex gap-1.5"><PdfDrop mid={mid} target="boards" spaceId={s.id} testid={`ind4-pdf-${s.name}`} />
           <AddPictures path={`/vv/models/${mid}/spaces/${s.id}/boards`} onDone={added} label="Add pictures" testid={`ind4-add-${s.name}`} /></span>}
         {d.can_edit && s.count >= s.max && <span className="ml-auto text-xs font-semibold text-[#7A4B0B]" data-testid={`ind4-full-${s.name}`}>20 boards is the limit for a space</span>}</div>
-      {s.items.length ? <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-5">{s.items.map((c, i) => <Board key={c.id} c={c} i={i} n={s.items.length} canEdit={d.can_edit} move={(k) => order(s, c, k)} open={setOpen} />)}</div>
+      {s.items.length ? <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-5">{s.items.map((c, i) => <Board key={c.id} c={c} i={i} n={s.items.length} canEdit={d.can_edit} onDone={load} move={(k) => order(s, c, k)} open={setOpen} />)}</div>
         : <p className="text-xs text-ink/40">No boards yet — this space stays out of Home ♥</p>}
       {s.archived.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{s.archived.map((c) => <div key={c.id} className="relative h-16 w-20 overflow-hidden rounded-xl opacity-70" data-testid={`ind4-archived-${c.id}`}>
         <img src={media(c.asset_id, "thumb")} alt="" className="h-full w-full object-cover grayscale" />

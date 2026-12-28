@@ -15,7 +15,7 @@ DAYS = 30
 
 async def users_of_item(x):
     """Families that hearted the item, plus families with a confirmed version that includes it."""
-    fams = set(await db.card1_selections.distinct("family_id", {"key": f"{x['kind']}:{x['id']}"}))
+    fams = set(await db.card1_selections.distinct("family_id", {"key": f"{'hboard' if x['kind'] == 'board' else x['kind']}:{x['id']}"}))
     units = await db.units.distinct("id", {"site_id": x["site_id"]})
     async for v in db.pre5_versions.find({"unit_id": {"$in": units}}, {"_id": 0, "family_id": 1, "snapshot": 1}):
         if x["id"] in json.dumps(v.get("snapshot") or {}):
@@ -24,22 +24,23 @@ async def users_of_item(x):
 
 
 async def live_item(iid):
-    x = await db.vv_items.find_one({"id": iid, "kind": {"$in": ["pattern", "product"]}}, {"_id": 0})
+    x = await db.vv_items.find_one({"id": iid, "kind": {"$in": ["pattern", "product", "board"]}}, {"_id": 0})  # EDIT1: + Home ♥ boards
     if not x:
         raise AppError(404, "Not found")
     return x
 
 
-@router.delete("/vv/items/{iid}", summary="FIX1: delete a pattern / product (soft, Undo, restorable 30 days); refused when a family uses it")
-async def delete_item(iid: str, user=Depends(vv1.editor)):
+@router.delete("/vv/items/{iid}", summary="FIX1: delete a pattern / product / Home ♥ board (soft, Undo, restorable 30 days); in use → 409 unless force "
+               "(EDIT1: the staff saw the in-use warning); confirmed versions + made PDFs keep their frozen copies")
+async def delete_item(iid: str, force: bool = False, user=Depends(vv1.editor)):
     x = await live_item(iid)
     if x.get("deleted_at"):
         raise AppError(409, "Already deleted")
     n = len(await users_of_item(x))
-    if n:
+    if n and not force:
         raise AppError(409, f"Used by {n} famil{'ies' if n != 1 else 'y'} — archive instead", code="in_use")
     await db.vv_items.update_one({"id": iid}, {"$set": {"deleted_at": now_iso(), "deleted_by": user["name"]}})
-    await vv1.log(x["site_id"], x["kind"] + "s", f"{x['kind'].title()} deleted{' (' + (x.get('title') or x.get('name')) + ')' if x.get('title') or x.get('name') else ''}",
+    await vv1.log(x["site_id"], x["kind"] + "s", f"{x['kind'].title()} deleted{' (' + (x.get('title') or x.get('name')) + ')' if x.get('title') or x.get('name') else ''}{f' · was used by {n} famil' + ('ies' if n != 1 else 'y') if n else ''}",
                   user, x.get("tower_id"), item_ids=[iid], undo_until=(datetime.now(timezone.utc) + timedelta(days=DAYS)).isoformat(), undo="delete")
     return {"id": iid, "deleted": True, "message": "Deleted · Undo"}
 
