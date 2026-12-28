@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Eye, EyeOff, Pencil, RotateCcw, Trash2 } from "lucide-react";
+import { Eye, EyeOff, Pencil, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { ItemActions } from "../edit1/ItemActions";
 import { api, errMsg } from "../../lib/api";
 import { Chip, Photo, PrimaryButton, QuietButton } from "../glass";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
@@ -47,7 +48,10 @@ export function SpecItem({ it, tags, canEdit, sel, onSel, onFlats, onHide, onCha
               : <>
                 <Icon label="Edit" onClick={() => setEdit(true)} testid={`${testid}-edit`}><Pencil className="h-4 w-4" /></Icon>
                 {it.place_kind !== "flat" && <Icon label="Hide from flats…" onClick={onHide} testid={`${testid}-hide`}><EyeOff className="h-4 w-4" /></Icon>}
-                <Icon label="Archive" onClick={() => act(`/spec/items/${it.id}/archive`, {}, "Archived — restore it within 30 days")} testid={`${testid}-archive`}><Trash2 className="h-4 w-4" /></Icon></>}
+                <ItemActions canEdit name={it.name || it.caption || "this picture"} testid={testid} deleteTestid={`${testid}-archive`}
+                  btnClass="rounded-full p-2 text-ink/60 transition-colors duration-150 hover:bg-white hover:text-ink"
+                  onDelete={() => api.post(`/spec/items/${it.id}/archive`, {}).then((r) => { onChange(); return r; })}
+                  onUndo={() => api.post(`/spec/items/${it.id}/restore`, {}).then(onChange)} /></>}
         </div>}
       </div>
     </div>
