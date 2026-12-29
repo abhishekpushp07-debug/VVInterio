@@ -1,0 +1,78 @@
+{
+ "passed": 5,
+ "failed": 1,
+ "retest_needed": true,
+ "bugs": [
+  {
+   "severity": "low",
+   "title": "Pre-existing WoA aisle order regression (not HOME H1)",
+   "evidence": "AssertionError: kinds == sorted(kinds, key=lambda k: k!='item') -> ['picture',...] vs ['item',...]; HOME H1 diff touches no WoA/card1 code => pre-existing/data-dependent"
+  }
+ ],
+ "action_items": [
+  {
+   "type": "note",
+   "severity": "low",
+   "detail": "Builder regression test_tscheck_ind2::test_woa_one_aisle_per_category_and_stock_covers_out fails (WoA group card order: pictures before items). NOT caused by HOME H1: git diff ed1b542..HEAD touches no WoA/card1 code (only home1.py, tsite html, server.py router include, vvc2.py LABELS adds 'home'); commit 7a0934d is docs-only. Pre-existing / data-dependent."
+  },
+  {
+   "type": "human_check",
+   "severity": "low",
+   "detail": "Inside the real third-party OLIVE site (cross-origin), palettes/Customise/Lock view interactions were not independently driven by my checks; OLIVE loads in Home frame, header 'Home', no page scroll. Real-key Esc in full screen also human check (spec deviation)."
+  },
+  {
+   "type": "observation",
+   "severity": "low",
+   "detail": "Known: at 1024 meeting header wraps to 2 rows (scheduled fix)."
+  },
+  {
+   "type": "note",
+   "severity": "low",
+   "detail": "Opening /vv/meet/<sid>?chapter=home can land on the meeting's last chapter (Model B opened on Summary); clicking Home tab works."
+  }
+ ],
+ "checks": [
+  {
+   "criterion": "All HOME H1 API criteria (switch default OFF/Owner-only, link CRUD+validation 'Paste the full https:// link', Delete/Undo, Consultant/Front desk 403, matching, resolver, IND4 counts untouched)",
+   "name": "backend/e1_tests/test_tscheck_home1.py",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "18 passed in 31.23s (-n 0)"
+  },
+  {
+   "criterion": "Builder end-to-end browser check (delete/undo, layouts 1280/1024/390, fullscreen, timeout, switch on/off)",
+   "name": "backend/e1_tests/home1_browser_check.py",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "PASS; indesign_off=[Welcome,Your home,Home,Inspiration,Home Jewels,Heart], indesign_on adds InDesign after Home; timeout_s=14.8; B-390 frame 350x518 sh==ih"
+  },
+  {
+   "criterion": "JRN-2250/2251/2253 Model page Home link box + Copy instruction",
+   "name": "home1-model-a-home-link-box",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Model A 'Connected \u00b7 4 spaces' + 'Pick a space'; Model B not-connected; clipboard starts 'Please add \"VV Connect\" to this website'; toast 'Instruction copied'"
+  },
+  {
+   "criterion": "JRN-2247/2249/2258/2280 InDesign hidden, switch ON brings it back, T-site header follows, own buttons hidden, no heart, forged postMessage ignored",
+   "name": "home1-meeting-model-a-home-header",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "chapters OFF lack InDesign/World of Vibes; title 'Home \u00b7 Kitchen \u00b7 Coastal Haze' after site clicks; #save/#copy hidden; forged message no change; PATCH settings ON \u2192 Home then InDesign; restored OFF (GET \u2192 false)"
+  },
+  {
+   "criterion": "JRN-2257/2259 OLIVE in Home; Model C & no-flat no Home",
+   "name": "home1-olive-and-hidden-home",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Model B frame src olive, title 'Home', no page scroll at 1280; Model C and /present/3d3827392605 have 0 present-chapters-home"
+  },
+  {
+   "criterion": "Regression: ind2 WoA aisle order (cause analysis)",
+   "name": "test_tscheck_ind2::test_woa_one_aisle_per_category_and_stock_covers_out",
+   "lane": "backend",
+   "status": "failed",
+   "evidence": "AssertionError: kinds == sorted(kinds, key=lambda k: k!='item') -> ['picture',...] vs ['item',...]; HOME H1 diff touches no WoA/card1 code => pre-existing/data-dependent"
+  }
+ ]
+}

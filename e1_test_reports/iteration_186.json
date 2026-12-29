@@ -1,0 +1,29 @@
+{
+  "iteration": 186,
+  "phase": "home4",
+  "passed": 15,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "8 criteria covered. TV pairing, the multi-context offline test, the DENY page, Refs, the model page/Copy update and Notes were checked with the main agent's home4_browser_check.py subcommands (Playwright, real browser, all PASS) rather than new run_browser_script checks, because they need several browser contexts (a paired TV). After the run, home_tidy.py brought family B back to 6 Home designs."},
+    {"type": "human_verification", "severity": "low", "detail": "Visual review of the H3 OLIVE room page hero (builder PNG /app/memory/product/home4/olive_room.png) still needs a human eye. The API test test_olive_capture_is_the_room_hero passed."}
+  ],
+  "checks": [
+    {"criterion": "JRN-2328/2329 Staged rename + Home in chrome", "name": "home4-staged-home-chrome-1024", "lane": "browser", "status": "passed", "evidence": "Chapter tabs include Welcome/Staged/Home and no 'Your home'; red bar + header visible; frame 574px at 1024x768, edge to edge to the bottom, no page scroll; header height 66 on both Home and Summary (one row)"},
+    {"criterion": "JRN-2330/2331 Room tabs + theme vs old site", "name": "home4-room-tabs-theme-vs-old-site", "lane": "browser", "status": "passed", "evidence": "T-site: 4 room tabs, html data-themed=#B3261E, kitchen tab switches the site in 77ms and the active tab follows; OLIVE: no tabs of ours, heart + full screen present"},
+    {"criterion": "JRN-2322-2327 Zoom + JRN-2306/2307 kept frame", "name": "home4-zoom-and-kept-frame", "lane": "browser", "status": "passed", "evidence": "Viewer shows a data:image picture; two zoom-ins give matrix(2...); X and Esc both keep hash #living/5/c6-3-10-0; Summary -> Home in 285ms with the frame not reloaded (mark kept) and 1 iframe"},
+    {"criterion": "JRN-2330/2331 all viewports (390/768/1024/1280/1920) + old site", "name": "home4_browser_check.py old_site + header_1024", "lane": "browser", "status": "passed", "evidence": "PASS, errors []"},
+    {"criterion": "JRN-2304/2305/2326/2333 TV follow", "name": "home4_browser_check.py tv_follow", "lane": "browser", "status": "passed", "evidence": "PASS: TV follows (median <=2s), catches up after reconnect, read-only tabs, themed #B3261E, no heart/notes/zoom/staff controls"},
+    {"criterion": "JRN-2322-2327 Zoom failure / hidden", "name": "home4_browser_check.py zoom_fail_and_hidden", "lane": "browser", "status": "passed", "evidence": "PASS: no reply shows 'Couldn't open zoom — try again · Ref VV-' + Retry after ~6s; not-connected site has no Zoom"},
+    {"criterion": "JRN-2308/2311 Notes on Home", "name": "home4_browser_check.py home_notes", "lane": "browser", "status": "passed", "evidence": "PASS, errors []"},
+    {"criterion": "JRN-2310/2311/2332 model page tile, Most hearted, Copy update", "name": "home4_browser_check.py model_page", "lane": "browser", "status": "passed", "evidence": "PASS, errors []"},
+    {"criterion": "JRN-2312/2313/2314/2318 refused, offline, hint, Refs", "name": "home4_browser_check.py blocked + offline_and_hint + refs", "lane": "browser", "status": "passed", "evidence": "All three PASS"},
+    {"criterion": "Home H4 backend (H3 closure, TV state, notes, COPY1, most hearted roles, deny, zoom memory-only, refs, features/fonts CORS)", "name": "test_tscheck_home4.py", "lane": "backend", "status": "passed", "evidence": "10 passed in 31s"},
+    {"criterion": "JRN-2302/2303 H3 closure", "name": "test_tscheck_home4.py::test_delete_and_undo_home_link_keeps_version_and_pdf + test_olive_capture_is_the_room_hero", "lane": "backend", "status": "passed", "evidence": "included in 10 passed"},
+    {"criterion": "JRN-2309/2310 COPY1 + Most hearted (Consultant 403)", "name": "test_tscheck_home4.py::test_copy_home_link_model_to_model_replace_and_undo + test_most_hearted_looks_counts_only_and_roles", "lane": "backend", "status": "passed", "evidence": "included in 10 passed"},
+    {"criterion": "Regression home1/home2", "name": "test_tscheck_home1.py + test_tscheck_home2.py", "lane": "backend", "status": "passed", "evidence": "38 passed in 61s"},
+    {"criterion": "Regression home3 + PDFX", "name": "test_tscheck_home3.py + test_tscheck_pdfx.py", "lane": "backend", "status": "passed", "evidence": "14 passed in 69s"},
+    {"criterion": "Test data tidy", "name": "home_tidy.py", "lane": "backend", "status": "passed", "evidence": "b kept 6 dropped 1; c kept 0"}
+  ]
+}

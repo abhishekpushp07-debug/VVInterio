@@ -1,0 +1,9 @@
+{"passed":5,"failed":0,"bugs":[],"action_items":[],"retest_needed":true,
+"note":"8 criteria. JRN-2262..2292 covered by existing suites: test_tscheck_home2.py (19) + home2_browser_check.py functions (tsite_sizes, menu_remove_and_which_space, misbehaving_sites, olive_capture, olive_fallback, heart_page_and_share, tower_link). home1_browser_check flaky once (present-header timeout) then PASS.",
+"checks":[
+{"criterion":"JRN-2262..2271,2287,2290 heart/save/failure/screenshot/storage (API)","name":"test_tscheck_home2.py","lane":"backend","status":"passed","evidence":"19 passed"},
+{"criterion":"H1 follow-ups + tower link JRN-2292 (API)","name":"test_tscheck_home1.py","lane":"backend","status":"passed","evidence":"19 passed (38 total in 45s)"},
+{"criterion":"Hearts, Remove/Undo, which-space, failure paths, screenshot fallback, OLIVE Model B, Heart page/share, tower link","name":"home2_browser_check.py","lane":"browser","status":"passed","evidence":"PASS; OLIVE check 'Connected · 6 spaces', capture 'Saved for Living room' colours 4 finishes 7; unconnected 'screenshot saved'; share link 156 Home designs; no overlap"},
+{"criterion":"JRN-2284/2285/2286 H1 follow-ups incl IND2 WoA","name":"home1_browser_check.py","lane":"browser","status":"flaky","evidence":"run1 timeout waiting present-header; run2 PASS"},
+{"criterion":"JRN-2284 1024x768 layout via ingress","name":"home2-1024-layout-chapter-home","lane":"browser","status":"passed","evidence":"frame>=600, no page scroll, heart not overlapping iframe, ?chapter=home opened Home"}
+]}

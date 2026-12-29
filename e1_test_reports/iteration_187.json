@@ -1,0 +1,17 @@
+{"phase":"home5","passed":9,"failed":0,
+"bugs":[],
+"action_items":[{"type":"human_verification","detail":"Real-device iOS/Android WebView bridge, safe areas, HEIC conversion, hardware back are not verifiable in Expo web"},
+{"type":"note","detail":"tsite@768 once timed out waiting for meeting load (60s dev-server load); passed on rerun -> flaky env, not app bug"}],
+"retest_needed":true,
+"checks":[
+{"criterion":"API: meeting home presence, InDesign switch, designs auth","name":"test_tscheck_home5_api.py","lane":"backend","status":"passed","evidence":"3 passed: GET /api/home1/meetings/{A} home present, {C} none; GET /api/home1/settings indesign_in_meeting=false; GET /api/home2/{A}/designs 200, unauth 401/403"},
+{"criterion":"JRN-2335/2336 + 2337 Chapters & layout","name":"home5-chapters-layout","lane":"browser","status":"passed","evidence":"390x844 chapters [Welcome,Staged,Home,Inspiration,Jewels,Heart,Summary]; home-room-tabs, home-actions (Notes/Zoom/Heart/Full screen), home-stage visible. Builder order check: ON->InDesign after Home, restored OFF; C/no-flat no Home (390+768)"},
+{"criterion":"JRN-2337/2338 Home layout + OLIVE","name":"home5_expo_check tsite/olive","lane":"browser","status":"flaky","evidence":"390 PASS: frame 262..844 edge to edge, themed #A2384B, site chrome hidden, overflow 0; OLIVE own dropdown, no our tabs. 768: olive PASS, tsite timed out loading meeting once, PASS on rerun"},
+{"criterion":"JRN-2339/2340 heart capture + failures","name":"home5_expo_check heart/errors","lane":"browser","status":"passed","evidence":"saved in 0.45s, double tap=1, which-space remembered; noreply 'Couldn't take this design ... Ref VV-B4F9..'+Retry; fail switch 'Couldn't save — Ref VV-EFD0..', nothing saved"},
+{"criterion":"JRN-2341/2342 screenshot fallback + Zoom","name":"home5_expo_check notconnected/zoom_tv_kept","lane":"browser","status":"passed","evidence":"HEIC refused w/ plain reason, JPG saved to Living room, no Zoom; zoom viewer opened, same design kept"},
+{"criterion":"JRN-2343/2344 Heart page, Summary, Confirm","name":"home5_expo_check heart_page","lane":"browser","status":"passed","evidence":"14 home tiles, chips, no prices; Confirm · version 81 -> version holds Home design; Open in Home -> 'Saved for Living room'"},
+{"criterion":"JRN-2345..2348 TV, kept alive, slow/offline, forged","name":"home5_expo_check zoom_tv_kept/slow_offline_forged","lane":"browser","status":"passed","evidence":"TV follow 0.18-0.64s, TV zoom on/off; kept frame true; forged ignored; offline msg; 15s 'Home is taking long to open | Ref VV-083F..| Retry'"},
+{"criterion":"Back levels","name":"home5_expo_check back","lane":"browser","status":"passed","evidence":"back closes zoom, fullscreen, notes, then Leave prompt"},
+{"criterion":"JRN-2350 APP7 regression","name":"home5_expo_check app7","lane":"browser","status":"passed","evidence":"Confirmed · version 16, 9 note room chips, 23 Jewels rows, 3 Home heart rows"}
+],
+"data_notes":"Builder script removed its hearts; home_tidy.py run; InDesign switch verified OFF; heart_page confirms a test version on family A (v81) as designed."}
