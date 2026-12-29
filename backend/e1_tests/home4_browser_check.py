@@ -82,13 +82,75 @@ def fullpage(p):
             b.close()
 
 
+def pair_tv(b, c, sid, w=1920, h=1080):
+    code = c.request.post(f"{BASE}/api/present/{sid}/tv").json()["code"]
+    tok = c.request.post(f"{BASE}/api/public/tv/claim", data={"code": code}).json()["token"]
+    tc = b.new_context(viewport={"width": w, "height": h})
+    tv = tc.new_page()
+    tv.goto(f"{BASE}/tv")
+    tv.evaluate(f"() => localStorage.setItem('vv_tv_token', {json.dumps(tok)})")
+    tv.goto(f"{BASE}/tv")
+    return tc, tv
+
+
+def tv_hash(tv):
+    return tv.frame_locator('[data-testid="tv-home-frame"]').locator("body").evaluate("() => location.hash")
+
+
+def tv_follow(p):  # REQ-3094/3095/3070 · JRN-2304/2305 · Q-3037
+    import random
+    import statistics
+    import time
+    b, c, pg, errs = ctx_for(p, 1280, 800)
+    pg.goto(f"{BASE}/vv/meet/{A['session']}?chapter=home")
+    pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=30000)
+    tc, tv = pair_tv(b, c, A["session"])
+    tv.wait_for_selector('[data-testid="tv-home-frame"]', timeout=30000)
+    fr = pg.frame_locator('[data-testid="home-frame"]')
+    took = []
+    for i in range(10):
+        [lambda: fr.locator(f'button[data-s="{random.choice(["living", "master", "kitchen", "puja"])}"]').click(),
+         lambda: fr.locator(f'button[data-l="{random.randint(1, 4)}"]').click(),
+         lambda: fr.locator(f'button[data-c="{random.randint(0, 11)}"]').click()][i % 3]()
+        t = time.time()
+        want = fr.locator("body").evaluate("() => location.hash")
+        while tv_hash(tv) != want:
+            assert time.time() - t < 6, ("TV never followed", want, tv_hash(tv))
+            tv.wait_for_timeout(50)
+        took.append(round(time.time() - t, 2))
+    med = statistics.median(took)
+    chrome = {k: tv.locator(f'[data-testid="{k}"]').count() for k in ("home-heart", "note2-step-btn", "home-bar", "present-staff-menu", "home-chapters-btn", "tv-corner-mark")}
+    hidden = tv.frame_locator('[data-testid="tv-home-frame"]').locator("body").evaluate("() => ['#save', '#openSaved', '#copy'].map((q) => { const e = document.querySelector(q); return !e || getComputedStyle(e).display === 'none' || e.hidden; })")
+    assert med <= 2 and max(took) <= 3, took  # Q-3037: plan 2 s, must 3 s
+    assert not any(chrome.values()) and all(hidden), (chrome, hidden)
+    tv.screenshot(path=f"{OUT}/tv_home_1920.png")
+    tc.set_offline(True)  # JRN-2305: the TV loses its connection; the presenter moves on
+    tv.wait_for_timeout(3000)
+    for _ in range(3):
+        fr.locator(f'button[data-l="{random.randint(1, 4)}"]').click()
+        pg.wait_for_timeout(300)
+    want = fr.locator("body").evaluate("() => location.hash")
+    tv.wait_for_selector('[data-testid="tv-offline"]', timeout=10000)
+    tv.wait_for_timeout(7000)
+    tc.set_offline(False)
+    t = time.time()
+    while tv_hash(tv) != want:
+        assert time.time() - t < 10, ("TV didn't catch up after reconnecting", want, tv_hash(tv))
+        tv.wait_for_timeout(100)
+    back = round(time.time() - t, 2)
+    out.append({"tv follow (s)": took, "median": med, "tv chrome": chrome, "site buttons hidden": hidden, "reconnect caught up (s)": back, "errors": errs})
+    c.request.post(f"{BASE}/api/present/{A['session']}/tv/end")
+    assert not errs, errs
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage,):
+            for f in (fullpage, tv_follow):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))

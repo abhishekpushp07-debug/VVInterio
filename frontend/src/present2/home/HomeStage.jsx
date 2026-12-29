@@ -17,7 +17,9 @@ function Cover({ slow, onRetry }) {
 }
 
 // HOME REQ-3108: Home is the whole page: one slim 48 px bar (chapter switch, title, Notes, ♥, full screen, staff) and the site edge to edge below it
-export function HomeStage({ home, sid, openLink, lead = null, tail = null }) {
+export function HomeStage({ home, sid, openLink, lead = null, tail = null, onState = null }) {
+  const tell = useRef(onState);
+  tell.current = onState;
   const wrap = useRef(null);
   const frame = useRef(null);
   const [n, setN] = useState(0);
@@ -30,7 +32,7 @@ export function HomeStage({ home, sid, openLink, lead = null, tail = null }) {
     let opened = !openLink || !home.connected;
     const on = (e) => { const m = readMsg(e, home.origin, frame.current); if (!m || m.type === "design") return;
       if (!opened) { opened = true; frame.current?.contentWindow?.postMessage({ vv: "home", v: 1, type: "open", link: openLink }, home.origin); }  // REQ-3067: Open in Home on that design
-      if (m.type === "state") setSt(m); else setSt((x) => x || { space: null, title: null, link: null }); };
+      if (m.type === "state") { setSt(m); tell.current?.(m); } else setSt((x) => x || { space: null, title: null, link: null }); };
     window.addEventListener("message", on);
     return () => window.removeEventListener("message", on);
   }, [home.origin, home.connected, openLink]);

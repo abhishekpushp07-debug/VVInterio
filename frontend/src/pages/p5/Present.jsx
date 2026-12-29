@@ -64,6 +64,7 @@ export default function Present({ vv } = {}) {
   const [compact, setCompact] = useState(false);
   const [back, setBack] = useState(null);  // INSP2: the chapter staff jumped from with the top-bar Inspiration button
   const lastFocus = useRef({});
+  const tvQ = useRef({ busy: false, next: null });
   const [jw, setJw] = useState(false);  // HJ3: the Home Jewels chapter (approved jewels + Owner setting)
   useEffect(() => { jewelsOn().then(setJw); }, []);
   const [hm, setHm] = useState(undefined);  // HOME H1: the flat model's Home site + the "InDesign in meeting" switch
@@ -114,6 +115,8 @@ export default function Present({ vv } = {}) {
     && (c.key !== "home" || (hm.home && flat) || s.chapter === "home"));
   const idx = chapters.findIndex((c) => c.key === s.chapter);
   const homePage = s.chapter === "home" && !!hm.home && !!flat;  // HOME REQ-3108: Home is the whole page; the meeting chrome folds away
+  const tvHome = (st) => { const q = tvQ.current; q.next = { link: st.link, space: st.space?.name || null, title: st.title || null };  // HOME H4 REQ-3094: the TV follows; one PUT in flight, the latest design wins
+    if (q.busy) return; const send = () => { const b = q.next; q.next = null; if (!b) { q.busy = false; return; } q.busy = true; api.put(`/home4/${sid}/tv-state`, b).catch(() => {}).finally(send); }; send(); };
   const goChapter = (c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); };
   const room = async (r, scope) => { try { const before = r.scope; setF((await api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope })).data);
     toast.success(`${r.name}: ${scope === "deferred" ? "later" : "in scope"}`, { action: { label: "Undo", onClick: () => api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope: before }).then((x) => setF(x.data)) } }); } catch (e) { toast.error(errMsg(e)); } };
@@ -149,7 +152,7 @@ export default function Present({ vv } = {}) {
         <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>
         <div id="link-flat-gate"><LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></div>
         {s.chapter !== "moodboards" && <NoFlatConfirm sid={sid} chapter={s.chapter} />}</main>}
-      {s.chapter === "home" && (hm.home && flat ? <HomeStage key={`${hm.home.url}|${s.focus?.home_link || ""}`} home={hm.home} sid={sid} openLink={s.focus?.home_link}
+      {s.chapter === "home" && (hm.home && flat ? <HomeStage key={`${hm.home.url}|${s.focus?.home_link || ""}`} home={hm.home} sid={sid} openLink={s.focus?.home_link} onState={tvHome}
         lead={<HomeChapters value={s.chapter} chapters={chapters} onChange={goChapter} />}
         tail={<>{step && <NotesButton sid={sid} step={step} room={noteRoom} roomWise={ROOM_WISE.has(step)} />}<StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} /></>} /> : <NoHome />)}
       {s.chapter === "jewels" && <JewelStore sid={sid} patch={patch} initRoom={s.focus?.jewel_room} onFocus={focus} />}

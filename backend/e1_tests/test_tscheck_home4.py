@@ -61,3 +61,26 @@ def test_olive_capture_is_the_room_hero(o):  # REQ-3093 / JRN-2303 (review PNG: 
     a = db.assets.find_one({"id": cap["picture_asset"]}, {"_id": 0, "variants": 1, "source": 1})
     assert a["source"] == "home3" and a["variants"]["large"]["w"] >= 640
     assert os.path.exists("/app/memory/product/home4/olive_room.png")
+
+
+def test_tv_follows_presenter_home_design(o):  # REQ-3094 / REQ-3070 (the browser check measures Q-3037 with a real paired TV)
+    import httpx
+    from conftest import BASE
+    sid, ts = A["session"], FX["tsite"].split("#")[0]
+    o.patch(f"/present/{sid}", json={"chapter": "home"})
+    code = o.post(f"/present/{sid}/tv").json()["code"]
+    tok = httpx.post(f"{BASE}/public/tv/claim", json={"code": code}, timeout=30).json()["token"]
+    try:
+        link = f"{ts}#kitchen/3/c1-2-3-4"
+        assert o.put(f"/home4/{sid}/tv-state", json={"link": link, "space": "Kitchen", "title": "Coastal Haze"}).status_code == 200
+        st = httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=30).json()
+        hs = st["homesite"]
+        assert hs["link"] == link and hs["origin"] == FX["tsite"].split("/api/")[0] and set(hs) == {"url", "origin", "connected", "link", "at"}
+        bad = o.put(f"/home4/{sid}/tv-state", json={"link": "https://evil.example.org/#kitchen", "space": "Kitchen", "title": "x"})
+        assert bad.status_code == 400 and httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=30).json()["homesite"]["link"] == link
+        assert httpx.put(f"{BASE}/home4/{sid}/tv-state", json={"link": link}, timeout=30).status_code == 401
+        o.patch(f"/present/{sid}", json={"chapter": "review"})
+        assert "homesite" not in httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=30).json()
+    finally:
+        o.post(f"/present/{sid}/tv/end")
+        o.patch(f"/present/{sid}", json={"chapter": "welcome"})

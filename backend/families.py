@@ -504,6 +504,11 @@ async def tv_spaces(s):  # MEAS1: the tablet's "Your home" spaces (name + ft-in 
 
 async def tv_extra(link, s, f):
     out = await tv_chapter(link, s, f)
+    if s["chapter"] == "home":  # HOME H4: the TV follows the presenter's Home design (the site only)
+        import home4
+        hs = await home4.tv_home(s)
+        if hs:
+            out["homesite"] = hs
     import hj3
     m = await hj3.tv_moment(link, s)  # HJ3: "<Room> is complete" for 4 s
     if m:
