@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Copy, Home, Loader2, RefreshCw } from "lucide-react";
+import { Copy, ExternalLink, Heart, Home, Loader2, RefreshCw } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
 import { ItemActions } from "../../components/edit1/ItemActions";
 import { VvButton, VvQuiet } from "./kit";
-import { HOME_ALLOW, HOME_SANDBOX, VV_CONNECT_INSTRUCTION, copyText, readMsg } from "../../home/vvConnect";
+import { HOME_ALLOW, HOME_BLOCKED, HOME_SANDBOX, VV_CONNECT_INSTRUCTION, copyText, readMsg } from "../../home/vvConnect";
 
 const NOT_YET = "Shows in the meeting, not connected yet — hearts will ask for a screenshot";
 
@@ -32,9 +32,30 @@ function Matches({ mid, d, setD }) {
       <option value="">Pick a space</option>{d.model_spaces.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></li>)}</ul>;
 }
 
+// HOME H4 REQ-3101: a small live preview of the site (not clickable) + Open site in a new tab
+function Preview({ link }) {
+  return <div className="mt-4 flex flex-wrap items-end gap-4" data-testid="vv-home-preview">
+    <div className="relative h-[150px] w-[240px] shrink-0 overflow-hidden rounded-2xl bg-[#F4EFE6] ring-1 ring-ink/10" aria-hidden="true">
+      <iframe src={link.url} title="Home site preview" sandbox={HOME_SANDBOX} loading="lazy" tabIndex={-1} className="pointer-events-none origin-top-left border-0" style={{ width: 1280, height: 800, transform: "scale(0.1875)" }} data-testid="vv-home-preview-frame" /></div>
+    <a href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/70 px-4 text-sm font-semibold text-ink ring-1 ring-ink/10 transition-colors duration-150 hover:bg-white" data-testid="vv-home-open-site"><ExternalLink className="h-4 w-4" />Open site</a>
+  </div>;
+}
+
+// HOME H4 REQ-3100: Owner / Designer — the looks families heart most on this model / tower (counts only, never family names)
+function TopLooks({ kind, id }) {
+  const [d, setD] = useState(null);
+  useEffect(() => { api.get(`/home4/${kind}/${id}/top-looks`).then((r) => setD(r.data)).catch(() => setD(null)); }, [kind, id]);
+  if (!d?.looks?.length) return null;
+  return <div className="mt-4 border-t border-ink/10 pt-4" data-testid="vv-home-top-looks"><div className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink"><Heart className="h-4 w-4 text-[#A2384B]" />Most hearted looks
+    {d.test_only && <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[11px] font-medium text-ink/55">test data</span>}</div>
+    <ol className="space-y-1">{d.looks.map((x, i) => <li key={x.title} className="flex items-center gap-3 text-sm" data-testid={`vv-home-top-look-${i + 1}`}><span className="w-5 text-right tabular-nums text-ink/45">{i + 1}</span>
+      <span className="min-w-0 flex-1 truncate text-ink">{x.title}</span><span className="tabular-nums font-semibold text-[#A2384B]">{x.hearts} ♥</span></li>)}</ol></div>;
+}
+
 function Status({ d, checking, onCheck }) {
   const c = d.link.check;
   return <div className="mt-4 flex flex-wrap items-center gap-3" data-testid="vv-home-status">
+    {c?.framable === false && !checking && <span className="w-full rounded-2xl bg-[#F6E3E6] px-4 py-2.5 text-sm font-semibold text-[#8A2335]" role="alert" data-testid="vv-home-blocked">{HOME_BLOCKED}</span>}
     {checking ? <span className="inline-flex items-center gap-2 text-sm text-ink/70" data-testid="vv-home-checking"><Loader2 className="h-4 w-4 animate-spin" />Checking the site…</span>
       : c?.connected ? <span className="rounded-full bg-[#E3EFE3] px-3 py-1.5 text-sm font-semibold text-[#1E5B2E]" data-testid="vv-home-connected">Connected · {c.spaces.length} space{c.spaces.length === 1 ? "" : "s"}</span>
         : c ? <span className="text-sm text-ink/70" data-testid="vv-home-not-connected">{NOT_YET}</span> : <span className="text-sm text-ink/55" data-testid="vv-home-unchecked">Not checked yet</span>}
@@ -74,9 +95,11 @@ export function HomeLinkBox({ m, tower }) {  // REQ-3082: the same box on a mode
       : d.link ? <a href={d.link.url} target="_blank" rel="noreferrer" className="break-all text-sm vv-text underline" data-testid="vv-home-link-url">{d.link.url}</a> : <p className="text-sm text-ink/50" data-testid="vv-home-link-none">No Home link yet.</p>}
     {err && <p className="mt-2 text-sm font-semibold text-[#A2384B]" role="alert" data-testid="vv-home-link-error">{err}</p>}
     {d.link && <Status d={d} checking={!!checking} onCheck={() => setChecking(d.link)} />}
+    {d.link && d.link.check?.framable !== false && <Preview link={d.link} />}
     {d.link?.check?.spaces?.length > 0 && !tower && <Matches mid={m.id} d={d} setD={(v) => setD({ ...v, can_edit: x.can_edit })} />}
     <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-4"><VvQuiet onClick={copy} className="min-h-[44px]" data-testid="vv-home-copy-instruction"><Copy className="h-4 w-4" />Copy instruction</VvQuiet>
       <span className="text-xs text-ink/55">Paste it into ChatGPT with the site, so its ♥ can save designs here.</span></div>
+    {d.can_edit && <TopLooks kind={kind} id={x.id} />}
     {checking && <HiddenCheck link={checking} onDone={done} />}
   </section>;
 }

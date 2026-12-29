@@ -8,6 +8,8 @@ export const VV_CONNECT_INSTRUCTION = `Please add "VV Connect" to this website s
 6. When the page is shown inside another page, always show the rooms as horizontal tabs in one row at every screen width (on small screens the row scrolls sideways), and never show the "Room" dropdown.
 Send nothing else. Do not change any picture, colour or layout.`;
 
+export const HOME_BLOCKED = "This site can't open inside the meeting — ask ChatGPT to allow it";  // HOME H4 REQ-3102 (staff only)
+
 // scripts + the site's own origin (its saved looks); no top-page navigation
 export const HOME_SANDBOX = "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-downloads";
 export const HOME_ALLOW = "fullscreen; clipboard-write; autoplay";

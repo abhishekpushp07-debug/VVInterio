@@ -128,3 +128,40 @@ def test_copy_home_link_model_to_model_replace_and_undo(o):  # REQ-3099 / JRN-23
     finally:
         u = o.post(f"/vv/copy/batches/{bid}/undo")
     assert u.status_code == 200 and snap(a_m) == a0 and snap(c_m) == {**c0, "home_link": None} and snap(src) == s0
+
+
+def test_most_hearted_looks_counts_only_and_roles(o):  # REQ-3100 / JRN-2310
+    url = f"/home4/models/{B['model']}/top-looks"
+    d = o.get(url).json()
+    assert d["looks"] and len(d["looks"]) <= 10 and all(set(x) == {"title", "hearts"} for x in d["looks"]) and d["test_only"] is True
+    assert [x["hearts"] for x in d["looks"]] == sorted((x["hearts"] for x in d["looks"]), reverse=True) and d["total"] >= sum(x["hearts"] for x in d["looks"])
+    fam = db.projects.find_one({"id": B["family"]}, {"_id": 0, "family.name": 1})["family"]["name"]
+    assert fam not in json.dumps(d) and "family" not in json.dumps(d)
+    assert client_for("designer@vvinterio.test").get(url).status_code == 200
+    assert client_for("consultant@vvinterio.test").get(url).status_code == 403
+    t = o.get(f"/home4/towers/{FX['tower']}/top-looks").json()
+    assert t["total"] >= d["total"]
+
+
+def test_frame_refused_site_staff_message_and_no_tv(o):  # REQ-3102 / JRN-2312 (TEST-ONLY DENY page)
+    import httpx
+    from conftest import BASE
+    C, ext = FX["c"], FX["tsite"].split("/api/")[0]
+    deny = f"{ext}/api/home1/tsite/deny"
+    assert o.put(f"/vv/models/{C['model']}/home-link", json={"url": deny}).status_code == 200
+    try:
+        r = o.put(f"/vv/models/{C['model']}/home-link/check", json={"url": deny, "connected": False, "spaces": []}).json()
+        assert r["link"]["check"]["framable"] is False
+        h = o.get(f"/home1/meetings/{C['session']}").json()["home"]
+        assert h and h["blocked"] is True
+        o.patch(f"/present/{C['session']}", json={"chapter": "home"})
+        code = o.post(f"/present/{C['session']}/tv").json()["code"]
+        tok = httpx.post(f"{BASE}/public/tv/claim", json={"code": code}, timeout=30).json()["token"]
+        assert "homesite" not in httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=30).json()
+        ok = o.put(f"/vv/models/{A['model']}/home-link/check", json={"url": FX["tsite"], "connected": True,
+                                                                        "spaces": [{"id": m["id"], "name": m["name"]} for m in A["matches"]]}).json()
+        assert ok["link"]["check"]["framable"] is True
+    finally:
+        o.post(f"/present/{C['session']}/tv/end")
+        o.patch(f"/present/{C['session']}", json={"chapter": "welcome"})
+        o.delete(f"/vv/models/{C['model']}/home-link")

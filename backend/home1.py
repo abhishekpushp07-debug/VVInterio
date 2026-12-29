@@ -123,7 +123,7 @@ def link_out(m, t=None, tower=False):
             return {"link": None}
         chk = h.get("check") or {}
         return {"link": {"url": h["url"], "origin": h["origin"], "by": h.get("by"), "at": h.get("at"), "inherited": False,
-                         "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "spaces": [{"id": s["id"], "name": s["name"], "match": None} for s in chk.get("spaces") or []]} if chk else None},
+                         "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "framable": chk.get("framable"), "spaces": [{"id": s["id"], "name": s["name"], "match": None} for s in chk.get("spaces") or []]} if chk else None},
                 "model_spaces": []}
     h = effective(m, t)
     spaces = sorted(m.get("spaces") or [], key=lambda s: s.get("order", 0))
@@ -135,7 +135,7 @@ def link_out(m, t=None, tower=False):
     matches = h.get("matches") or {}
     site = [{"id": s["id"], "name": s["name"], "match": matches.get(s["id"])} for s in chk.get("spaces") or []]
     return {"link": {"url": h["url"], "origin": h["origin"], "by": h.get("by"), "at": h.get("at"), "inherited": h["inherited"], "tower_name": h.get("tower_name"),
-                     "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "spaces": site} if chk else None},
+                     "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "framable": chk.get("framable"), "spaces": site} if chk else None},
             "model_spaces": ms, **tw}
 
 
@@ -220,7 +220,8 @@ async def save_check(kind: Kind, oid: str, b: CheckIn, user=Depends(editor)):
     if not h or clean_link(b.url)[0] != h["url"]:
         raise AppError(409, "The Home link changed — check again")
     spaces = [s.model_dump() for s in b.spaces] if b.connected else []
-    chk = {"connected": b.connected, "spaces": spaces, "checked_at": now_iso()}
+    import home4
+    chk = {"connected": b.connected, "spaces": spaces, "checked_at": now_iso(), "framable": await home4.framable(h["url"])}  # H4 REQ-3102
     if kind == "towers":
         await db.towers.update_one({"id": oid}, {"$set": {"home_link.check": chk}})
         return await out_for(kind, oid)
@@ -268,7 +269,7 @@ async def resolve(m):
     if not h:
         return None
     chk = h.get("check") or {}
-    return {"url": h["url"], "origin": h["origin"], "model_id": m["id"], "connected": bool(chk.get("connected")), "inherited": h["inherited"],
+    return {"url": h["url"], "origin": h["origin"], "model_id": m["id"], "connected": bool(chk.get("connected")), "inherited": h["inherited"], "blocked": chk.get("framable") is False,
             "spaces": chk.get("spaces") or [], "matches": h.get("matches") or {}}
 
 
@@ -304,3 +305,8 @@ async def tsite():
 async def tsite_hang():
     await asyncio.sleep(40)  # TEST-ONLY: a Home link that never opens in time (15 s timeout check)
     return HTMLResponse("<!doctype html><title>late</title>")
+
+
+@router.get("/home1/tsite/deny", response_class=HTMLResponse, include_in_schema=False)
+async def tsite_deny():  # TEST-ONLY (HOME H4 REQ-3102): a Home link that refuses to be framed
+    return HTMLResponse("<!doctype html><title>no frames</title><p>TEST-ONLY: this page refuses frames.</p>", headers={"X-Frame-Options": "DENY", "Cache-Control": "no-store"})

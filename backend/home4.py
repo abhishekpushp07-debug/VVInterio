@@ -1,12 +1,15 @@
 """HOME H4: the paired TV follows the presenter's Home design (REQ-3069/3094/3095; the TV shows the site only — no ♥, notes or staff controls)."""
+import httpx
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 from typing import Optional
 
 import home1
 from core import AppError, db, now_iso
+from routes_studio import roles_only
 
 router = APIRouter(prefix="/api", tags=["HOME4 Home on the TV"])
+insight = roles_only(["Owner", "Designer"], "Only the Owner or a Designer can see this")
 
 
 class TvStateIn(BaseModel):
@@ -47,8 +50,38 @@ async def tv_home(s):
     if not s.get("unit_id"):
         return None
     h = await home1.resolve(await home1.session_model(s["id"]))
-    if not h:
+    if not h or h["blocked"]:  # REQ-3102: a site that refuses frames never reaches the TV
         return None
     hs = s.get("home_tv") or {}
     link = same_site(hs.get("link") or "", h)
     return {"url": h["url"], "origin": h["origin"], "connected": h["connected"], "link": link, "at": link and hs.get("at")}
+
+
+async def framable(url):
+    """REQ-3102: False when the site refuses frames (X-Frame-Options, or CSP frame-ancestors 'none' / 'self'); None when it couldn't be read."""
+    try:
+        async with httpx.AsyncClient(timeout=8, follow_redirects=True) as c:
+            async with c.stream("GET", url) as r:
+                xfo, csp = r.headers.get("x-frame-options", "").strip().lower(), r.headers.get("content-security-policy", "").lower()
+    except Exception:  # noqa: BLE001 — unreachable now: don't guess
+        return None
+    fa = next((d.split(None, 1)[1:] for d in (x.strip() for x in csp.split(";")) if d.startswith("frame-ancestors")), None)
+    if xfo in ("deny", "sameorigin") or (fa is not None and (not fa or fa[0].strip() in ("'none'", "'self'"))):
+        return False
+    return True
+
+
+@router.get("/home4/{kind}/{oid}/top-looks", summary="HOME4 (Owner / Designer): 'Most hearted looks' — the top 10 Home looks families hearted on this model / tower's flats; counts only")
+async def top_looks(kind: home1.Kind, oid: str, user=Depends(insight)):
+    x = await home1._get(kind, oid)
+    mids = [oid] if kind == "models" else [m["id"] async for m in db.models.find({"tower_id": oid, "deleted_at": None}, {"_id": 0, "id": 1})]
+    designs = {d["id"]: d async for d in db.home_designs.find({"model_id": {"$in": mids}}, {"_id": 0, "id": 1, "title": 1})}
+    n, names = {}, {}
+    async for r in db.card1_selections.find({"kind": "home", "key": {"$in": [f"hdesign:{i}" for i in designs]}}, {"_id": 0, "key": 1}):
+        t = (designs[r["key"].split(":", 1)[1]].get("title") or "").strip() or "My colours"
+        k = " ".join(t.lower().split())
+        n[k] = n.get(k, 0) + 1
+        names.setdefault(k, t)
+    site = await db.sites.find_one({"id": x.get("site_id")}, {"_id": 0, "test_only": 1})
+    top = sorted(n.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
+    return {"looks": [{"title": names[k], "hearts": c} for k, c in top], "total": sum(n.values()), "test_only": bool((site or {}).get("test_only"))}

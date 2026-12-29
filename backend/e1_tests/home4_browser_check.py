@@ -223,13 +223,72 @@ def home_notes(p):  # REQ-3098 · JRN-2308: Notes on the Home step file under th
     b.close()
 
 
+def model_page(p):  # REQ-3100/3101 · JRN-2310/2311: preview tile + Open site; Most hearted looks for the Owner, not for a Consultant
+    b, c, pg, errs = ctx_for(p, 1280, 900)
+    pg.goto(f"{BASE}/vv/models/{B['model']}")
+    pg.wait_for_selector('[data-testid="vv-home-preview-frame"]', timeout=30000)
+    pg.locator('[data-testid="vv-model-home-link"]').scroll_into_view_if_needed()
+    pg.wait_for_selector('[data-testid="vv-home-top-looks"]', timeout=20000)
+    href, target = pg.get_attribute('[data-testid="vv-home-open-site"]', "href"), pg.get_attribute('[data-testid="vv-home-open-site"]', "target")
+    with c.expect_page(timeout=20000) as np:
+        pg.click('[data-testid="vv-home-open-site"]')
+    for _ in range(60):
+        if np.value.url.startswith("https://"):
+            break
+        pg.wait_for_timeout(250)
+    tab = np.value.url
+    looks = pg.locator('[data-testid^="vv-home-top-look-"]').all_inner_texts()
+    pg.wait_for_timeout(2500)
+    pg.locator('[data-testid="vv-model-home-link"]').screenshot(path=f"{OUT}/model_home_box.png")
+    assert href.startswith("https://vv-interio-olive") and target == "_blank" and tab.startswith("https://vv-interio-olive") and looks, (href, tab, looks)
+    b.close()
+    b2 = p.chromium.launch(executable_path=SHELL)
+    c2 = b2.new_context(viewport={"width": 1280, "height": 900})
+    c2.request.post(f"{BASE}/api/auth/login", data={"email": "consultant@vvinterio.test", "password": "VVstudio#2026"})
+    pg2 = c2.new_page()
+    pg2.goto(f"{BASE}/vv/models/{B['model']}")
+    pg2.wait_for_selector('[data-testid="vv-model-home-link"]', timeout=30000)
+    pg2.wait_for_timeout(2500)
+    cons = pg2.locator('[data-testid="vv-home-top-looks"]').count()
+    out.append({"open site": tab, "top looks": looks, "consultant sees top looks": cons, "errors": errs})
+    assert cons == 0 and not errs
+    b2.close()
+
+
+def blocked(p):  # REQ-3102 · JRN-2312: a site that refuses frames — staff message, no Home on the TV
+    b, c, pg, errs = ctx_for(p, 1280, 800)
+    C = FX["c"]
+    deny = f"{BASE}/api/home1/tsite/deny"
+    c.request.put(f"{BASE}/api/vv/models/{C['model']}/home-link", data={"url": deny})
+    try:
+        pg.goto(f"{BASE}/vv/models/{C['model']}")
+        pg.click('[data-testid="vv-home-check-again"]')  # the page's own Connected check (10 s) + the server reads the site's frame headers
+        pg.wait_for_selector('[data-testid="vv-home-blocked"]', timeout=30000)
+        msg = pg.inner_text('[data-testid="vv-home-blocked"]')
+        assert pg.locator('[data-testid="vv-home-preview"]').count() == 0
+        pg.goto(f"{BASE}/vv/meet/{C['session']}?chapter=home")
+        pg.wait_for_selector('[data-testid="home-blocked"]', timeout=30000)
+        staff = pg.inner_text('[data-testid="home-blocked"]')
+        tc, tv = pair_tv(b, c, C["session"])
+        tv.wait_for_selector('[data-testid="tv-screen"]', timeout=30000)
+        tv.wait_for_timeout(2500)
+        on_tv = tv.locator('[data-testid="tv-home-site"]').count()
+        out.append({"model page": msg, "meeting (staff)": staff.split("\n")[0], "TV home": on_tv, "errors": errs})
+        assert "can't open inside the meeting" in msg and "can't open inside the meeting" in staff and on_tv == 0 and pg.locator('[data-testid="home-frame"]').count() == 0
+    finally:
+        c.request.post(f"{BASE}/api/present/{C['session']}/tv/end")
+        c.request.patch(f"{BASE}/api/present/{C['session']}", data={"chapter": "welcome"})
+        c.request.delete(f"{BASE}/api/vv/models/{C['model']}/home-link")
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage, tv_follow, kept_frame, home_notes):
+            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))

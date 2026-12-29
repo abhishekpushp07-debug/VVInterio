@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, Maximize2, Minimize2, RefreshCw } from "lucide-react";
-import { HOME_ALLOW, HOME_SANDBOX, readMsg } from "../../home/vvConnect";
+import { HOME_ALLOW, HOME_BLOCKED, HOME_SANDBOX, readMsg } from "../../home/vvConnect";
 import { HomeHeart } from "./HomeHeart";
 
 const SLOW_MS = 15000;
@@ -68,15 +68,18 @@ export function HomeStage({ home, sid, openLink, active = true, lead = null, tai
       {!full && active && lead}
       <h1 className={`min-w-0 flex-1 truncate font-serif text-base sm:text-lg md:text-xl ${full ? "text-white" : "text-ink"}`} data-testid="home-title">{title(st)}</h1>
       {!full && active && tail}
-      {sid && <HomeHeart sid={sid} home={home} st={st?.link ? st : null} frame={frame} dark={full} />}
+      {sid && !home.blocked && <HomeHeart sid={sid} home={home} st={st?.link ? st : null} frame={frame} dark={full} />}
       <button type="button" onClick={toggleFull} aria-label={full ? "Close full screen" : "Full screen"}
         className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors duration-150 ${full ? "bg-white text-ink hover:bg-white/85" : "bg-white/70 text-ink ring-1 ring-ink/10 hover:bg-white"}`} data-testid={full ? "home-fullscreen-close" : "home-fullscreen"}>
         {full ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}<span className="max-lg:sr-only">{full ? "Close full screen" : "Full screen"}</span></button>
     </div>
     <div className="relative min-h-0 w-full flex-1" data-testid="home-stage" data-full={full ? "true" : "false"}>
+      {home.blocked ? <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center" data-testid="home-blocked">  {/* REQ-3102: staff only; the TV gets no Home */}
+        <p className="max-w-xl font-serif text-2xl text-ink md:text-3xl">{HOME_BLOCKED}</p>
+        <a href={home.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-ink/70 underline underline-offset-4">Open the site in a new tab</a></div> : <>
       <iframe key={n} ref={frame} src={!home.connected && openLink ? openLink : home.url} title="Home" sandbox={HOME_SANDBOX} allow={HOME_ALLOW} referrerPolicy="no-referrer-when-downgrade"
         onLoad={() => { setLoaded(true); setSlow(false); }} className="block h-full w-full border-0" data-testid="home-frame" />
-      {!loaded && <Cover slow={slow} onRetry={retry} />}
+      {!loaded && <Cover slow={slow} onRetry={retry} />}</>}
     </div>
   </main>;
 }
