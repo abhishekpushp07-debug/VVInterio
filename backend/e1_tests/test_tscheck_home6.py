@@ -124,3 +124,13 @@ def test_retention_expires_only_unhearted_old_designs():  # REQ-3153 (dry-run li
     finally:
         db.home_designs.delete_many({"family_id": "h6-test"})
         db.card1_selections.delete_many({"id": "h6-sel"})
+
+
+def test_live_setup_home_section_req3156():
+    """REQ-3156 · JRN-2356: Live setup → Home sites (status only, never blocks 'all done'): links, connected, last capture, errors 7 d."""
+    from conftest import client_for
+    r = client_for("owner@vvinterio.test").get("/live1/setup")
+    assert r.status_code == 200
+    s = next(x for x in r.json()["steps"] if x["id"] == "home")
+    assert s["done"] is None and s["status_only"] and s["go"] == "/studio/home-sites"
+    assert set(s["detail"]) == {"links", "connected", "last_capture", "errors_7d"} and s["detail"]["connected"] <= s["detail"]["links"]

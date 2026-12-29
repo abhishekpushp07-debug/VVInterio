@@ -1,5 +1,6 @@
 """HOME H6: live readiness. Home-link guard (REQ-3148), test pages off in production (REQ-3149), per-meeting rate limit (REQ-3151)."""
 import os
+from datetime import datetime, timezone
 import time
 from urllib.parse import urlsplit
 
@@ -8,7 +9,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, Request
 
 import gal1
-from core import AppError
+from core import AppError, db
 
 TSITE_PATH = "/api/home1/tsite"
 OWN_REFUSED = "That link points to this app itself — use the published site's own address"
@@ -152,3 +153,20 @@ async def rollout(tests: bool = False, user=Depends(_editor())):
         for x in r["models"]:
             count[x["status"]] = count.get(x["status"], 0) + 1
     return {"towers": out, "count": count}
+
+
+async def health():
+    """REQ-3156 Live setup → Home: links, connected, last capture, Home errors in the last 7 days (test projects left out)."""
+    from datetime import timedelta
+    sites = [x["id"] async for x in db.sites.find({"vv1": True, "deleted_at": None, "test_only": {"$ne": True}}, {"_id": 0, "id": 1})]
+    q = {"site_id": {"$in": sites}, "deleted_at": None, "home_link.url": {"$exists": True}}
+    links = await db.towers.count_documents(q) + await db.models.count_documents(q)
+    qc = {**q, "home_link.check.connected": True}
+    connected = await db.towers.count_documents(qc) + await db.models.count_documents(qc)
+    mids = [m["id"] async for m in db.models.find({"site_id": {"$in": sites}}, {"_id": 0, "id": 1})]
+    last = await db.home_designs.find_one({"model_id": {"$in": mids}}, {"_id": 0, "at": 1}, sort=[("at", -1)])
+    since = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    path = {"$regex": "^/api/(home1|home2|home4|home6)/|/home-link"}
+    errs = await db.error_log.count_documents({"at": {"$gte": since}, "$or": [{"path": path}, {"what": {"$regex": "^HOME"}}]})
+    errs += await db.client_errors.count_documents({"at": {"$gte": since}, "$or": [{"url": {"$regex": "^/(home1|home2|home4|home6)/|/home-link"}}, {"message": {"$regex": "^Home"}}]})
+    return {"links": links, "connected": connected, "last_capture": (last or {}).get("at"), "errors_7d": errs}
