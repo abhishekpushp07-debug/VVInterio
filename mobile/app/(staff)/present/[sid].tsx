@@ -16,6 +16,9 @@ import { DreamPanel } from "@/src/p2/dream";
 import { SummaryNotes } from "@/src/p2/notes";
 import { NotesButton, noteStep, roomInView, StepNotesSummary } from "@/src/p2/notes2";
 import { Screen } from "@/src/screen";
+import { HomeStage, type HomeLink, type OpenLink } from "@/src/home/HomeStage";
+import { HomeLinkStatus } from "@/src/home/HomeExtras";
+import type { State } from "@/src/home/connect";
 import { NoteSheet, ShareSheet } from "@/src/sheets";
 import { makeStyles } from "@/src/theme";
 import { useToast } from "@/src/toast";
@@ -23,7 +26,7 @@ import { Banner, Btn, F, IconBtn, Loading, Seg } from "@/src/ui";
 
 // pages/p5/Stage.jsx CHAPTERS — Present 2.0 (PRE1; Colours lives in InDesign; — one plain chapter bar; keys unchanged so the TV and saved sessions follow)
 export const CHAPTERS = [
-  { key: "welcome", title: "Welcome" }, { key: "flat", title: "Your home" }, { key: "indesign", title: "InDesign" },
+  { key: "welcome", title: "Welcome" }, { key: "flat", title: "Staged" }, { key: "home", title: "Home" }, { key: "indesign", title: "InDesign" },  // HOME H5 REQ-3129–3131 (keys unchanged)
   { key: "inspiration", title: "Inspiration" }, { key: "jewels", title: "Home Jewels" }, { key: "customise", title: "Heart" }, { key: "review", title: "Summary" },
 ];
 
@@ -52,6 +55,16 @@ export default function Present() {
   const [jroom, setJroom] = useState<string | null>(null);  // "See Home Jewels for <Room>" from Heart  // HJ3: the chapter shows when the web shows it
   const { width } = useWindowDimensions();
   const done = useRef(new Set<string>());
+  // HOME H5: the flat model's Home site + the "InDesign in meeting" Owner switch (GET /home1/meetings/{sid}, same as the web)
+  const [hm, setHm] = useState<{ home: HomeLink | null; indesign: boolean } | undefined>(undefined);
+  const [openLink, setOpenLink] = useState<OpenLink>(null);
+  const tvQ = useRef<{ busy: boolean; next: any; space: string | null }>({ busy: false, next: null, space: null });
+  const tvHome = useCallback((st: State) => {  // REQ-3140: the TV follows — one PUT in flight, the latest design wins
+    const q = tvQ.current; q.space = st.space?.id || null; q.next = { link: st.link, space: st.space?.name || null, title: st.title || null };
+    if (q.busy) return;
+    const send = () => { const b = q.next; q.next = null; if (!b) { q.busy = false; return; } q.busy = true; api(`/home4/${sid}/tv-state`, { method: "PUT", body: b }).catch(() => {}).finally(send); };
+    send();
+  }, [sid]);
   // LIVE2 REQ-2646/2647: hardware back / swipe-back / browser back close one open level; at a chapter's top level ask first
   const [asking, setAsking] = useState(false);
   const [leaving, setLeaving] = useState<string | null>(null);
@@ -76,6 +89,7 @@ export default function Present() {
       if (r.ended_at) { toast("This meeting has ended"); leave(m ? `/customers/${m.family_id}?project=${m.project}` : `/families/${r.family_id}`, true); return; }
       setVv(m); setP(r); setF(fam);
     }).catch((e) => setErr(errMsg(e)));
+    api(`/home1/meetings/${sid}`).then(setHm).catch(() => setHm({ home: null, indesign: false }));
     api("/films").then((r) => setFilm(r.films.find((x: any) => x.welcome) || null)).catch(() => setFilm(null));
   }, [sid]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -92,12 +106,19 @@ export default function Present() {
   const finish = async () => { try { setEnd(await api(`/present/${sid}/end`, { method: "POST" })); } catch (e) { toast(errMsg(e), "error"); } };
 
   if (err) return <Screen testID="present-mode"><View style={s.pad}><Banner tone="red" text={err} testID="present-error" /><Btn kind="quiet" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/families"))} testID="present-back" /></View></Screen>;
-  if (!p || !f || film === undefined) return <Screen testID="present-mode"><Loading /></Screen>;
+  if (!p || !f || film === undefined || hm === undefined) return <Screen testID="present-mode"><Loading /></Screen>;
   const flat = f.flats.find((x: any) => x.unit_id === p.unit_id) || f.flats[0];
   const home = (vv ? `/customers/${vv.family_id}?project=${vv.project}` : `/families/${f.id}`) as any;
   const typed = !!flat?.flat_type;  // older families have a flat type; VV flats don't
-  const idx = CHAPTERS.findIndex((c) => c.key === p.chapter);
-  const next = CHAPTERS[idx + 1];
+  const homeOn = !!(hm.home && flat);
+  const chapters = CHAPTERS.filter((c) => (c.key !== "jewels" || jw || p.chapter === "jewels") && (c.key !== "indesign" || hm.indesign || p.chapter === "indesign")
+    && (c.key !== "home" || homeOn || p.chapter === "home"));
+  const idx = chapters.findIndex((c) => c.key === p.chapter);
+  const next = chapters[idx + 1];
+  const homePage = p.chapter === "home" && homeOn;
+  const step = noteStep(p.chapter, p.sub);
+  const noteRoom = () => (step === "homesite" ? (hm.home?.matches || {})[tvQ.current.space || ""] || null : roomInView() || p.focus?.p3_space || jroom || p.focus?.jewel_room || null);
+  const openHome = (link: string) => { setOpenLink((o) => ({ link, n: (o?.n || 0) + 1 })); sub({ focus: { home_link: link } }); go("home"); };
 
   return (
     <Screen testID="present-mode">
@@ -108,7 +129,7 @@ export default function Present() {
       <View style={s.header} testID="present-header">
         {!vv && <IconBtn name="chevron-left" label="Back to the family" onPress={() => leave(home)} testID="present-back-btn" />}
         <BrandMark size={36} testID="present-brand-mark" />
-        <NotesButton sid={sid} step={noteStep(p.chapter, p.sub)} room={() => roomInView() || p.focus?.p3_space || jroom || p.focus?.jewel_room || null} />
+        {!homePage && <NotesButton sid={sid} step={step} room={noteRoom} />}
         <Text style={s.fam} numberOfLines={1}>{vv ? "Present" : f.name}</Text>
         <IconBtn name="more-horizontal" label="Staff tools" onPress={() => setMenu(!menu)} testID="present-staff-menu" />
         <Btn label="End" onPress={finish} testID="end-meeting-btn" />
@@ -117,24 +138,28 @@ export default function Present() {
         <View style={s.menu} testID="present-staff-menu-content">
           <Btn kind="quiet" icon="share-2" label="Share with the family" onPress={() => { setMenu(false); setSheet("share"); }} testID="present-share" full />
           <Btn kind="quiet" icon="edit-3" label="Meeting note" onPress={() => { setMenu(false); setSheet("note"); }} testID="present-note" full />
+          {hm.home?.model_id && <View style={s.homeLink} testID="present-home-link"><Text style={s.eyebrow}>Home link · read only</Text><HomeLinkStatus modelId={hm.home.model_id} /></View>}
         </View>
       )}
-      <View style={s.bar}><Seg value={p.chapter} onChange={go} testID="chapter-bar" options={CHAPTERS.filter((c) => c.key !== "jewels" || jw || p.chapter === "jewels").map((c) => ({ value: c.key, label: c.key === "jewels" && width < 600 ? "Jewels" : c.title }))} /></View>
+      <View style={s.bar}><Seg value={p.chapter} onChange={go} testID="chapter-bar" options={chapters.map((c) => ({ value: c.key, label: c.key === "jewels" && width < 600 ? "Jewels" : c.title }))} /></View>
       {sticky && p.chapter === "inspiration" ? <View style={s.sticky} testID="present-sticky">{sticky}</View> : null}
       <ScrollCtx.Provider value={ctx}>
-      <ScrollView ref={scroll} contentContainerStyle={s.body} testID={`chapter-scroll-${p.chapter}`} onScroll={(e) => { offset.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={32}>
+      {!homePage && <ScrollView ref={scroll} contentContainerStyle={s.body} testID={`chapter-scroll-${p.chapter}`} onScroll={(e) => { offset.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={32}>
         {back && p.chapter === "inspiration" && <Btn kind="quiet" icon="arrow-left" label="Back to Heart" onPress={() => { setBack(false); setOrigin(inspo ? { space: inspo.space, cat: inspo.cat } : null); go("customise"); }} testID="back-to-heart" />}
         {p.chapter === "welcome" && <Welcome2 sid={sid} family={f.name} />}
+        {p.chapter === "home" && !homeOn && <View style={{ gap: 10 }} testID="chapter-home-none"><Text style={s.big}>Home</Text><Text style={s.muted}>This flat's model has no Home site yet. Add its link on the model page.</Text></View>}
         {p.chapter === "flat" && <Home3 sid={sid} />}
         {p.chapter === "indesign" && <InDesign sid={sid} sub={p.sub} onSub={(k) => sub({ sub: k })} fid={f.id} unitId={p.unit_id} patch={sub} />}
         {p.chapter === "inspiration" && <Inspiration key={inspoKey} sid={sid} init={inspo || { sub: p.sub, space: p.focus?.p3_space }} onSub={(k) => sub({ sub: k })} />}
         {p.chapter === "jewels" && <JewelStore key={jroom || "jw"} sid={sid} initRoom={jroom || p.focus?.jewel_room} onRoom={(room) => sub({ focus: { jewel_room: room, jewel_aisle: null } })} />}
-        {p.chapter === "customise" && <HeartHub onReview={() => go("review")} onJewels={jw ? (room) => { setJroom(room); sub({ focus: { jewel_room: room } }); go("jewels"); } : null} sid={sid} canConfirm={canReadSites(user?.role)} older={typed} name={f.name} focus={origin?.space} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onGo={(k, space, cat) => {
+        {p.chapter === "customise" && <HeartHub onOpenHome={homeOn ? openHome : undefined} onReview={() => go("review")} onJewels={jw ? (room) => { setJroom(room); sub({ focus: { jewel_room: room } }); go("jewels"); } : null} sid={sid} canConfirm={canReadSites(user?.role)} older={typed} name={f.name} focus={origin?.space} onScrollTo={(y) => { scroll.current?.scrollTo({ y, animated: false }); setOrigin(null); }} onGo={(k, space, cat) => {
           setInspo({ sub: k, space, cat }); setInspoKey((n) => n + 1); setBack(true); sub({ sub: k, focus: { p3_space: space, p3_cat: cat || null } }); go("inspiration");
         }} />}
         {p.chapter === "review" && <><Summary3 sid={sid} fid={f.id} unitId={flat?.unit_id} family={f.name} staff={canReadSites(user?.role)} /><View style={{ gap: 18, marginTop: 18 }}><DreamPanel sid={sid} /><StepNotesSummary sid={sid} /><SummaryNotes sid={sid} /></View></>}
         {next && <Btn kind="quiet" icon="arrow-right" label={`Next: ${next.title}`} onPress={() => go(next.key)} testID="present-next-btn" full />}
-      </ScrollView>
+      </ScrollView>}
+      {homeOn && <HomeStage key={hm.home!.url} home={hm.home!} sid={sid} openLink={openLink} active={homePage} onState={tvHome}
+        notes={step === "homesite" ? <NotesButton sid={sid} step={step} room={noteRoom} /> : null} />}
       </ScrollCtx.Provider>
       <Modal visible={asking} transparent animationType="fade" onRequestClose={() => setAsking(false)}>
         <View style={s.leaveWrap}>
@@ -187,4 +212,5 @@ const useStyles = makeStyles((c) => ({
   eyebrow: { fontFamily: F.bold, fontSize: 11, letterSpacing: 1.6, textTransform: "uppercase", color: c.muted },
   big: { fontFamily: F.serif, fontSize: 40, color: c.onSurface },
   muted: { fontFamily: F.sans, fontSize: 14, color: c.muted },
+  homeLink: { gap: 6, padding: 12, borderRadius: 18, backgroundColor: c.surfaceSecondary, borderWidth: 1, borderColor: c.border },
 }));
