@@ -88,3 +88,13 @@ All test projects you may have seen on preview (names starting with "uitest") ex
 - VV → Customers tab: VV customers are normal families with `project_scope` = the VV site id (same family engine). Main Families hides them with a one-line note; an old family URL of a VV family opens its VV profile.
 - New collection `vvc1_adopted` (Owner "Move a family in" — what Undo needs). No data migration; existing families are untouched until the Owner moves one in.
 - Attachments go to object storage under `vvc1/<family id>/`.
+
+## 9. HOME H1–H6 — Home sites in the meeting (VV Connect) — 29 Dec 2026
+- **No new keys and no new environment values.** Home uses the existing session cookie, object storage and Mongo. Production is detected the way the app already does it (`gal1.production`: `APP_URL` / the request host is not a preview or local host).
+- **New collections** (created on first use, no migration): `home_designs` (hearted Home designs; picture + swatches in object storage under the existing `home2` source), plus a `home` block on each version's confirm snapshot. Towers / models gain an optional `home_link` field.
+- **Fonts for connected sites:** `GET /api/home4/fonts.css` answers with `Access-Control-Allow-Origin: *` and `Cache-Control: public, max-age=86400`; it only `@import`s Google Fonts (Cormorant Garamond + Manrope). Nothing private is in it.
+- **Frame origins:** our app sends no `frame-src` CSP, so any https Home link can load in the frame. The Home **site** must allow being framed by our domain (no `X-Frame-Options: DENY/SAMEORIGIN`, no `frame-ancestors` that leaves us out). Studio shows "This site can't open inside the meeting" when it doesn't; Test my site shows the same as ✗ "Opens in a frame".
+- **Messages:** the frame and our page talk with `postMessage` only; we accept messages from the saved link's exact origin and reply only to that origin.
+- **Production safety (H6):** links to our own domain, preview hosts, localhost and private / link-local addresses are refused on production (DNS resolved server-side); the T-site, `/deny` and `/hang` test pages answer 404 on production; captures and screenshot uploads are rate-limited to 30 a minute per meeting. Details: `home6/security.md`.
+- **Retention:** un-hearted Home designs older than 30 days are dropped by the existing `tidy_orphans.py` run, and then their pictures if no confirmed version or other record holds them. Zoom pictures are memory-only (15 min) and are never stored.
+- **The Owner, after publish:** paste the "Copy update" text into ChatGPT for OLIVE (and each later site), republish the site, then press **Test my site** on the Olive tower/model box. All ✓ = ready.
