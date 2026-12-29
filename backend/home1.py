@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, Depends
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 import mod1
 import vv1
@@ -86,22 +86,72 @@ async def _model(mid):
     return m
 
 
-def link_out(m):
-    h = m.get("home_link")
+async def _tower(tid):
+    t = await db.towers.find_one({"id": tid}, {"_id": 0})
+    if not t:
+        raise AppError(404, "That tower isn't here any more")
+    return t
+
+
+async def _get(kind, oid):
+    return await (_model(oid) if kind == "models" else _tower(oid))
+
+
+async def tower_of(m):
+    return await db.towers.find_one({"id": m.get("tower_id")}, {"_id": 0, "id": 1, "name": 1, "home_link": 1}) if m and m.get("tower_id") else None
+
+
+def effective(m, t):
+    """REQ-3082: the model's own Home link, else its tower's. Checks + space matches stay per model, against the link it uses."""
+    own = (m or {}).get("home_link")
+    if own:
+        return {**own, "inherited": False}
+    th = (t or {}).get("home_link")
+    if not th:
+        return None
+    ht = m.get("home_tower") if (m.get("home_tower") or {}).get("url") == th["url"] else None
+    chk = (ht or {}).get("check") or th.get("check")
+    auto = auto_match((chk or {}).get("spaces") or [], m.get("spaces") or [])
+    matches = {**auto, **((ht or {}).get("matches") or {})}
+    return {**th, "check": chk, "matches": matches, "inherited": True, "tower_id": t["id"], "tower_name": t.get("name")}
+
+
+def link_out(m, t=None, tower=False):
+    if tower:
+        h = (t or {}).get("home_link")
+        if not h:
+            return {"link": None}
+        chk = h.get("check") or {}
+        return {"link": {"url": h["url"], "origin": h["origin"], "by": h.get("by"), "at": h.get("at"), "inherited": False,
+                         "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "spaces": [{"id": s["id"], "name": s["name"], "match": None} for s in chk.get("spaces") or []]} if chk else None},
+                "model_spaces": []}
+    h = effective(m, t)
     spaces = sorted(m.get("spaces") or [], key=lambda s: s.get("order", 0))
+    ms = [{"id": s["id"], "name": s["name"]} for s in spaces]
+    tw = {"tower": {"id": t["id"], "name": t.get("name"), "has_link": bool(t.get("home_link"))}} if t else {}
     if not h:
-        return {"link": None, "model_spaces": [{"id": s["id"], "name": s["name"]} for s in spaces]}
+        return {"link": None, "model_spaces": ms, **tw}
     chk = h.get("check") or {}
     matches = h.get("matches") or {}
     site = [{"id": s["id"], "name": s["name"], "match": matches.get(s["id"])} for s in chk.get("spaces") or []]
-    return {"link": {"url": h["url"], "origin": h["origin"], "by": h.get("by"), "at": h.get("at"),
+    return {"link": {"url": h["url"], "origin": h["origin"], "by": h.get("by"), "at": h.get("at"), "inherited": h["inherited"], "tower_name": h.get("tower_name"),
                      "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "spaces": site} if chk else None},
-            "model_spaces": [{"id": s["id"], "name": s["name"]} for s in spaces]}
+            "model_spaces": ms, **tw}
 
 
-@router.get("/vv/models/{mid}/home-link", summary="HOME1: the model's Home link, its Connected check and space matches")
-async def get_link(mid: str, user=Depends(viewer)):
-    return link_out(await _model(mid))
+async def out_for(kind, oid):
+    if kind == "towers":
+        return link_out(None, await _tower(oid), tower=True)
+    m = await _model(oid)
+    return link_out(m, await tower_of(m))
+
+
+Kind = Literal["models", "towers"]
+
+
+@router.get("/vv/{kind}/{oid}/home-link", summary="HOME1: a model's (own or its tower's) / a tower's Home link, Connected check and space matches")
+async def get_link(kind: Kind, oid: str, user=Depends(viewer)):
+    return await out_for(kind, oid)
 
 
 class LinkIn(BaseModel):
@@ -112,32 +162,38 @@ def until():
     return (datetime.now(timezone.utc) + timedelta(days=vv1.UNDO_DAYS)).isoformat()
 
 
-@router.put("/vv/models/{mid}/home-link", summary="HOME1 (Owner / Designer): save or edit the model's Home link (https only); Undo from History")
-async def save_link(mid: str, b: LinkIn, user=Depends(editor)):
+async def _log(kind, x, what, user, prev, code):
+    site = x.get("site_id")
+    cid = uid()
+    await vv1.log(site, code, f"{x['name']}: {what}", user, x.get("tower_id") if kind == "models" else x["id"], id=cid, coll=kind, oid=x["id"],
+                  model_id=x["id"] if kind == "models" else None, prev=prev, undo_until=until())
+    return cid
+
+
+@router.put("/vv/{kind}/{oid}/home-link", summary="HOME1 (Owner / Designer): save or edit a model's or a tower's Home link (https only); Undo from History")
+async def save_link(kind: Kind, oid: str, b: LinkIn, user=Depends(editor)):
     url, origin = clean_link(b.url)
-    m = await _model(mid)
-    prev = m.get("home_link")
+    x = await _get(kind, oid)
+    prev = x.get("home_link")
     keep = prev and prev.get("origin") == origin
     h = {"url": url, "origin": origin, "by": user["name"], "at": now_iso(), "check": (prev or {}).get("check") if keep else None, "matches": (prev or {}).get("matches") if keep else {}}
-    await db.models.update_one({"id": mid}, {"$set": {"home_link": h, "updated_at": now_iso(), "updated_by": user["name"]}})
-    cid = uid()
-    await vv1.log(m["site_id"], "home_set", f"{m['name']}: Home link {'changed' if prev else 'added'}", user, m.get("tower_id"), id=cid, model_id=mid, prev=prev, undo_until=until())
-    return {**link_out({**m, "home_link": h}), "undo_id": cid}
+    await db[kind].update_one({"id": oid}, {"$set": {"home_link": h, "updated_at": now_iso(), "updated_by": user["name"]}})
+    cid = await _log(kind, x, f"Home link {'changed' if prev else 'added'}", user, prev, "home_set")
+    return {**await out_for(kind, oid), "undo_id": cid}
 
 
-@router.delete("/vv/models/{mid}/home-link", summary="HOME1 (Owner / Designer): delete the model's Home link (Undo 10 s; History restore for 30 days)")
-async def delete_link(mid: str, user=Depends(editor)):
-    m = await _model(mid)
-    if not m.get("home_link"):
+@router.delete("/vv/{kind}/{oid}/home-link", summary="HOME1 (Owner / Designer): delete a model's or tower's own Home link (Undo 10 s; History restore for 30 days)")
+async def delete_link(kind: Kind, oid: str, user=Depends(editor)):
+    x = await _get(kind, oid)
+    if not x.get("home_link"):
         raise AppError(404, "There is no Home link to delete")
-    await db.models.update_one({"id": mid}, {"$set": {"home_link": None, "updated_at": now_iso(), "updated_by": user["name"]}})
-    cid = uid()
-    await vv1.log(m["site_id"], "home_remove", f"{m['name']}: Home link deleted", user, m.get("tower_id"), id=cid, model_id=mid, prev=m["home_link"], undo_until=until())
+    await db[kind].update_one({"id": oid}, {"$set": {"home_link": None, "updated_at": now_iso(), "updated_by": user["name"]}})
+    cid = await _log(kind, x, "Home link deleted", user, x["home_link"], "home_remove")
     return {"removed": True, "undo_id": cid}
 
 
 async def _undo_link(x, user):
-    await db.models.update_one({"id": x["model_id"]}, {"$set": {"home_link": x.get("prev")}})
+    await db[x.get("coll") or "models"].update_one({"id": x.get("oid") or x["model_id"]}, {"$set": {"home_link": x.get("prev")}})
     return {"message": "Home link restored" if x.get("prev") else "Home link removed"}
 
 
@@ -156,19 +212,26 @@ class CheckIn(BaseModel):
     spaces: List[SpaceIn] = Field(default_factory=list, max_length=60)
 
 
-@router.put("/vv/models/{mid}/home-link/check", summary="HOME1: save the Connected check result (from the page's hidden frame) and auto-match spaces by name")
-async def save_check(mid: str, b: CheckIn, user=Depends(editor)):
-    m = await _model(mid)
-    h = m.get("home_link")
+@router.put("/vv/{kind}/{oid}/home-link/check", summary="HOME1: save the Connected check result (from the page's hidden frame); models auto-match spaces by name")
+async def save_check(kind: Kind, oid: str, b: CheckIn, user=Depends(editor)):
+    x = await _get(kind, oid)
+    t = await tower_of(x) if kind == "models" else x
+    h = x.get("home_link") if kind == "towers" else effective(x, t)
     if not h or clean_link(b.url)[0] != h["url"]:
         raise AppError(409, "The Home link changed — check again")
     spaces = [s.model_dump() for s in b.spaces] if b.connected else []
-    old = h.get("matches") or {}
-    auto = auto_match(spaces, m.get("spaces") or [])
-    matches = {s["id"]: old.get(s["id"], auto.get(s["id"])) for s in spaces} if spaces else old
     chk = {"connected": b.connected, "spaces": spaces, "checked_at": now_iso()}
-    await db.models.update_one({"id": mid}, {"$set": {"home_link.check": chk, "home_link.matches": matches}})
-    return link_out({**m, "home_link": {**h, "check": chk, "matches": matches}})
+    if kind == "towers":
+        await db.towers.update_one({"id": oid}, {"$set": {"home_link.check": chk}})
+        return await out_for(kind, oid)
+    old = h.get("matches") or {}
+    auto = auto_match(spaces, x.get("spaces") or [])
+    matches = {s["id"]: old.get(s["id"], auto.get(s["id"])) for s in spaces} if spaces else old
+    if h["inherited"]:
+        await db.models.update_one({"id": oid}, {"$set": {"home_tower": {"url": h["url"], "check": chk, "matches": matches}}})
+    else:
+        await db.models.update_one({"id": oid}, {"$set": {"home_link.check": chk, "home_link.matches": matches}})
+    return await out_for(kind, oid)
 
 
 class MatchIn(BaseModel):
@@ -176,29 +239,41 @@ class MatchIn(BaseModel):
     model_space: Optional[str] = None
 
 
+async def remember_match(m, site_space, model_space):
+    """Per model, against the link that model uses (its own, else its tower's)."""
+    h = effective(m, await tower_of(m))
+    if not h:
+        return
+    if h["inherited"]:
+        ht = m.get("home_tower") if (m.get("home_tower") or {}).get("url") == h["url"] else {"url": h["url"], "check": h.get("check"), "matches": h.get("matches") or {}}
+        await db.models.update_one({"id": m["id"]}, {"$set": {"home_tower": {**ht, "matches": {**(ht.get("matches") or {}), site_space: model_space}}}})
+    else:
+        await db.models.update_one({"id": m["id"], "home_link.url": h["url"]}, {"$set": {f"home_link.matches.{site_space}": model_space}})
+
+
 @router.put("/vv/models/{mid}/home-link/match", summary="HOME1: change which model space a site space files under (saved per model)")
 async def save_match(mid: str, b: MatchIn, user=Depends(editor)):
     m = await _model(mid)
-    h = m.get("home_link")
+    h = effective(m, await tower_of(m))
     if not h or not any(s["id"] == b.site_space for s in (h.get("check") or {}).get("spaces") or []):
         raise AppError(404, "That site space isn't in the last check")
     if b.model_space and not any(s["id"] == b.model_space for s in m.get("spaces") or []):
         raise AppError(400, "Pick one of this model's spaces")
-    await db.models.update_one({"id": mid}, {"$set": {f"home_link.matches.{b.site_space}": b.model_space}})
-    return link_out(await _model(mid))
+    await remember_match(m, b.site_space, b.model_space)
+    return await out_for("models", mid)
 
 
-def resolved(m):
-    h = (m or {}).get("home_link")
+async def resolve(m):
+    h = effective(m, await tower_of(m)) if m else None
     if not h:
         return None
     chk = h.get("check") or {}
-    return {"url": h["url"], "origin": h["origin"], "model_id": m["id"], "connected": bool(chk.get("connected")),
+    return {"url": h["url"], "origin": h["origin"], "model_id": m["id"], "connected": bool(chk.get("connected")), "inherited": h["inherited"],
             "spaces": chk.get("spaces") or [], "matches": h.get("matches") or {}}
 
 
 async def pack_rows(u, m, out):
-    out["home"] = resolved(m)
+    out["home"] = await resolve(m)
 
 
 mod1.PACK_HOOKS.append(pack_rows)
@@ -206,7 +281,7 @@ mod1.PACK_HOOKS.append(pack_rows)
 
 @router.get("/home1/meetings/{sid}", summary="HOME1: the meeting's Home site (the flat's model Home link) + whether InDesign shows")
 async def meeting_home(sid: str, user=Depends(viewer)):
-    return {"home": resolved(await session_model(sid)), "indesign": await indesign_in_meeting()}
+    return {"home": await resolve(await session_model(sid)), "indesign": await indesign_in_meeting()}
 
 
 async def session_model(sid):

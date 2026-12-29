@@ -42,32 +42,39 @@ function Status({ d, checking, onCheck }) {
   </div>;
 }
 
-export function HomeLinkBox({ m }) {
+export function HomeLinkBox({ m, tower }) {  // REQ-3082: the same box on a model (own link, else its tower's) and on a tower
+  const kind = tower ? "towers" : "models";
+  const x = tower || m;
+  const base = `/vv/${kind}/${x.id}/home-link`;
+  const [own, setOwn] = useState(false);
   const [d, setD] = useState(null);
   const [url, setUrl] = useState("");
   const [err, setErr] = useState("");
   const [checking, setChecking] = useState(null);
-  const load = useCallback(() => api.get(`/vv/models/${m.id}/home-link`).then((r) => { setD({ ...r.data, can_edit: m.can_edit }); setUrl(r.data.link?.url || ""); }).catch((e) => setErr(errMsg(e))), [m.id, m.can_edit]);
+  const load = useCallback(() => api.get(base).then((r) => { setD({ ...r.data, can_edit: x.can_edit }); setUrl(r.data.link && !r.data.link.inherited ? r.data.link.url : ""); }).catch((e) => setErr(errMsg(e))), [base, x.can_edit]);
   useEffect(() => { load(); }, [load]);
   const done = useCallback(async (r) => { const link = checking; setChecking(null);
-    try { const res = await api.put(`/vv/models/${m.id}/home-link/check`, { url: link.url, ...r }); setD({ ...res.data, can_edit: m.can_edit }); } catch (e) { toast.error(errMsg(e)); } }, [checking, m.id, m.can_edit]);
+    try { const res = await api.put(`${base}/check`, { url: link.url, ...r }); setD({ ...res.data, can_edit: x.can_edit }); } catch (e) { toast.error(errMsg(e)); } }, [checking, base, x.can_edit]);
   const save = async (e) => { e.preventDefault(); setErr("");
-    try { const r = await api.put(`/vv/models/${m.id}/home-link`, { url }); setD({ ...r.data, can_edit: m.can_edit }); setUrl(r.data.link.url); toast.success("Home link saved"); setChecking(r.data.link); } catch (er) { setErr(errMsg(er)); } };
+    try { const r = await api.put(base, { url }); setOwn(false); setD({ ...r.data, can_edit: x.can_edit }); setUrl(r.data.link.url); toast.success("Home link saved"); setChecking(r.data.link); } catch (er) { setErr(errMsg(er)); } };
   const copy = async () => { if (await copyText(VV_CONNECT_INSTRUCTION)) toast.success("Instruction copied"); else toast.error("Couldn't copy — select the text instead"); };
   if (!d) return err ? <p className="text-sm text-[#A2384B]">{err}</p> : null;
-  return <section id="vv-target-home" className="glass rounded-[24px] p-6" data-testid="vv-model-home-link">
+  return <section id="vv-target-home" className="glass rounded-[24px] p-6" data-testid={tower ? "vv-tower-home-link" : "vv-model-home-link"}>
     <h2 className="mb-1 flex items-center gap-2 text-base font-semibold md:text-lg"><Home className="h-4 w-4 vv-text" />Home link
-      {d.link && <ItemActions name="Home link" canEdit={d.can_edit} className="ml-auto" testid="vv-home-link" onEdit={() => document.querySelector('[data-testid="vv-home-link-input"]')?.focus()}
-        onDelete={async () => { const r = await api.delete(`/vv/models/${m.id}/home-link`); setUrl(""); load(); return r; }}
+      {d.link && !d.link.inherited && <ItemActions name="Home link" canEdit={d.can_edit} className="ml-auto" testid="vv-home-link" onEdit={() => document.querySelector('[data-testid="vv-home-link-input"]')?.focus()}
+        onDelete={async () => { const r = await api.delete(base); setUrl(""); load(); return r; }}
         onUndo={(r) => api.post(`/vv/changes/${r.data.undo_id}/undo`).then(load)} />}</h2>
-    <p className="mb-4 text-sm text-ink/60">The model's own Home design site. The meeting shows it exactly as published, in the Home chapter.</p>
-    {d.can_edit ? <form onSubmit={save} className="flex gap-2">
+    <p className="mb-4 text-sm text-ink/60">{tower ? "Every model in this tower without its own Home link uses this one." : "The model's own Home design site (else its tower's)."} The meeting shows it exactly as published, in the Home chapter.</p>
+    {d.link?.inherited && <div className="mb-3 flex flex-wrap items-center gap-2 rounded-2xl bg-white/60 px-4 py-2.5 text-sm" data-testid="vv-home-inherited">
+      <span className="min-w-0 flex-1">Using <b>{d.link.tower_name}</b> tower's Home link</span>
+      {d.can_edit && !own && <VvQuiet onClick={() => setOwn(true)} className="min-h-[40px]" data-testid="vv-home-set-own">Set its own link</VvQuiet>}</div>}
+    {d.can_edit && (!d.link?.inherited || own) ? <form onSubmit={save} className="flex gap-2">
       <input value={url} onChange={(e) => { setUrl(e.target.value); setErr(""); }} placeholder="https://… Home site link" inputMode="url" className="glass min-h-[44px] min-w-0 flex-1 rounded-2xl px-4 text-sm text-ink" data-testid="vv-home-link-input" />
       <VvButton type="submit" disabled={!url.trim() || !!checking} data-testid="vv-home-link-save">Save</VvButton></form>
       : d.link ? <a href={d.link.url} target="_blank" rel="noreferrer" className="break-all text-sm vv-text underline" data-testid="vv-home-link-url">{d.link.url}</a> : <p className="text-sm text-ink/50" data-testid="vv-home-link-none">No Home link yet.</p>}
     {err && <p className="mt-2 text-sm font-semibold text-[#A2384B]" role="alert" data-testid="vv-home-link-error">{err}</p>}
     {d.link && <Status d={d} checking={!!checking} onCheck={() => setChecking(d.link)} />}
-    {d.link?.check?.spaces?.length > 0 && <Matches mid={m.id} d={d} setD={(x) => setD({ ...x, can_edit: m.can_edit })} />}
+    {d.link?.check?.spaces?.length > 0 && !tower && <Matches mid={m.id} d={d} setD={(v) => setD({ ...v, can_edit: x.can_edit })} />}
     <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-4"><VvQuiet onClick={copy} className="min-h-[44px]" data-testid="vv-home-copy-instruction"><Copy className="h-4 w-4" />Copy instruction</VvQuiet>
       <span className="text-xs text-ink/55">Paste it into ChatGPT with the site, so its ♥ can save designs here.</span></div>
     {checking && <HiddenCheck link={checking} onDone={done} />}

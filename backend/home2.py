@@ -110,7 +110,7 @@ def data_url_bytes(u, limit, what):
 async def meeting(sid):
     s, fid, uid = await card1.ctx(sid)
     m = await home1.session_model(sid)
-    h = home1.resolved(m)
+    h = await home1.resolve(m)
     if not h:
         raise AppError(409, "This flat's model has no Home site", code="no_home")
     return s, fid, uid, m, h
@@ -128,8 +128,8 @@ async def room_for(m, h, fid, uid, site_space, room_id):
     if room_id:
         if room_id not in spaces:
             raise AppError(400, "That space is not in this flat", fields=["room_id"])
-        if site_space.get("id"):  # REQ-3056: remember the answer for this model
-            await db.models.update_one({"id": m["id"], "home_link.url": h["url"]}, {"$set": {f"home_link.matches.{site_space['id']}": room_id}})
+        if site_space.get("id"):  # REQ-3056: remember the answer for this model (against the link it uses: own or tower's)
+            await home1.remember_match(m, site_space["id"], room_id)
         return room_id, spaces[room_id]
     rid = (h.get("matches") or {}).get(site_space.get("id"))
     if rid in spaces:

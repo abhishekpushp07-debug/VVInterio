@@ -4,6 +4,7 @@ import { CheckSquare, ClipboardPaste, Search, X } from "lucide-react";
 import { toast } from "sonner";
 import { Switch } from "../../components/ui/switch";
 import { api, errMsg } from "../../lib/api";
+import { HomeLinkBox } from "./homeLink";
 import { Changes, InlineName, Progress, VvButton, VvQuiet, VvShell, WalkLink } from "./kit";
 import { AddFlat, EditFlat, PasteCodes } from "./flats";
 import { ModelSelect, Models, liveModels } from "./models";
@@ -108,8 +109,9 @@ export default function VvTower() {
           {floors.map((f) => <Floor key={f.floor ?? "none"} f={f} picking={picking} sel={sel} toggle={toggle} open={(x) => setEdit(x)}
             rows={rows && !picking} models={d.models} canEdit={d.can_edit} tid={tid} reload={load} />)}
         </div>
-        <aside className="lg:sticky lg:top-6 lg:self-start">
+        <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
           <WalkLink key={t.walkthrough?.url || "none"} walk={t.walkthrough} canEdit={d.can_edit} path={`/vv/towers/${tid}/walkthrough`} onSaved={load} testid="vv-tower-walk" />
+          <HomeLinkBox key={`h${tick}`} tower={{ id: tid, can_edit: d.can_edit }} />
         </aside>
       </div>
       <SharedPatterns kind="tower" oid={tid} onChange={load} stamp={tick} />

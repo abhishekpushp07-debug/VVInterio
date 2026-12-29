@@ -141,7 +141,7 @@ def test_tsite_and_openapi(o):
     t = requests.get(f"{BASE}/api/home1/tsite", timeout=20)
     assert t.status_code == 200 and "TEST-ONLY" in t.text and "vv: \"home\", v: 1" in t.text and "x-frame-options" not in {k.lower() for k in t.headers}
     spec = requests.get(f"{BASE}/api/openapi.json", timeout=30)
-    assert spec.status_code == 200 and "/api/home1/tsite" not in spec.json()["paths"] and "/api/vv/models/{mid}/home-link" in spec.json()["paths"]
+    assert spec.status_code == 200 and "/api/home1/tsite" not in spec.json()["paths"] and "/api/vv/{kind}/{oid}/home-link" in spec.json()["paths"]
 
 
 def test_instruction_text_single_source():
@@ -152,3 +152,35 @@ def test_instruction_text_single_source():
     assert body == "\n".join(lines)  # REQ-3038 / REQ-3074: the exact text, one copy in the code
     hits = [p for p, _, fs in os.walk("/app/frontend/src") for f in fs if f.endswith((".js", ".jsx")) and "Please add \"VV Connect\"" in open(os.path.join(p, f)).read()]
     assert len(hits) == 1
+
+
+def test_tower_link_inherited_overridden_and_undo(o):
+    """REQ-3082 / JRN-2292: the tower's Home link reaches every model without its own; a model's own link wins; delete + Undo."""
+    tid, home = FX["tower"], lambda x: o.get(f"/home1/meetings/{x['session']}").json()["home"]
+    try:
+        for who in ("consultant", "frontdesk", "estimator"):
+            assert client_for(f"{who}@vvinterio.test").put(f"/vv/towers/{tid}/home-link", json={"url": "https://tower.example.org/"}).status_code == 403
+        assert o.put(f"/vv/towers/{tid}/home-link", json={"url": "http://tower.example.org/"}).status_code == 400
+        r = o.put(f"/vv/towers/{tid}/home-link", json={"url": "https://tower.example.org/site/#living/1"})
+        assert r.status_code == 200 and r.json()["link"]["url"] == "https://tower.example.org/site/#living/1"
+        c = home(C)
+        assert c["url"] == "https://tower.example.org/site/#living/1" and c["inherited"] is True
+        assert home(A)["url"] == FX["tsite"] and home(B)["origin"].startswith("https://vv-interio-olive") and home(A)["inherited"] is False
+        g = o.get(f"/vv/models/{C['model']}/home-link").json()
+        assert g["link"]["inherited"] and g["link"]["tower_name"] and g["tower"]["has_link"]
+        assert o.get(f"/vv/flats/{C['unit']}/pack").json()["home"]["url"] == c["url"]  # pack resolver: flat → model → tower
+        ck = o.put(f"/vv/models/{C['model']}/home-link/check", json={"url": c["url"], "connected": True, "spaces": [{"id": "living", "name": "Living & Dining"}, {"id": "puja", "name": "Puja"}]}).json()
+        sp = {s["name"]: s["id"] for s in db.models.find_one({"id": C["model"]})["spaces"]}
+        assert {s["id"]: s["match"] for s in ck["link"]["check"]["spaces"]} == {"living": sp["Living room"], "puja": None}  # per model, against the tower link
+        assert o.put(f"/vv/models/{C['model']}/home-link/match", json={"site_space": "puja", "model_space": sp["Balcony"]}).status_code == 200
+        assert home(C)["matches"]["puja"] == sp["Balcony"] and not db.towers.find_one({"id": tid})["home_link"].get("matches")
+        own = o.put(f"/vv/models/{C['model']}/home-link", json={"url": "https://own.example.org/"})
+        assert own.status_code == 200 and home(C)["url"] == "https://own.example.org/" and home(C)["inherited"] is False  # the model's own link overrides
+        assert o.delete(f"/vv/models/{C['model']}/home-link").status_code == 200 and home(C)["url"] == "https://tower.example.org/site/#living/1"
+        d = o.delete(f"/vv/towers/{tid}/home-link")
+        assert d.status_code == 200 and home(C) is None and home(A)["url"] == FX["tsite"] and home(B) is not None  # only inheriting models lose Home
+        assert o.post(f"/vv/changes/{d.json()['undo_id']}/undo").status_code == 200
+        assert home(C)["url"] == "https://tower.example.org/site/#living/1" and home(C)["matches"]["puja"] == sp["Balcony"]
+    finally:
+        db.towers.update_one({"id": tid}, {"$set": {"home_link": None}})
+        db.models.update_one({"id": C["model"]}, {"$set": {"home_link": None}, "$unset": {"home_tower": ""}})

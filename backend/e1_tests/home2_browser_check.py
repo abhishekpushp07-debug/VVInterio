@@ -212,11 +212,45 @@ def heart_page_and_share(p):
     b.close()
 
 
+def tower_link(p):  # REQ-3082 / JRN-2292
+    b, c, pg, errs = ctx_for(p, 1280, 900)
+    C, tid = FX["c"], FX["tower"]
+    try:
+        pg.goto(f"{BASE}/vv/towers/{tid}")
+        box = pg.locator('[data-testid="vv-tower-home-link"]')
+        box.wait_for(timeout=30000)
+        walk = pg.locator('[data-testid^="vv-tower-walk"]').first.bounding_box()
+        assert box.bounding_box()["y"] > walk["y"]  # right after the Walkthrough box
+        inp = pg.locator('[data-testid="vv-tower-home-link"] [data-testid="vv-home-link-input"]')
+        inp.scroll_into_view_if_needed()
+        inp.fill(FX["olive"])
+        inp.press("Enter")
+        pg.wait_for_selector('[data-testid="vv-tower-home-link"] [data-testid="vv-home-not-connected"]', timeout=20000)
+        pg.goto(f"{BASE}/vv/models/{C['model']}")
+        pg.wait_for_selector('[data-testid="vv-home-inherited"]', timeout=30000)
+        txt = pg.inner_text('[data-testid="vv-home-inherited"]')
+        assert "tower's Home link" in txt and pg.locator('[data-testid="vv-home-set-own"]').count() == 1
+        pg.goto(f"{BASE}/vv/meet/{C['session']}?chapter=home")
+        try:
+            pg.wait_for_selector('[data-testid="home-frame"]', timeout=25000)
+        except Exception:
+            pg.screenshot(path="/tmp/home2_tower_fail.jpg")
+            raise AssertionError(f"no Home frame on meeting C: {pg.url} {pg.inner_text('body')[:300]}")
+        assert pg.get_attribute('[data-testid="home-frame"]', "src").startswith("https://vv-interio-olive")
+        out.append({"tower link": txt, "meeting C": "Home shows the tower's OLIVE link", "errors": errs})
+        assert not errs, errs
+    finally:
+        c.request.delete(f"{BASE}/api/vv/towers/{tid}/home-link")
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
-            for f in (tsite_sizes, menu_remove_and_which_space, misbehaving_sites, olive_fallback, heart_page_and_share):
-                f(p)
+            only = [a for a in sys.argv[1:]]
+            for f in (tower_link, tsite_sizes, menu_remove_and_which_space, misbehaving_sites, olive_fallback, heart_page_and_share):
+                if not only or f.__name__ in only:
+                    f(p)
         print(json.dumps(out, indent=1))
         print("PASS")
     except Exception as e:  # noqa: BLE001
