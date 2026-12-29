@@ -15,6 +15,7 @@ import { Sheet } from "@/src/vv/parts";
 import { ZoomViewer, type ViewItem } from "@/src/ZoomViewer";
 import { DreamPanel } from "./dream";
 import { ItemNote, useAskKeep } from "./notes2";
+import { Chips, HomeExtras } from "@/src/home/HomeExtras";
 
 const FAIL = "Couldn't save — try again";
 const BOOK_FAIL = "Couldn't build the book — try again";
@@ -38,7 +39,7 @@ function useHub(sid: string) {
   useEffect(() => { load(); hubs.add(load); return () => { hubs.delete(load); }; }, [load]);
   return { d, setD, load };
 }
-const roomItems = (sp: any) => (sp.id === "whole" || !sp.looks ? sp.items || [] : [...sp.looks, ...(sp.pattern && sp.pattern.state !== "missing" ? [sp.pattern] : []), ...sp.patterns, ...sp.categories.flatMap((c: any) => c.items), ...sp.products, ...sp.picks, ...(sp.jewels || [])]);
+const roomItems = (sp: any) => (sp.id === "whole" || !sp.looks ? sp.items || [] : [...sp.looks, ...(sp.pattern && sp.pattern.state !== "missing" ? [sp.pattern] : []), ...sp.patterns, ...sp.categories.flatMap((c: any) => c.items), ...sp.products, ...sp.picks, ...(sp.jewels || []), ...(sp.homes || [])]);
 
 // MEET3: the "PDF in meeting" switch (default OFF) — OFF hides every book / draft / PDF / version download in the meeting
 let pdfFlag: Promise<boolean> | null = null;
@@ -119,6 +120,7 @@ function Tile({ it, name, t, a, go, onOpen }: { it: any; name: string; t: string
     <Text style={s.eyebrow} numberOfLines={1}>{name}</Text>
     <Text style={s.body} numberOfLines={1} testID={`${t}-title`}>{it.state === "missing" ? "Not chosen" : it.title}</Text>
     {a.sid && it.state !== "missing" && <ItemNote sid={a.sid} c={{ key: it.key || it.id, title: it.title }} hearted step="heart" room={it.room_id || null} testID={`${t}-note`} />}
+    {it.home && <HomeExtras it={it} t={t} openHome={a.openHome} />}
     <View style={s.acts}>
       {go && <Btn kind="plain" label={it.state === "missing" ? "Choose" : "Change"} onPress={go} testID={`${t}-${it.state === "missing" ? "choose" : "change"}`} style={s.link} />}
       {it.favourite && it.state === "picked" && <Text style={s.small} testID={`${t}-manage`}>Items &amp; swaps — open on the tablet</Text>}
@@ -139,6 +141,7 @@ function Room({ sp, a, vv, onLayoutY, plan }: { sp: any; a: any; vv: boolean; on
     ...sp.categories.flatMap((c: any) => (c.items.length ? c.items : [{ state: "missing", title: c.name, id: null }]).map((it: any, i: number) => [it, c.name, i === 0 ? () => a.go("specific", sp.id, c.id) : null])),
     ...sp.products.map((it: any) => [it, it.label || "Product", null]), ...sp.picks.map((it: any) => [it, it.label || "Inspiration", null]),
     ...(sp.jewels || []).map((it: any) => [it, "Home Jewels", null]),  // HJ3 slot
+    ...(sp.homes || []).map((it: any) => [it, "Home design", null]),  // HOME H5 REQ-3139
   ] : sp.items.map((it: any) => [it, it.label || "Whole home", null]);
   const list = rows.filter(([it]) => it.state !== "missing" && pic(it)).map(([it]) => it);
   return <View style={{ gap: 10 }} onLayout={(e) => onLayoutY(rid, e.nativeEvent.layout.y)} testID={`heart-room-${rid}`}>
@@ -153,7 +156,7 @@ function Room({ sp, a, vv, onLayoutY, plan }: { sp: any; a: any; vv: boolean; on
 }
 
 type HubProps = { sid: string; canConfirm: boolean; older: boolean; name?: string; onGo: (sub: string, space: string, cat?: string) => void; focus?: string | null; onScrollTo?: (y: number) => void; onJewels?: ((room: string) => void) | null };
-export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo, onJewels, onReview }: HubProps & { onReview?: () => void }) {
+export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo, onJewels, onReview, onOpenHome }: HubProps & { onReview?: () => void; onOpenHome?: (link: string) => void }) {
   const s = useStyles();
   const toast = useToast();
   const { d, setD, load: reload } = useHeart(sid);
@@ -180,6 +183,7 @@ export function HeartHub({ sid, canConfirm, older, name, onGo, focus, onScrollTo
     go: onGo,
     sid,
     jewels: onJewels,
+    openHome: onOpenHome || null,  // HOME REQ-3067
     open: (list: any[], i: number) => { if (i >= 0) setView({ list: list.map((x) => ({ key: x.key || x.id, uri: x.asset_id ? mediaUrl(x.asset_id, "large") : abs(x.img), title: x.title, raw: x })), i }); },
     remove: async (it: any) => { try { after(await api(`/hrt1/${sid}/remove`, { method: "POST", body: { id: it.id } }), `Removed ${it.title}`); askKeep(it.key || it.id); } catch (e) { toast((e as ApiError).status === 409 ? errMsg(e) : FAIL, "error"); } },
     pickMove: setMove,
@@ -284,6 +288,8 @@ function YourChoices({ sid }: { sid: string }) {
         <View style={{ flexDirection: "row", gap: 6 }}>{its.slice(0, 5).map((it: any, i: number) => <View key={i} style={s.thumb}>{(it.asset_id || it.img) ? <AuthImage uri={it.asset_id ? mediaUrl(it.asset_id, "thumb") : abs(it.img)} style={{ width: "100%", height: "100%" }} alt={it.title} lazy /> : null}</View>)}
           {its.length > 5 && <View style={[s.thumb, { alignItems: "center", justifyContent: "center" }]}><Text style={s.small}>+{its.length - 5}</Text></View>}
           {!its.length && <Text style={s.small}>Nothing hearted yet</Text>}</View>
+        {sp.homes?.length > 0 && <View style={{ gap: 4 }} testID={`book2-choices-homes-${sp.id}`}>{sp.homes.map((h: any, i: number) => <View key={h.key || i} style={s.homeLine} testID={`book2-choices-home-${sp.id}-${i}`}>
+          <Text style={s.small}>Home design</Text><Text style={[s.body, { flex: 1, minWidth: 0 }]} numberOfLines={1}>{h.title}</Text><Chips colours={h.home?.colours} max={6} /></View>)}</View>}
         <PlanList sid={sid} room={plan?.rooms?.find((r: any) => r.id === sp.id)} onChange={load} />
         {sp.missing?.length > 0 && <Text style={s.small} testID={`book2-choices-missing-${sp.id}`}>Still to choose: {sp.missing.map((m: any) => m.category).join(", ")}</Text>}
       </View></View>; })}</View>
@@ -367,6 +373,7 @@ const useStyles = makeStyles((c) => ({
   leave: { fontFamily: F.sans, fontSize: 14, color: c.onSurface, backgroundColor: "#F1E4D8", borderRadius: 16, padding: 10 },
   choice: { backgroundColor: c.surfaceSecondary, borderRadius: 22, padding: 14, gap: 8, borderWidth: 1, borderColor: c.border },
   thumb: { width: 52, height: 52, borderRadius: 12, overflow: "hidden", backgroundColor: "#EFE9E0" },
+  homeLine: { flexDirection: "row", alignItems: "center", gap: 8 },
   optRow: { minHeight: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 },
   cover: { width: "31%", margin: "1%", aspectRatio: 4 / 3, borderRadius: 14, overflow: "hidden", borderWidth: 2, borderColor: "transparent", backgroundColor: c.surfaceSecondary, alignItems: "center", justifyContent: "center" },
   coverOn: { borderColor: "#1F1A14" },
