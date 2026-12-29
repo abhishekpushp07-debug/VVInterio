@@ -5,6 +5,8 @@ from urllib.parse import urlsplit
 
 from fastapi.concurrency import run_in_threadpool
 
+from fastapi import APIRouter, Depends, Request
+
 import gal1
 from core import AppError
 
@@ -83,3 +85,23 @@ def rate_ok(sid):
     q.append(now)
     HITS[sid] = q
     return True
+
+
+router = APIRouter(prefix="/api/home6", tags=["HOME6 live readiness"])
+
+
+def _editor():
+    import home1
+    return home1.editor
+
+
+@router.get("/frame-check", summary="HOME6 'Test my site': may this link be saved here, and will it open inside a frame? (nothing is saved)")
+async def frame_check(url: str, request: Request, user=Depends(_editor())):
+    import home1
+    import home4
+    try:
+        clean, _ = home1.clean_link(url)
+        await guard_link(clean, request)
+    except AppError as e:
+        return {"allowed": False, "why": e.message, "framable": None}
+    return {"allowed": True, "why": None, "framable": await home4.framable(clean)}

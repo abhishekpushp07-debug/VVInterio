@@ -579,13 +579,41 @@ def header_1024(p):  # #3 fix 2: one header row at 1024 on EVERY chapter (Home i
     b.close()
 
 
+def test_my_site(p):  # H6 REQ-3146 · JRN-2351: T-site, features=0, OLIVE, hang, deny — nothing saved
+    b, c, pg, errs = ctx_for(p, 1280, 900)
+    TS, C = FX["tsite"].split("#")[0], FX["c"]
+    cases = {"tsite": FX["tsite"], "features0": f"{TS}?features=0#living/1", "olive": FX["olive"], "hang": f"{TS}/hang#living/1", "deny": f"{TS}/deny"}
+    res = {}
+    try:
+        for name, url in cases.items():
+            c.request.put(f"{BASE}/api/vv/models/{C['model']}/home-link", data={"url": url})
+            n0 = c.request.get(f"{BASE}/api/vv/models/{C['model']}/home-link").json()
+            pg.goto(f"{BASE}/vv/models/{C['model']}")
+            pg.click('[data-testid="vv-home-test-btn"]')
+            pg.wait_for_function("() => { const r = [...document.querySelectorAll('[data-testid^=vv-home-test-][data-result]')]; return r.length === 11 && r.every((x) => x.dataset.result !== 'running'); }", timeout=60000)
+            res[name] = {x.get_attribute("data-testid")[13:]: x.get_attribute("data-result") for x in pg.locator('[data-testid^="vv-home-test-"][data-result]').all()}
+            assert c.request.get(f"{BASE}/api/vv/models/{C['model']}/home-link").json() == n0, "Test my site saved something"
+            if name == "features0":
+                pg.locator('[data-testid="vv-home-test"]').screenshot(path=f"{OUT}/../home6/test_my_site_features0.png")
+                res["features0 fix"] = pg.inner_text('[data-testid="vv-home-test-features-fix"]')
+    finally:
+        c.request.delete(f"{BASE}/api/vv/models/{C['model']}/home-link")
+    out.append({"test my site": res, "errors": errs})
+    t = res["tsite"]
+    assert all(v == "ok" for v in t.values()), t
+    assert res["features0"]["features"] == "fail" and res["features0"]["openSpace"] == "fail" and res["features0"]["capture"] == "ok" and "Copy update" in res["features0 fix"]
+    assert res["olive"]["ready"] == "ok" and res["olive"]["features"] == "fail"
+    assert res["hang"]["ready"] == "fail" and res["deny"]["frame"] == "fail"
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden, offline_and_hint, keyboard_and_motion, refs, old_site, header_1024):
+            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden, offline_and_hint, keyboard_and_motion, refs, old_site, header_1024, test_my_site):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))

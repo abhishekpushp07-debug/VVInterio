@@ -86,7 +86,7 @@ function render() {
   draw();
 }
 function send(m) { if (framed && !Q.get("silent")) window.parent.postMessage(Object.assign({vv: "home", v: 1}, m), "*"); }
-function state() { send({type: "state", space: space(), title: title(), link: link()}); }
+function state() { var m = {type: "state", space: space(), title: title(), link: link()}; if (FEAT && document.documentElement.dataset.themed) m.themed = true; send(m); }
 function go(c) { var h = hashOf(c); if (location.hash !== h) location.hash = h; else { cur = c; render(); state(); } }
 window.addEventListener("hashchange", function () { cur = parse(location.hash); render(); state(); });
 document.addEventListener("click", function (e) {
@@ -119,6 +119,7 @@ window.addEventListener("message", function (e) {
     if (typeof t.radius === "number") { r.setProperty("--radius", t.radius + "px"); r.setProperty("--pad", "12px"); }
     if (typeof t.fontCss === "string" && /^https:\/\//.test(t.fontCss) && !document.getElementById("vvfont")) { var l = document.createElement("link"); l.id = "vvfont"; l.rel = "stylesheet"; l.href = t.fontCss; document.head.appendChild(l); }
     document.documentElement.dataset.themed = t.accent || "1";
+    state();  // echo themed:true (H6 "Test my site")
   }
   if (d.type === "open" && typeof d.link === "string") { var i = d.link.indexOf("#"); go(parse(i >= 0 ? d.link.slice(i) : "")); }
 });

@@ -4,6 +4,7 @@ import { Copy, ExternalLink, Heart, Home, Loader2, RefreshCw } from "lucide-reac
 import { api, errMsg } from "../../lib/api";
 import { ItemActions } from "../../components/edit1/ItemActions";
 import { VvButton, VvQuiet } from "./kit";
+import { TestMySite } from "./homeTest";
 import { HOME_ALLOW, HOME_BLOCKED, HOME_SANDBOX, VV_CONNECT_INSTRUCTION, VV_CONNECT_UPDATE, copyText, readMsg } from "../../home/vvConnect";
 
 const NOT_YET = "Shows in the meeting, not connected yet — hearts will ask for a screenshot";
@@ -102,6 +103,7 @@ export function HomeLinkBox({ m, tower }) {  // REQ-3082: the same box on a mode
     {d.link?.check?.spaces?.length > 0 && !tower && <Matches mid={m.id} d={d} setD={(v) => setD({ ...v, can_edit: x.can_edit })} />}
     <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-4"><VvQuiet onClick={copy} className="min-h-[44px]" data-testid="vv-home-copy-instruction"><Copy className="h-4 w-4" />Copy instruction</VvQuiet>
       <span className="text-xs text-ink/55">Paste it into ChatGPT with the site, so its ♥ can save designs here.</span></div>
+    {d.can_edit && d.link && <TestMySite link={d.link} />}
     {d.can_edit && <TopLooks kind={kind} id={x.id} />}
     {checking && <HiddenCheck link={checking} onDone={done} />}
   </section>;

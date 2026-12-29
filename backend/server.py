@@ -386,6 +386,8 @@ import home2  # noqa: E402
 app.include_router(home2.router)
 import home4  # noqa: E402
 app.include_router(home4.router)
+import home6  # noqa: E402
+app.include_router(home6.router)
 import errlog  # noqa: E402
 errlog.install(app)
 app.include_router(errlog.router)
