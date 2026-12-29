@@ -33,8 +33,23 @@ def o():
     return client_for("owner@vvinterio.test")
 
 
+@pytest.fixture(scope="module", autouse=True)
+def _tidy():
+    """The Home designs this run adds are removed afterwards (frozen version copies stay), so the family keeps its fixed set."""
+    before = {d["id"] for d in db.home_designs.find({"family_id": FID}, {"id": 1})}
+    yield
+    new = [d["id"] for d in db.home_designs.find({"family_id": FID}, {"id": 1}) if d["id"] not in before]
+    db.card1_selections.delete_many({"family_id": FID, "key": {"$in": [f"hdesign:{i}" for i in new]}})
+    db.home_designs.delete_many({"id": {"$in": new}})
+
+
 def heart(o, title, space=("kitchen", "Kitchen")):
-    im = Image.new("RGB", (900, 600), (random.randint(0, 255), random.randint(0, 255), 120))
+    from PIL import ImageDraw
+    im = Image.new("RGB", (900, 600), (45, 127, 122))  # a drawn room: teal wall, walnut floor, a unique accent stripe
+    dr = ImageDraw.Draw(im)
+    dr.rectangle((0, 420, 900, 600), fill=(107, 74, 50))
+    x = random.randint(80, 640)
+    dr.rectangle((x, 150, x + 160, 400), fill=(random.randint(150, 240), random.randint(120, 200), 90))
     b = io.BytesIO()
     im.save(b, "JPEG")
     sw = io.BytesIO()

@@ -214,7 +214,8 @@ async def compose(v):  # noqa: C901
 
     async def section(title, eyebrow, room_id, cards, size=("", ""), gal=None, gal_more=()):
         hm = hb.get(room_id) or []  # HOME H3 (versions frozen with Home blocks only): its cards first, the latest one is the room's hero
-        cards = [card({"key": x["key"], "title": x["title"], "asset_id": x.get("picture_asset")}, "Home design", "Home",
+        cards = [card({"key": x["key"], "title": x["title"], "asset_id": x.get("picture_asset")}, "Home design",
+                      ((x.get("site_space") or {}).get("name") or "").strip() if ((x.get("site_space") or {}).get("name") or "").strip().lower() != (title or "").lower() else None,
                       details=" · ".join(c.get("name") or c["hex"] for c in x.get("colours") or []) or None, note=x.get("note"), room=title) for x in reversed(hm)] + cards
         looks = [c for c in cards if c["category"] == "Look"]
         looks = [c for c in reversed(looks) if str(c.get("key") or "").startswith("hboard:")] + [c for c in looks if not str(c.get("key") or "").startswith("hboard:")]  # IND4: latest Home ♥ board first

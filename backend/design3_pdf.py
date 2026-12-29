@@ -463,6 +463,8 @@ def grid(c, its, pics, missing, cap=62, jewel=False, bottom=58):
     cols = 4 if n > 4 else max(n, 3)
     if jewel:
         cols = 3
+    elif any(i.get("category") == "Home design" for i in its):  # HOME H3: Home designs 2–3 per row
+        cols = 2 if n in (1, 2, 4) else 3
     rows = math.ceil(n / cols)
     gx, gy = 18, 16
     gw = (W - 2 * M - (cols - 1) * gx) / cols
@@ -503,7 +505,7 @@ def items(c, b, p, pics, missing):
     head(c, p, p["eyebrow"], 26)
     k = len(p["items"])
     eyebrow(c, f"{k} piece{'s' if k != 1 else ''}", W - M, H - 88, MUTED, 6.5, "right")
-    sw = [i for i in p["items"] if (im := pics.get(i.get("asset_id") or i.get("img"), "small")) is not None and flat(im)]
+    sw = [i for i in p["items"] if i.get("category") != "Home design" and (im := pics.get(i.get("asset_id") or i.get("img"), "small")) is not None and flat(im)]  # a Home design is always a picture card
     photos = [i for i in p["items"] if i not in sw]
     rows = math.ceil(len(sw) / 5)
     strip = rows * 42 + 30 if sw else 0

@@ -65,7 +65,7 @@ async def freeze(fid, uid, vid):
         for f in d.get("finishes") or []:
             fins.append({k: f.get(k) for k in ("where", "finish", "hex") if f.get(k)} | ({"swatch_asset": await copy_asset(f["swatch_asset"], vid, cache)} if f.get("swatch_asset") else {}))
         out.append({"key": r["key"], "design_id": d.get("id"), "room_id": r.get("room_id"), "room": r.get("room"), "title": r.get("title") or d.get("title") or "Home design",
-                    "story": d.get("story") or "", "link": d.get("link"), "source": d.get("source"), "colours": d.get("colours") or [], "finishes": fins,
+                    "story": d.get("story") or "", "site_space": d.get("site_space"), "link": d.get("link"), "source": d.get("source"), "colours": d.get("colours") or [], "finishes": fins,
                     "note": notes.get(r["key"]), "picture_asset": await copy_asset(r.get("asset_id"), vid, cache), "from_asset": r.get("asset_id"), "at": r.get("at")})
     return out
 
