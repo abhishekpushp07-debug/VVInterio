@@ -63,6 +63,10 @@ def fullpage(p):
             g = pg.evaluate(GEOM)
             whole_page(g, f"{label} {w}")
             row = {"site": label, "size": f"{w}x{h}", "bar": g["bar"][3], "frame": g["frame"], "errors": errs}
+            pg.screenshot(path=f"{OUT}/qa_{label}_{w}.png")  # Q-3039 visual QA
+            bar = pg.evaluate("() => [...document.querySelectorAll('[data-testid=home-bar] > *')].filter((e) => e.getBoundingClientRect().width > 2).map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.bottom)]; })")
+            assert all(r[1] <= w + 0.5 and r[0] >= 0 and r[2] <= 48.5 for r in bar), (label, w, bar)
+            assert all(bar[i][1] <= bar[i + 1][0] + 0.5 for i in range(len(bar) - 1)), (label, w, "bar items overlap", bar)
             if label == "olive":
                 t = olive_tabs(pg)
                 row["olive"] = t

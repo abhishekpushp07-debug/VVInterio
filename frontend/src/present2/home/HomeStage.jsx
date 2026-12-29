@@ -78,7 +78,8 @@ export function HomeStage({ home, sid, openLink, active = true, lead = null, tai
     aria-hidden={active ? undefined : true} inert={!active} data-testid={active ? "chapter-home" : "chapter-home-standby"} data-active={active ? "true" : "false"}>
     <div className={`flex h-12 shrink-0 items-center gap-1.5 px-2 sm:gap-2 sm:px-3 ${full ? "text-white" : "border-b border-ink/10 bg-[#FBF8F3]"}`} data-testid="home-bar">
       {!full && active && lead}
-      <h1 className={`min-w-0 flex-1 truncate font-serif text-base sm:text-lg md:text-xl ${full ? "text-white" : "text-ink"}`} data-testid="home-title">{title(st)}</h1>
+      <span className="flex-1 sm:hidden" aria-hidden="true" />
+      <h1 className={`min-w-0 flex-1 truncate font-serif text-base max-sm:sr-only sm:text-lg md:text-xl ${full ? "text-white" : "text-ink"}`} data-testid="home-title">{title(st)}</h1>
       {!full && active && tail}
       {sid && !home.connected && !home.blocked && <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink/5 px-2.5 py-1 text-xs font-medium text-ink/65" title={NOT_CONNECTED} data-testid="home-not-connected">
         <Info className="h-3.5 w-3.5" aria-hidden="true" /><span className="max-lg:sr-only">{NOT_CONNECTED}</span></span>}  {/* REQ-3104: staff only (the TV never mounts this stage) */}
