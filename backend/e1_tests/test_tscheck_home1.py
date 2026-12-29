@@ -126,7 +126,7 @@ def test_resolver_meetings_and_pack(o):
     a = o.get(f"/home1/meetings/{A['session']}").json()["home"]
     assert a["url"] == FX["tsite"] and a["origin"] == FX["tsite"].split("/api/")[0] and a["connected"] is True and len(a["spaces"]) == 4
     b = o.get(f"/home1/meetings/{B['session']}").json()["home"]
-    assert b["origin"] == "https://vv-interio-olive-colour-studio.groovyvole65536.chatgpt.site" and b["connected"] is False
+    assert b["origin"] == "https://vv-interio-olive-colour-studio.groovyvole65536.chatgpt.site" and b["connected"] is True  # the Owner added VV Connect to OLIVE (29 Dec)
     assert o.get(f"/home1/meetings/{C['session']}").json()["home"] is None
     assert o.get(f"/home1/meetings/{NF['session']}").json()["home"] is None
     assert o.get(f"/vv/flats/{A['unit']}/pack").json()["home"]["url"] == FX["tsite"]
