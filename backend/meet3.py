@@ -220,13 +220,6 @@ async def book_health(user=Depends(owner_only("Book health is for the Owner only
         return (back == body, "Saved and read back a test file" if back == body else "The test file came back different")
     out.append(await run_in_threadpool(_check, "Storage", storage))
 
-    def home_sample():  # HOME H3: a Home design line prints in the plain summary (the last fallback) with its colours' names
-        import bookplain
-        snap = {"spaces": [{"name": "Living room", "size": "", "looks": [], "pattern": {"state": "missing"}, "categories": [], "extras": [],
-                            "homes": [{"title": "Sample Home design", "colours": ["#2D7F7A"]}]}], "whole": [], "missing": []}
-        data = bookplain.render({"n": 0, "at": now_iso(), "snapshot": snap}, "Health", "")
-        return (data[:4] == b"%PDF", "A sample Home design prints in the selection summary")
-    out.append(await run_in_threadpool(_check, "Home design sample", home_sample))
 
     v = await db.pre5_versions.find_one({}, {"_id": 0}, sort=[("at", -1)]) or {
         "id": "health", "family_id": "health", "unit_id": None, "n": 0, "at": now_iso(), "lst": [], "rich": None, "notes2": [],
@@ -241,4 +234,11 @@ async def book_health(user=Depends(owner_only("Book health is for the Owner only
         out.append({"name": "Test book", "ok": ok, "detail": detail})
     except Exception as e:  # noqa: BLE001
         out.append({"name": "Test book", "ok": False, "detail": f"{type(e).__name__}: {str(e)[:160]}"})
+    def home_sample():  # HOME H3: a Home design line prints in the plain summary (the last fallback) with its colours' names
+        import bookplain
+        snap = {"spaces": [{"name": "Living room", "size": "", "looks": [], "pattern": {"state": "missing"}, "categories": [], "extras": [],
+                            "homes": [{"title": "Sample Home design", "colours": ["#2D7F7A"]}]}], "whole": [], "missing": []}
+        data = bookplain.render({"n": 0, "at": now_iso(), "snapshot": snap}, "Health", "")
+        return (data[:4] == b"%PDF", "A sample Home design prints in the selection summary")
+    out.append(await run_in_threadpool(_check, "Home design sample", home_sample))
     return {"ok": all(c["ok"] for c in out), "checks": out, "at": now_iso()}

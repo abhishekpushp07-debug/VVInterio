@@ -54,7 +54,10 @@ async def freeze(fid, uid, vid):
         raise RuntimeError("HOME3 TEST-ONLY freeze-fail switch is on")
     import note2
     rows, hd = await hearted(fid, uid)
-    notes = (await note2.for_book(fid, uid) or {}).get("items") or {}
+    try:
+        notes = (await note2.for_book(fid, uid) or {}).get("items") or {}
+    except Exception:  # noqa: BLE001 — the notes part reports itself under `skipped`; Home designs still freeze, without notes
+        notes = {}
     cache, out = {}, []
     for r in rows:
         d = hd.get(r["key"]) or {}

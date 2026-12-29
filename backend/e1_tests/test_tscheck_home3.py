@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(1, "/app/backend")
 from conftest import client_for  # noqa: E402
 from uitest_live1_fixture import db  # noqa: E402
+from aloop import run  # noqa: E402
 
 FX = json.load(open("/app/memory/product/home1/fixture.json"))
 A = FX["a"]
@@ -69,6 +70,31 @@ def make_pdf(o, v):
             return rec, d.content
         time.sleep(1)
     raise AssertionError("no PDF")
+
+
+PROBE = """
+import asyncio, json, sys
+sys.path.insert(0, "/app/backend")
+from dotenv import load_dotenv
+load_dotenv("/app/backend/.env")
+from core import db
+async def main(vid, what):
+    v = await db.pre5_versions.find_one({"id": vid}, {"_id": 0})
+    if what == "design3":
+        import design3
+        out = await design3.compose(v)
+    else:
+        import book2
+        out = await book2.vv_rich(v["family_id"], v["unit_id"], v.get("lst") or [], v["n"], v["at"], frozen=v["rich"])
+    print(json.dumps(out, default=str))
+asyncio.run(main(sys.argv[1], sys.argv[2]))
+"""
+
+
+def probe(vid, what):  # its own process: no event loop shared with other suites
+    r = subprocess.run([sys.executable, "-c", PROBE, vid, what], capture_output=True, text=True, timeout=120, cwd="/app/backend")
+    assert r.returncode == 0, r.stderr[-800:]
+    return json.loads(r.stdout.strip().splitlines()[-1])
 
 
 def text_of(pdf):
@@ -145,8 +171,7 @@ def test_fingerprint_heart_note_remove_and_earlier_untouched(o, ctx):
 
 def test_design_book_room_hero_and_fields(o, ctx):
     v = ctx["v4"]
-    import design3
-    book = asyncio.run(design3.compose(v))
+    book = probe(v["id"], "design3")
     k = next(p for p in book["pages"] if p["kind"] == "d3_room" and p["title"] == "Kitchen")
     latest = [b for b in v["home"] if b["room"] == "Kitchen"][-1]
     assert k["home_hero"] == latest["picture_asset"] and k["look"] == latest["title"]  # REQ-3087
@@ -186,11 +211,10 @@ def test_confirm_guard_home_part_fails(o, ctx):
 
 def test_classic_plain_and_old_versions(o, ctx):
     import bookplain
-    import book2
     v = ctx["v4"]
     t = text_of(bookplain.render(v, "Test", "103"))
     assert "Home design" in t and "Ochre Evening" in t
-    book = asyncio.run(book2.vv_rich(v["family_id"], v["unit_id"], v.get("lst") or [], v["n"], v["at"], frozen=v["rich"]))
+    book = probe(v["id"], "classic")
     assert "Home designs" in json.dumps(book, default=str) and "Ochre Evening" in json.dumps(book, default=str)
     old = ctx["old"]
     if old:  # an H2-era version: generic picks, no Home blocks — unchanged and still builds

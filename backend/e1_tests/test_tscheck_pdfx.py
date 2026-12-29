@@ -73,7 +73,7 @@ def test_plain_summary_has_no_prices():
 def test_book_health_owner_only():
     o = client_for("owner@vvinterio.test")
     h = o.get("/meet3/health").json()
-    assert h["ok"] and [c["name"] for c in h["checks"]] == ["Fonts", "PDF engine", "Storage", "Test book"]
+    assert h["ok"] and [c["name"] for c in h["checks"]] == ["Fonts", "PDF engine", "Storage", "Test book", "Home design sample"]  # HOME H3 adds the Home line
     assert client_for("designer@vvinterio.test").get("/meet3/health").status_code == 403
     assert client_for("consultant@vvinterio.test").get("/meet3/health").status_code == 403
 
