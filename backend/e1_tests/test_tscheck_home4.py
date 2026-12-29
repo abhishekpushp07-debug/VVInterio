@@ -97,3 +97,34 @@ def test_home_step_notes(o):  # REQ-3098: a "Home" NOTE2 step, filed per flat sp
     finally:
         o.put(f"/note2/{sid}/step", json={"step": "homesite", "room": master, "points": []})
     assert f"homesite|{master}" not in o.get(f"/note2/{sid}").json()["steps"]
+
+
+def test_copy_home_link_model_to_model_replace_and_undo(o):  # REQ-3099 / JRN-2309
+    import time
+    src, a_m, c_m = B["model"], A["model"], FX["c"]["model"]
+    snap = lambda mid: db.models.find_one({"id": mid}, {"_id": 0, "home_link": 1, "spaces": 1})  # noqa: E731
+    s0, a0, c0 = snap(src), snap(a_m), snap(c_m)
+    assert s0["home_link"]["url"].startswith("https://vv-interio-olive") and a0["home_link"] and not c0.get("home_link")
+    spec = {"source_kind": "model", "source_id": src, "pick": {"spaces": []}, "links": False, "plans": False, "home": True, "conflict": "replace",
+            "targets": [{"kind": "model", "id": a_m}, {"kind": "model", "id": c_m}]}
+    pv = o.post("/vv/copy/preview", json=spec).json()
+    assert {r["id"]: r["home"] for r in pv["targets"]} == {a_m: "replace", c_m: "add"} and all(r["counts"]["home"] == 1 and r["counts"]["patterns"] == 0 for r in pv["targets"])
+    assert {r["id"]: r["home"] for r in o.post("/vv/copy/preview", json={**spec, "conflict": "skip"}).json()["targets"]} == {a_m: "skip", c_m: "add"}
+    bid = o.post("/vv/copy/apply", json=spec).json()["id"]
+    for _ in range(60):
+        b = o.get(f"/vv/copy/batches/{bid}").json()
+        if b["status"] != "running":
+            break
+        time.sleep(0.5)
+    try:
+        assert b["status"] == "done" and b["totals"]["home"] == 2, b
+        names = {s["id"]: s["name"].lower() for s in s0["spaces"]}
+        for mid in (a_m, c_m):
+            h, sp = snap(mid)["home_link"], {s["name"].lower(): s["id"] for s in snap(mid)["spaces"]}
+            assert h["url"] == s0["home_link"]["url"] and h["check"] == s0["home_link"]["check"]
+            want = {k: sp.get(names.get(v)) if v else None for k, v in (s0["home_link"].get("matches") or {}).items()}
+            assert h["matches"] == want and any(want.values())
+        assert snap(src) == s0  # source unchanged
+    finally:
+        u = o.post(f"/vv/copy/batches/{bid}/undo")
+    assert u.status_code == 200 and snap(a_m) == a0 and snap(c_m) == {**c0, "home_link": None} and snap(src) == s0

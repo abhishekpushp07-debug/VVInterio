@@ -56,7 +56,8 @@ async def source_groups(kind, sid):
         ind = [x for x in items if x["kind"] == "indesign"]
         out += [{"name": "InDesigns", "key": IND, "size": None, "patterns": ind, "boards": [], "categories": []}] if ind else []
         w = await vv1.walk("model", sid)
-        return out, {"walk": w and {"url": w.get("url"), "title": w.get("title")}, "gallery": m.get("gallery_url")}, {k: m.get(k) for k in ("plan2d", "plan3d") if m.get(k)}, m["site_id"]
+        hl = m.get("home_link") and {"link": m["home_link"], "names": {s["id"]: key(s["name"]) for s in m.get("spaces") or []}}  # HOME H4 REQ-3099: the model's own Home link
+        return out, {"walk": w and {"url": w.get("url"), "title": w.get("title")}, "gallery": m.get("gallery_url"), "home": hl}, {k: m.get(k) for k in ("plan2d", "plan3d") if m.get(k)}, m["site_id"]
     if kind in ("tower", "project"):
         site = (await vv1.tower(sid))["site_id"] if kind == "tower" else (await vv1.project(sid))["id"]
         cats = [c async for c in db.vv_categories.find({"owner_kind": kind, "owner_id": sid, **LIVEQ}, {"_id": 0}).sort("order", 1)]
@@ -105,6 +106,7 @@ async def target_state(kind, tid, units=None):
         q, site, tower = {"owner_kind": "model", "owner_id": tid}, m["site_id"], m["tower_id"]
         label = f"{vv1.plural(len(units), 'flat')} · {m['name']}" if kind == "flats" else f"{m['name']} · all {vv1.plural(n, 'flat')}"
         spaces = {key(s["name"]): s["id"] for s in m.get("spaces") or []}
+        own_home = m.get("home_link")
         if kind == "flats":  # REQ-1957: only what all these flats already see counts as "already there"
             us = set(units)
             sees = lambda d: not (us & set(d.get("hidden_units") or [])) and (not d.get("only_units") or us <= set(d["only_units"]))  # noqa: E731
@@ -119,13 +121,15 @@ async def target_state(kind, tid, units=None):
         t = await vv1.tower(tid) if kind == "tower" else None
         site, tower = (t["site_id"], tid) if t else ((await vv1.project(tid))["id"], None)
         q, label, spaces = {"owner_kind": kind, "owner_id": tid}, (t or await vv1.project(tid))["name"], None
+        own_home = None
     cats = {(c["space_key"], c["cat_key"]): c async for c in db.vv_categories.find({**q, **LIVEQ}, {"_id": 0})}
     have = {}
     async for x in db.vv_items.find({**q, **LIVEQ}, {"_id": 0, "id": 1, "kind": 1, "space_key": 1, "cat_key": 1, "sha": 1, "link_of": 1, "title": 1}):
         have.setdefault((x["space_key"], x.get("cat_key") if x["kind"] == "product" else "boards" if x["kind"] == "board" else "patterns"), []).append(x)
     if spaces is None:
         spaces = {k: None for k in {s for s, _ in cats} | {s for s, _ in have} if k != IND}
-    return {"kind": kind, "id": tid, "site_id": site, "tower_id": tower, "label": label, "spaces": spaces, "cats": cats, "have": have, "ind_base": await ind_base(kind, tid, site, tower)}
+    return {"kind": kind, "id": tid, "site_id": site, "tower_id": tower, "label": label, "spaces": spaces, "cats": cats, "have": have, "ind_base": await ind_base(kind, tid, site, tower),
+            "home_link": own_home}
 
 
 async def ind_base(kind, tid, site, tower):
@@ -185,7 +189,15 @@ def plan(groups, t, mapping, conflict, links, plans):
             ops["add"].append({"src": x, "space_key": sk, "cat_key": None if ck in ("patterns", "boards") else ck})
     ops["links"] = int(bool(links and (links.get("walk") or links.get("gallery")) and t["kind"] in ("model", "home", "tower", "project")))  # not for a few flats of a model
     ops["plans"] = len(plans) if plans and t["kind"] in ("model", "home") else 0
+    hs, cur = (links or {}).get("home"), t.get("home_link")
+    ops["home"] = None if not hs or t["kind"] != "model" or t["id"] == hs.get("from") else \
+        "add" if not cur else "skip" if conflict == "skip" or (cur.get("url") == hs["link"]["url"] and cur.get("matches") == home_matches(hs, t)) else "replace"  # model → model only
     return ops
+
+
+def home_matches(hs, t):
+    """The source's site space → model space matches, by space name on the target (unmatched stay unmatched)."""
+    return {site: t["spaces"].get(hs["names"].get(sp)) if sp else None for site, sp in (hs["link"].get("matches") or {}).items()}
 
 
 def indesigns(g, t, conflict, ops):
@@ -212,7 +224,8 @@ def counts(ops):
     return {"spaces": len(ops["spaces"]), "categories": len(ops["categories"]), "patterns": sum(1 for a in ops["add"] if not a["cat_key"] and a["space_key"] != IND and a["src"]["kind"] != "board"),
             "boards": sum(1 for a in ops["add"] if a["src"]["kind"] == "board"),
             "indesigns": sum(1 for a in ops["add"] if a["space_key"] == IND), "limited": len(ops.get("limited") or []),
-            "products": sum(1 for a in ops["add"] if a["cat_key"]), "replace": len(ops["replace"]), "skip": len(ops["skip"]), "links": ops["links"], "plans": ops["plans"]}
+            "products": sum(1 for a in ops["add"] if a["cat_key"]), "replace": len(ops["replace"]), "skip": len(ops["skip"]), "links": ops["links"], "plans": ops["plans"],
+            "home": int(ops.get("home") in ("add", "replace"))}
 
 
 # ---------- API ----------
@@ -234,6 +247,7 @@ class CopyIn(BaseModel):
     pick: Optional[Pick] = Field(None, description="None = Everything")
     links: bool = True
     plans: bool = True
+    home: bool = Field(False, description="HOME H4: also copy the model's own Home link + its space matches (model → model)")
     targets: List[Target] = Field(min_length=1, max_length=600)
     mode: Literal["link", "copy"] = "link"
     conflict: Literal["skip", "replace", "alongside"] = "skip"
@@ -267,7 +281,12 @@ async def prepare(b):
     if len({bool(s.get("test_only")) for s in sites.values()}) > 1:
         raise AppError(400, "Test and real projects can't be mixed")
     real = any(not s.get("test_only") and s["name"] == REAL for s in sites.values())
-    return groups, links if b.links else {}, plans if b.plans else {}, states, real
+    return groups, pick_links(links, b.links, b.home, b.source_id), plans if b.plans else {}, states, real
+
+
+def pick_links(links, walk, home, source_id):
+    out = {k: v for k, v in links.items() if k != "home"} if walk else {}
+    return {**out, "home": {**links["home"], "from": source_id}} if home and links.get("home") else out
 
 
 @router.post("/preview", summary="COPY1: per-target counts to add / replace / skip (spaces, categories, patterns, products, links, plans) and unmatched names")
@@ -277,7 +296,7 @@ async def preview(b: CopyIn, user=Depends(vv1.editor)):
     for t in states:
         ops = plan(groups, t, b.mapping, b.conflict, links, plans)
         rows.append({"kind": t["kind"], "id": t["id"], "label": t["label"], "counts": counts(ops), "unmatched": ops["unmatched"], "units": len(t.get("units") or []),
-                     "limited": ops["limited"],
+                     "limited": ops["limited"], "home": ops["home"],
                      "spaces": sorted(t["spaces"]) if t["kind"] in ("model", "flats") else []})
     tot = {k: sum(r["counts"][k] for r in rows) for k in rows[0]["counts"]} if rows else {}
     return {"targets": rows, "totals": tot, "needs_confirm": REAL if real else None, "source_spaces": [{"key": g["key"], "name": g["name"]} for g in groups]}
@@ -286,7 +305,7 @@ async def preview(b: CopyIn, user=Depends(vv1.editor)):
 async def apply_one(batch, t, groups, links, plans, b, user):
     st = await target_state(t["kind"], t["id"], t.get("units")) if not t.get("new_model") else t
     ops = plan(groups, st, b["mapping"], b["conflict"], links, plans)
-    rec = {"items": [], "cats": [], "spaces": [], "archived": [], "model": None, "walk": None, "plans": None, "gallery_prev": None}
+    rec = {"items": [], "cats": [], "spaces": [], "archived": [], "model": None, "walk": None, "plans": None, "gallery_prev": None, "home_prev": None}
     at, shared = now_iso(), st["kind"] in ("tower", "project")
     if st["kind"] == "home":
         u = await vv1.flat(st["id"])
@@ -349,6 +368,11 @@ async def apply_one(batch, t, groups, links, plans, b, user):
         m = await db.models.find_one({"id": st["id"]}, {"_id": 0, "plan2d": 1, "plan3d": 1})
         rec["plans"] = {k: (m or {}).get(k) for k in plans}
         await db.models.update_one({"id": st["id"]}, {"$set": dict(plans)})  # same stored plan file
+    if ops["home"] in ("add", "replace"):  # HOME H4 REQ-3099: same link + its Connected check; matches by space name
+        hs = links["home"]
+        rec["home_prev"] = {"v": st.get("home_link")}
+        await db.models.update_one({"id": st["id"]}, {"$set": {"home_link": {**{k: hs["link"].get(k) for k in ("url", "origin", "check")}, "matches": home_matches(hs, st),
+                                                                             "by": user["name"], "at": at, "copy_batch": batch["id"]}}})
     return counts(ops), rec
 
 
@@ -356,7 +380,7 @@ async def run(bid, b, user, only=None):
     batch = await db.copy_batches.find_one({"id": bid}, {"_id": 0})
     groups, links, plans, _ = await source_groups(b["source_kind"], b["source_id"])
     groups = choose(groups, Pick(**b["pick"]) if b.get("pick") else None)
-    links, plans = (links if b["links"] else {}), (plans if b["plans"] else {})
+    links, plans = pick_links(links, b["links"], b.get("home"), b["source_id"]), (plans if b["plans"] else {})
     for t in batch["targets"]:
         if only and t["key"] not in only:
             continue
@@ -403,7 +427,7 @@ async def batch_out(bid):
     for t in x["targets"]:
         t.pop("rec", None)
     expired = x["undo_until"] < now_iso()
-    tot = {k: sum((t["counts"] or {}).get(k, 0) for t in x["targets"]) for k in ("spaces", "categories", "patterns", "products", "replace", "skip", "links", "plans")}
+    tot = {k: sum((t["counts"] or {}).get(k, 0) for t in x["targets"]) for k in ("spaces", "categories", "patterns", "products", "replace", "skip", "links", "plans", "home")}
     return {**x, "totals": tot, "progress": f"{x['done']}/{x['total']} targets", "undo": "undone" if x["undone_at"] else "expired" if expired else "available"}
 
 
@@ -451,6 +475,8 @@ async def undo(bid: str, user=Depends(vv1.editor)):
             await db.models.update_one({"id": mid}, {"$pull": {"spaces": {"id": {"$in": r["spaces"]}}}})
         if r.get("plans") is not None and mid:
             await db.models.update_one({"id": mid}, {"$set": r["plans"]})
+        if r.get("home_prev") is not None and mid:  # HOME H4: the target's Home link back exactly as it was (or none)
+            await db.models.update_one({"id": mid}, {"$set": {"home_link": r["home_prev"]["v"]}})
         if r.get("gallery_prev") is not None and mid:
             await db.models.update_one({"id": mid}, {"$set": {"gallery_url": r["gallery_prev"]["v"]}})
         if r.get("walk"):  # the walkthrough link goes back to what it was (or away)

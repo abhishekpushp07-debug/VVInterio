@@ -8,7 +8,7 @@ import { plural } from "../../components/TrashButton";
 
 // COPY1 — the Copy dialog (Owner / Designer): what → where → Link or Copy → conflicts → Preview → Apply with progress, Retry, Undo.
 const pill = (on) => `min-h-[44px] rounded-full px-4 text-sm font-semibold transition-colors ${on ? "bg-ink text-white" : "bg-white/70 text-ink/75 hover:bg-white"}`;
-const COUNTS = [["spaces", "spaces"], ["categories", "categories"], ["patterns", "patterns"], ["indesigns", "InDesigns"], ["boards", "boards"], ["products", "products"], ["replace", "replace"], ["skip", "skip"], ["links", "links"], ["plans", "plans"]];
+const COUNTS = [["spaces", "spaces"], ["categories", "categories"], ["patterns", "patterns"], ["indesigns", "InDesigns"], ["boards", "boards"], ["products", "products"], ["replace", "replace"], ["skip", "skip"], ["links", "links"], ["plans", "plans"], ["home", "Home link"]];
 
 export function CopyButton({ kind, id, siteId, canEdit, label = "Copy…", home }) {
   const [open, setOpen] = useState(false);
@@ -115,7 +115,7 @@ export function CopyDialog({ source: src0, home, siteId, onClose }) {
   const [what, setWhat] = useState("all");
   const [items, setItems] = useState(new Set());
   const [tree, setTree] = useState(null);
-  const [o, setO] = useState({ mode: "link", conflict: "skip", links: true, plans: true });
+  const [o, setO] = useState({ mode: "link", conflict: "skip", links: true, plans: true, home: false });
   const [map, setMap] = useState({});
   const [p, setP] = useState(null);
   const [typed, setTyped] = useState("");
@@ -123,7 +123,7 @@ export function CopyDialog({ source: src0, home, siteId, onClose }) {
   const timer = useRef(null);
   useEffect(() => { api.get(`/vv/copy/targets/${siteId}`).then((r) => setT(r.data)).catch((e) => toast.error(errMsg(e))); return () => clearInterval(timer.current); }, [siteId]);
   const spec = () => ({ source_kind: source.kind, source_id: source.id, targets: sel.map((k) => ({ kind: k.split(":")[0], id: k.split(":")[1] })), mode: o.mode, conflict: o.conflict,
-    links: o.links, plans: o.plans, mapping: map, pick: what === "all" ? null : { items: [...items] }, confirm_text: typed || null });
+    links: o.links, plans: o.plans, home: source?.kind === "model" && o.home, mapping: map, pick: what === "all" ? null : { items: [...items] }, confirm_text: typed || null });
   useEffect(() => { if (what === "choose" && source) api.get(`/vv/copy/source/${source.kind}/${source.id}`).then((r) => setTree(r.data)).catch((e) => toast.error(errMsg(e))); }, [what, source]);
   const preview = () => api.post("/vv/copy/preview", spec()).then((r) => setP(r.data)).catch((e) => toast.error(errMsg(e)));
   useEffect(() => { setP(null); }, [source, sel, what, items, o, map]);
@@ -140,7 +140,8 @@ export function CopyDialog({ source: src0, home, siteId, onClose }) {
           <button key={m.id} type="button" onClick={() => setSource({ kind: "model", id: m.id })} className={pill(source?.id === m.id)} data-testid={`copy-source-${m.id}`}>{m.name}</button>)}</div></div>}
         <div className="flex flex-wrap gap-2">{[["all", "Everything"], ["choose", "Choose"]].map(([k, l]) => <button key={k} type="button" onClick={() => setWhat(k)} className={pill(what === k)} data-testid={`copy-what-${k}`}>{l}</button>)}
           <label className="flex min-h-[44px] items-center gap-2 px-2 text-sm"><input type="checkbox" checked={o.links} onChange={(e) => setO({ ...o, links: e.target.checked })} data-testid="copy-links" />Walkthrough + gallery links</label>
-          <label className="flex min-h-[44px] items-center gap-2 px-2 text-sm"><input type="checkbox" checked={o.plans} onChange={(e) => setO({ ...o, plans: e.target.checked })} data-testid="copy-plans" />Plans</label></div>
+          <label className="flex min-h-[44px] items-center gap-2 px-2 text-sm"><input type="checkbox" checked={o.plans} onChange={(e) => setO({ ...o, plans: e.target.checked })} data-testid="copy-plans" />Plans</label>
+          {source?.kind === "model" && <label className="flex min-h-[44px] items-center gap-2 px-2 text-sm"><input type="checkbox" checked={o.home} onChange={(e) => setO({ ...o, home: e.target.checked })} data-testid="copy-home" />Home link + space matches</label>}</div>
         {what === "choose" && (tree ? <ChooseTree tree={tree} sel={items} setSel={setItems} /> : <div className="h-24 animate-pulse rounded-2xl bg-white/50" />)}
         {typeof home !== "string" && <Targets t={t} sel={sel} setSel={setSel} source={source} onlyHomes={!!home} />}
         <div className="grid gap-3 sm:grid-cols-2">
