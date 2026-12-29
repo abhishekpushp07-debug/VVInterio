@@ -105,6 +105,7 @@ function Tile({ it, name, onOptions, testid }) {
       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/40">{name}</p>
       <p className="line-clamp-1 text-sm font-medium text-ink" data-testid={`${testid}-title`}>{it.state === "missing" ? "Not chosen" : it.title}</p>
       {it.label && it.label !== "Default" && <p className="line-clamp-1 text-xs text-ink/55" data-testid={`${testid}-label`}>{it.label}</p>}
+      {it.colours?.length > 0 && <span className="flex gap-1 pt-0.5" data-testid={`${testid}-colours`}>{it.colours.map((c, i) => <span key={`${c}${i}`} className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: c }} />)}</span>}
       {onOptions && <button type="button" onClick={onOptions} className="min-h-[44px] text-xs font-semibold text-[#17628D] underline-offset-4 hover:underline" data-testid={`${testid}-options`}>Options</button>}
     </figcaption>
   </figure>;
@@ -120,6 +121,7 @@ function Space({ sp, go, tv }) {
       {sp.categories.flatMap((c) => (c.items.length ? c.items : [{ state: "missing", title: c.name }]).map((it, i) =>
         <Tile key={`${c.id}${i}`} it={it} name={c.name} testid={t(`cat-${c.id}-${i}`)} onOptions={!tv && i === 0 && (() => go("specific", sp.id, c.id))} />))}
       {sp.extras.map((it, i) => <Tile key={`x${i}`} it={it} name={it.category || "Also loved"} testid={t(`extra-${i}`)} />)}
+      {(sp.homes || []).map((it, i) => <Tile key={`h${i}`} it={it} name="Home design" testid={t(`home-${i}`)} />)}
     </div>
   </section>;
 }

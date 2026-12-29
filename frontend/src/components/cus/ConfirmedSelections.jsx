@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Download, FileText, Loader2, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { NotesGroups } from "./NotesGroups";
+import { src } from "../../present2/cards/Card";
 import { api, errMsg } from "../../lib/api";
 import { BookOptions } from "../../present2/BookDraft";
 
@@ -14,6 +15,18 @@ async function save(url, name) {  // in-app download, never a new tab
   const a = document.createElement("a");
   a.href = URL.createObjectURL(r.data); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+function HomeList({ r }) {  // HOME H3 REQ-3085/3086: the version's own frozen Home designs + what changed since the one before
+  const ch = r.home_changes;
+  const line = (k, label) => ch?.[k]?.length > 0 && <li data-testid={`confirmed-home-${k}-${r.id}`}><b>{label}:</b> {ch[k].map((x) => `${x.title}${x.room ? ` (${x.room})` : ""}`).join(", ")}</li>;
+  return <details className="w-full pl-6" data-testid={`confirmed-home-${r.id}`}><summary className="cursor-pointer text-sm font-semibold text-ink/75">Home designs in {r.label} ({r.home.length})</summary>
+    <ul className="mt-2 grid gap-2 sm:grid-cols-2">{r.home.map((h) => <li key={h.key} className="flex items-center gap-3 rounded-xl bg-white/60 p-2" data-testid={`confirmed-home-item-${h.key}`}>
+      {h.picture_asset ? <img src={src(`/api/media/${h.picture_asset}/thumb`)} alt={h.title} className="h-12 w-16 shrink-0 rounded-lg object-cover" /> : <span className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-ink/5 text-[10px] text-ink/50">Picture to follow</span>}
+      <span className="min-w-0"><span className="block truncate text-sm font-semibold text-ink">{h.title}</span><span className="block text-xs text-ink/55">{h.room}</span>
+        <span className="mt-1 flex gap-1">{(h.colours || []).slice(0, 6).map((c, i) => <span key={i} className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: c.hex }} />)}</span></span></li>)}</ul>
+    {ch && (ch.added.length || ch.removed.length || ch.noted.length) > 0 && <ul className="mt-2 space-y-0.5 text-xs text-ink/70" data-testid={`confirmed-home-changes-${r.id}`}>{line("added", "Added")}{line("removed", "Removed")}{line("noted", "Note changed")}</ul>}
+  </details>;
 }
 
 function Row({ fid, r, can, reload }) {
@@ -38,6 +51,7 @@ function Row({ fid, r, can, reload }) {
       <button key={x.rev} type="button" onClick={() => dl(x)} className="underline underline-offset-2 hover:text-ink">r{x.rev}</button>)}</div>}
     {last?.missing?.length > 0 && r.pdf !== "making" && <details className="w-full pl-6" data-testid={`confirmed-missing-${r.id}`}><summary className="cursor-pointer text-sm font-semibold text-[#7A4B0B]">Missing pictures ({last.missing.length})</summary>
       <ul className="mt-1 list-disc pl-5 text-xs text-ink/65">{last.missing.map((m) => <li key={m}>{m}</li>)}</ul></details>}
+    {r.home?.length > 0 && <HomeList r={r} />}
     {r.notes2?.length > 0 && <details className="w-full pl-6" data-testid={`confirmed-notes-${r.id}`}><summary className="cursor-pointer text-sm font-semibold text-ink/75">Notes in {r.label}</summary>
       <div className="mt-2"><NotesGroups groups={r.notes2} testid={`confirmed-notes-${r.id}-list`} /></div></details>}
   </li>;
