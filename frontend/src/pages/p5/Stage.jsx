@@ -59,6 +59,7 @@ function TvFit({ f, v, t }) {
 export const CHAPTERS = [
   { key: "welcome", title: "Welcome" },
   { key: "flat", title: "Your home" },  // SIM2: one plain chapter bar (keys unchanged so the TV and saved sessions follow)
+  { key: "home", title: "Home" },  // HOME H1: the model's own design site, where InDesign was
   { key: "indesign", title: "InDesign" },  // PRE1: Designs · Inspiration · Home Vibe · Room by Room · Colours as sub-tabs
   { key: "inspiration", title: "Inspiration" },  // INSP2: between Designs and Colours
   // PRE1: the Colours chapter moved into InDesign → Colours ("moodboards" stays a valid key for old meetings)
