@@ -1,5 +1,6 @@
 """PKG1 — push one stored package version to a NEW private GitHub repo as ONE commit on main.
-python scripts/pkg1_github.py <version> <connection_id>
+python scripts/pkg1_github.py <version> <connection_id> [--update]
+--update (HOME H6): the repo already exists (private, our description) → ONE new commit on top of main (fast-forward, never force), tree = the package.
 Token: connectors access-token (EMERGENT_LLM_KEY) — kept in memory, handed to git via GIT_CONFIG_* env only (never argv, files or git config).
 Stops if the repo name already exists. Re-scans exactly the pushed tree (must be 0), then verifies privacy + every blob against MANIFEST."""
 import hashlib
@@ -67,7 +68,14 @@ def main(version, cid):
     login = me["login"]
     desc = "VV presentation module — concept + code, no assets. Proprietary — VV Interio."
     ex = gh(tok, "GET", f"/repos/{login}/{REPO}")
-    if ex.status_code != 404:
+    update = "--update" in sys.argv
+    parent = None
+    if update:
+        e = ex.json() if ex.status_code == 200 else {}
+        if not (e.get("private") and e.get("description") == desc):
+            sys.exit(f"STOP: --update needs our existing private repo {login}/{REPO} (got {ex.status_code})")
+        parent = gh(tok, "GET", f"/repos/{login}/{REPO}/commits/main").json()["sha"]
+    elif ex.status_code != 404:
         # resume only our own just-created, still EMPTY private repo (a failed push); anything else is never touched
         e = ex.json()
         empty = gh(tok, "GET", f"/repos/{login}/{REPO}/commits").status_code == 409
@@ -95,14 +103,18 @@ def main(version, cid):
             sys.exit(f"git {a[0]} failed: {out.stderr.replace(tok, '***')[-400:]}")
         return out.stdout.strip()
 
-    git("init", "-q", "-b", "main")
-    git("add", "-A")
-    git("commit", "-q", "-m", f"{version} · VV presentation module · concept + code, no assets")
-    sha = git("rev-parse", "HEAD")
     askpass = os.path.join(env["HOME"], "askpass.sh")  # no secret inside: it echoes the token from this process's env
     open(askpass, "w").write('#!/bin/sh\ncase "$1" in Username*) echo x-access-token;; *) printf "%s" "$PKG1_GH_TOKEN";; esac\n')
     os.chmod(askpass, 0o700)
     auth = {"GIT_ASKPASS": askpass, "PKG1_GH_TOKEN": tok}
+    git("init", "-q", "-b", "main")
+    if update:  # the previous history stays; this commit replaces the whole tree with the package
+        git("fetch", "-q", "--depth=1", f"https://github.com/{login}/{REPO}.git", "main", extra=auth)
+        git("reset", "-q", "--soft", "FETCH_HEAD")
+        assert git("rev-parse", "HEAD") == parent, "fetched main is not the remote head"
+    git("add", "-A")
+    git("commit", "-q", "-m", f"{version} · VV presentation module · concept + code, no assets" + (" · adds Home (Staged) + VV Connect" if update else ""))
+    sha = git("rev-parse", "HEAD")
     git("push", "-q", f"https://github.com/{login}/{REPO}.git", "main:main", extra=auth)
 
     # verify
@@ -113,11 +125,12 @@ def main(version, cid):
     commits = gh(tok, "GET", f"/repos/{login}/{REPO}/commits?sha=main&per_page=5").json()
     check = {"private": info["private"], "default_branch": info["default_branch"], "remote_files": len(blobs), "local_files": len(files),
              "manifest_files": len(manifest["files"]) + 1, "blob_sha_match": blobs == local, "truncated": tree.get("truncated"),
-             "commits_on_main": len(commits), "head": commits[0]["sha"] == sha}
+             "commits_on_main": len(commits), "head": commits[0]["sha"] == sha, "parent": parent,
+             "parent_ok": (commits[0]["parents"][0]["sha"] == parent) if update else None}
     print(json.dumps(check))
     shutil.rmtree(work, ignore_errors=True)
     shutil.rmtree(env["HOME"], ignore_errors=True)
-    if not (check["private"] and check["blob_sha_match"] and check["head"] and check["commits_on_main"] == 1):
+    if not (check["private"] and check["blob_sha_match"] and check["head"] and (check["parent_ok"] if update else check["commits_on_main"] == 1)):
         sys.exit("verification failed")
     db.pkg1_builds.update_one({"version": version}, {"$set": {"github": {"url": info["html_url"], "repo": info["full_name"], "commit": sha,
                                                                          "private": True, "pushed_at": datetime.now(timezone.utc).isoformat()}}})
