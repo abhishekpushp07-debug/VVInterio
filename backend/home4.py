@@ -141,3 +141,23 @@ async def tv_zoom(token: str):
     if not z:
         raise AppError(404, "No zoom open")
     return Response(z["bytes"], media_type=z["mime"], headers={"Cache-Control": "no-store"})
+
+
+# ---------- REQ-3107: Home problems the browser sees (frame timeout, capture / zoom with no reply) get a Ref in the Studio Error log ----------
+PROBLEMS = {"frame_timeout": "Home took longer than 15 s to open", "capture_failed": "The site didn't answer the ♥ capture in 6 s", "zoom_failed": "The site didn't answer Zoom in 6 s"}
+
+
+class ProblemIn(BaseModel):
+    kind: str = Field(pattern="^(frame_timeout|capture_failed|zoom_failed)$")
+    url: Optional[str] = Field(default=None, max_length=2000)
+
+
+@router.post("/home4/{sid}/problem", summary="HOME4: log a Home problem seen in the meeting (frame timeout, capture / zoom failure) → a Ref for the Studio Error log")
+async def problem(sid: str, b: ProblemIn, user=Depends(home1.viewer)):
+    import logging
+
+    import home2
+    await _home(sid)
+    r = home2.ref()
+    logging.getLogger("vv.home4").error("HOME4 %s · meeting %s · %s · Ref %s", PROBLEMS[b.kind], sid, (b.url or "")[:200], r)
+    return {"ref": r}

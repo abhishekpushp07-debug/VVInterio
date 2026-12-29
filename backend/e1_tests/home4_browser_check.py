@@ -377,13 +377,135 @@ def zoom_fail_and_hidden(p):  # JRN-2324 (no reply → 6 s → message + Retry) 
     b.close()
 
 
+def open_a(pg, sid=None):
+    pg.goto(f"{BASE}/vv/meet/{sid or A['session']}?chapter=home")
+    pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=30000)
+
+
+def offline_and_hint(p):  # REQ-3103/3104 · JRN-2313/2314
+    b, c, pg, errs = ctx_for(p, 1280, 800)
+    open_a(pg)
+    c.set_offline(True)
+    pg.wait_for_selector('[data-testid="home-offline"]', timeout=5000)
+    msg = pg.inner_text('[data-testid="home-offline"]')
+    pg.focus('[data-testid="home-chapters-btn"]')  # keyboard: the preview host's own offline overlay takes pointer events
+    pg.keyboard.press("Enter")
+    pg.focus('[data-testid="home-chapters-review"]')
+    pg.keyboard.press("Enter")
+    pg.wait_for_selector('[data-testid="present-header"]', timeout=5000)
+    other = pg.locator('[data-testid="present-mode"]').count()
+    c.set_offline(False)
+    pg.wait_for_timeout(1500)
+    host = pg.locator("[data-emergent-overlay-host] button")  # the preview host's dev overlay (not the app) reports the offline fetches
+    for i in range(host.count()):
+        if host.nth(i).inner_text().strip() == "✕":
+            host.nth(i).click()
+            break
+    pg.click('[data-testid="present-chapters-home"]', timeout=8000)
+    pg.wait_for_selector('[data-testid="home-offline"]', state="detached", timeout=5000)
+    assert msg == "No internet — Home needs a connection" and other == 1 and pg.locator('[data-testid="home-not-connected"]').count() == 0, msg
+    TS = FX["tsite"].split("#")[0]
+    put = c.request.put(f"{BASE}/api/vv/models/{B['model']}/home-link", data={"url": f"{TS}?silent=1#living/1"})
+    try:
+        pg.goto(f"{BASE}/vv/meet/{B['session']}?chapter=home")
+        pg.wait_for_selector('[data-testid="home-not-connected"]', timeout=30000)
+        hint = pg.get_attribute('[data-testid="home-not-connected"]', "title")
+        tc, tv = pair_tv(b, c, B["session"])
+        tv.wait_for_selector('[data-testid="tv-home-frame"]', timeout=30000)
+        tv.wait_for_timeout(1500)
+        on_tv = tv.locator('[data-testid="home-not-connected"]').count() + tv.get_by_text("will ask for a screenshot").count()
+    finally:
+        c.request.post(f"{BASE}/api/present/{B['session']}/tv/end")
+        c.request.post(f"{BASE}/api/vv/changes/{put.json()['undo_id']}/undo")
+    out.append({"offline": msg, "other chapters": "Summary opened offline", "hint": hint, "hint on TV": on_tv,
+                "errors (offline Summary fetches, pre-existing, not Home)": errs})
+    assert all(e == "Network Error" for e in errs), errs
+    assert hint == "Not connected — ♥ will ask for a screenshot" and on_tv == 0
+    b.close()
+
+
+def keyboard_and_motion(p):  # REQ-3106 · JRN-2316
+    b = p.chromium.launch(executable_path=SHELL)
+    c = b.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
+    c.request.post(f"{BASE}/api/auth/login", data={"email": "owner@vvinterio.test", "password": "VVstudio#2026"})
+    pg = c.new_page()
+    open_a(pg)
+    pg.focus('[data-testid="home-chapters-btn"]')
+    seen = []
+    for _ in range(9):
+        t = pg.evaluate("""() => { const e = document.activeElement; const cs = getComputedStyle(e);
+          return [e.dataset.testid || e.tagName, e.getAttribute('aria-label') || e.getAttribute('title') || e.innerText.trim().slice(0, 30), cs.boxShadow !== 'none' || cs.outlineStyle !== 'none'] }""")
+        seen.append(t)
+        pg.keyboard.press("Tab")
+    ids = [x[0] for x in seen]
+    for k in ("home-chapters-btn", "note2-step-btn", "home-zoom", "home-heart", "home-fullscreen"):
+        assert k in ids, (k, ids)
+    assert all(x[2] for x in seen if x[0] in ("home-chapters-btn", "home-zoom", "home-heart", "home-fullscreen")), seen
+    assert all(x[1] for x in seen if x[0].startswith("home-")), seen
+    pg.focus('[data-testid="home-chapters-btn"]')
+    pg.keyboard.press("Enter")
+    pg.wait_for_selector('[data-testid="home-chapters-menu"]', timeout=5000)
+    pg.keyboard.press("Escape")
+    pg.wait_for_selector('[data-testid="home-chapters-menu"]', state="detached", timeout=5000)
+    pg.focus('[data-testid="note2-step-btn"]')
+    pg.keyboard.press("Enter")
+    pg.wait_for_selector('[data-testid="note2-panel"]', timeout=10000)
+    pg.keyboard.press("Escape")
+    pg.wait_for_selector('[data-testid="note2-panel"]', state="detached", timeout=5000)
+    motion = pg.evaluate("() => ['home-heart', 'home-zoom', 'home-fullscreen', 'home-chapters-btn'].map((k) => getComputedStyle(document.querySelector(`[data-testid=${k}]`)).transitionDuration)")
+    out.append({"tab order": [f"{a} ({l})" for a, l, _ in seen], "reduced motion transitions": motion})
+    assert all(float(x.strip().rstrip("s")) < 0.01 for m in motion for x in m.split(",")), motion  # the app's global reduce rule uses 1e-06s
+    b.close()
+
+
+def refs(p):  # REQ-3107 · JRN-2318: frame timeout, capture failure, save failure → Ref → Studio Error log
+    b, c, pg, errs = ctx_for(p, 1280, 800)
+    TS = FX["tsite"].split("#")[0]
+    found = {}
+
+    def logged(ref):
+        return c.request.get(f"{BASE}/api/errlog", params={"q": ref}).json()["total"] >= 1
+
+    put = c.request.put(f"{BASE}/api/vv/models/{A['model']}/home-link", data={"url": f"{TS}/hang#living/1"})
+    try:
+        pg.goto(f"{BASE}/vv/meet/{A['session']}?chapter=home")
+        pg.wait_for_selector('[data-testid="home-slow-ref"]', timeout=30000)
+        r = pg.inner_text('[data-testid="home-slow-ref"]').split("Ref ")[1]
+        found["frame timeout"] = (r, logged(r))
+    finally:
+        c.request.post(f"{BASE}/api/vv/changes/{put.json()['undo_id']}/undo")
+    put = c.request.put(f"{BASE}/api/vv/models/{A['model']}/home-link", data={"url": f"{TS}?noreply=1#living/2"})
+    try:
+        open_a(pg)
+        pg.click('[data-testid="home-heart"]')
+        pg.wait_for_selector('[data-testid="home-heart-error"]', timeout=12000)
+        r = pg.inner_text('[data-testid="home-heart-error"]').split("Ref ")[1].split()[0]
+        found["capture failure"] = (r, logged(r))
+    finally:
+        c.request.post(f"{BASE}/api/vv/changes/{put.json()['undo_id']}/undo")
+    c.request.put(f"{BASE}/api/home2/test/fail-switch", data={"fail_save": True})
+    try:
+        open_a(pg)
+        pg.frame_locator('[data-testid="home-frame"]').locator('button[data-c="11"]').click()
+        pg.wait_for_timeout(800)
+        pg.click('[data-testid="home-heart"]')
+        pg.wait_for_selector('[data-testid="home-heart-error"]', timeout=15000)
+        r = pg.inner_text('[data-testid="home-heart-error"]').split("Ref ")[1].split()[0]
+        found["save failure"] = (r, logged(r))
+    finally:
+        c.request.put(f"{BASE}/api/home2/test/fail-switch", data={"fail_save": False})
+    out.append({"refs": found, "errors": errs})
+    assert len(found) == 3 and all(v[1] for v in found.values()), found
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden):
+            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden, offline_and_hint, keyboard_and_motion, refs):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))

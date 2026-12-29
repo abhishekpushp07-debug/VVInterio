@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { Heart, ImagePlus, Loader2, RefreshCw, StickyNote, Trash2 } from "lucide-react";
 import { api, errMsg } from "../../lib/api";
 import { readMsg } from "../../home/vvConnect";
+import { homeProblem, withRef } from "./problem";
 import { ItemNote } from "../notes/ItemNote";
 import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/popover";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "../../components/ui/dialog";
@@ -102,16 +103,16 @@ export function HomeHeart({ sid, home, st, frame, dark }) {
     if (lock.current) return;
     lock.current = true; setBusy(true); setErr(null);
     try { await post(again || await ask(frame.current, home.origin), roomId); }
-    catch { setErr({ msg: NO_REPLY, retry: () => go() }); }
+    catch { const r = await homeProblem(sid, "capture_failed", home.url); setErr({ msg: withRef(NO_REPLY, r), retry: () => go() }); }  // REQ-3107
     finally { lock.current = false; setBusy(false); }
   };
   const remove = async () => { try { const r = await api.delete(`/home2/${sid}/designs/${filled.id}`); load();
     toast.success(`Removed from ${filled.room}`, { duration: 10000, action: { label: "Undo", onClick: () => api.post(`/hrt1/${sid}/undo`, { undo_id: r.data.undo_id }).then(load).catch((e) => toast.error(errMsg(e))) } }); } catch (e) { toast.error(errMsg(e)); } };
-  const base = `inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-full px-5 max-sm:px-4 text-sm font-semibold backdrop-blur-xl transition-[transform,background-color] duration-200 hover:-translate-y-0.5 ${dark ? "bg-white/20 text-white ring-1 ring-white/30 hover:bg-white/30" : "bg-white/70 text-ink shadow-[0_10px_30px_-14px_rgba(162,56,75,.55)] ring-1 ring-white/80 hover:bg-white/90"}`;
+  const base = `inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-full px-5 max-sm:px-4 text-sm font-semibold backdrop-blur-xl transition-[transform,background-color] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C6E9E] focus-visible:ring-offset-2 ${dark ? "bg-white/20 text-white ring-1 ring-white/30 hover:bg-white/30" : "bg-white/70 text-ink shadow-[0_10px_30px_-14px_rgba(162,56,75,.55)] ring-1 ring-white/80 hover:bg-white/90"}`;
   const sub = connected ? [st.space?.name, st.title].filter(Boolean).join(" · ") : "Add a screenshot";
   const label = <><span className="text-left leading-tight"><span className="block max-sm:hidden">{filled ? `Saved for ${filled.room}` : "Heart this design"}</span><span className="sm:hidden">{filled ? "Saved" : "Heart"}</span>
     {!filled && <span className={`block max-w-[14rem] truncate text-[11px] font-medium ${dark ? "text-white/70" : "text-ink/55"} max-md:hidden`}>{sub}</span>}</span></>;
-  const icon = busy ? <Loader2 className="h-5 w-5 animate-spin text-[#A2384B]" /> : <Heart className={`h-5 w-5 ${dark ? "text-white" : "text-[#A2384B]"}`} fill={filled ? "currentColor" : "none"} strokeWidth={2.2} />;
+  const icon = busy ? <Loader2 className="h-5 w-5 animate-spin text-[#A2384B] motion-reduce:animate-none" /> : <Heart className={`h-5 w-5 ${dark ? "text-white" : "text-[#A2384B]"}`} fill={filled ? "currentColor" : "none"} strokeWidth={2.2} />;
   return <>
     {err && <span className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-white" : "text-[#A2384B]"}`} role="alert" data-testid="home-heart-error"><span className="max-w-[16rem] truncate" title={err.msg}>{err.msg}</span>
       <button type="button" onClick={err.retry} className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-white/80 px-3 text-ink" data-testid="home-heart-retry"><RefreshCw className="h-3.5 w-3.5" />Retry</button></span>}

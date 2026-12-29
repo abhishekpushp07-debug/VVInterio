@@ -201,3 +201,15 @@ def test_zoom_is_memory_only_and_reaches_the_tv(o):  # REQ-3113/3117 · JRN-2326
         o.post(f"/present/{sid}/tv/end")
         o.patch(f"/present/{sid}", json={"chapter": "welcome"})
     assert httpx.get(f"{BASE}/public/tv/home-zoom", params={"token": tok}, timeout=30).status_code in (404, 410)
+
+
+def test_home_problems_get_refs_in_the_error_log(o):  # REQ-3107 (the browser check drives the three real failures)
+    import httpx
+    from conftest import BASE
+    sid = A["session"]
+    r = o.post(f"/home4/{sid}/problem", json={"kind": "frame_timeout", "url": FX["tsite"]})
+    assert r.status_code == 200
+    ref = r.json()["ref"]
+    assert o.get("/errlog", params={"q": ref}).json()["total"] >= 1
+    assert o.post(f"/home4/{sid}/problem", json={"kind": "anything"}).status_code == 422
+    assert httpx.post(f"{BASE}/home4/{sid}/problem", json={"kind": "zoom_failed"}, timeout=30).status_code == 401
