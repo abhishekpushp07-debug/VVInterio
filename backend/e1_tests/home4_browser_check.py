@@ -35,7 +35,7 @@ GEOM = """() => { const r = (s) => { const e = document.querySelector(s); if (!e
 def whole_page(g, label):  # Owner feedback #3 (REQ-3120/3121): our chrome stays; the site fills the rest edge to edge
     f, bar, (vw, vh) = g["frame"], g["bar"], g["vp"]
     assert g["red"] and g["header"], (label, "the meeting chrome must show on Home", g)
-    assert bar and 44 <= bar[3] <= 52 and bar[1] >= g["header"][1] + g["header"][3], (label, "Home sub-bar under the chrome", bar)
+    assert bar and 44 <= bar[3] <= (100 if vw < 1024 else 52) and bar[1] >= g["header"][1] + g["header"][3], (label, "Home sub-bar under the chrome", bar)
     assert f[0] == 0 and abs(f[2] - vw) < 1 and abs(f[1] - (bar[1] + bar[3])) < 1 and abs(f[1] + f[3] - vh) < 1, (label, "edge to edge to the bottom", f, g["vp"])
     assert g["page"][0] <= vw and g["page"][1] <= vh, (label, "the page itself scrolls", g["page"])
     h = g["heart"]
@@ -71,10 +71,17 @@ def fullpage(p):
                 assert row["tabs"] == 4 and row["themed"], row  # REQ-3123/3125: our tabs + our theme
             if w in (390, 1024, 1280):
                 pg.screenshot(path=f"{OUT}/inside_{'olive' if label == 'olive' else 'tsite_themed'}_{w}.png")
-            bar = pg.evaluate("() => [...document.querySelectorAll('[data-testid=home-bar] > *')].filter((e) => e.getBoundingClientRect().width > 2).map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.bottom)]; })")
+            bar = pg.evaluate("""() => [...document.querySelectorAll('[data-testid=home-bar] button, [data-testid=home-not-connected], [data-testid=home-bar] h1')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 2 && !e.closest('[data-testid=home-room-tabs]'); })
+              .map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.top), Math.round(r.bottom), e.dataset.testid]; })""")
             bb = g["bar"][1] + g["bar"][3]
-            assert all(r[1] <= w + 0.5 and r[0] >= 0 and r[2] <= bb + 0.5 for r in bar), (label, w, bar)
-            assert all(bar[i][1] <= bar[i + 1][0] + 0.5 for i in range(len(bar) - 1)), (label, w, "bar items overlap", bar)
+            assert all(r[1] <= w + 0.5 and r[0] >= 0 and r[3] <= bb + 0.5 for r in bar), (label, w, bar)
+            hit = [(a[4], b2[4]) for i, a in enumerate(bar) for b2 in bar[i + 1:] if a[0] < b2[1] - 0.5 and b2[0] < a[1] - 0.5 and a[2] < b2[3] - 0.5 and b2[2] < a[3] - 0.5]
+            assert not hit, (label, w, "bar controls overlap", hit)  # ♥ never overlaps
+            tabs_row = pg.evaluate("() => { const n = document.querySelector('[data-testid=home-room-tabs]'); if (!n) return null; const r = n.getBoundingClientRect(); return [Math.round(r.width), n.scrollWidth > n.clientWidth]; }")
+            if label == "tsite" and w < 1024:
+                assert tabs_row and abs(tabs_row[0] - (w - 40)) <= 1, (w, "own full-width tab row on phones", tabs_row)
+            row["tab row"] = tabs_row
+            row["header height"] = round(g["header"][3])
             if label == "olive":
                 t = olive_tabs(pg)
                 row["olive"] = t
@@ -134,7 +141,7 @@ def tv_follow(p):  # REQ-3094/3095/3070 · JRN-2304/2305 · Q-3037
     pg.click('[data-testid="home-room-kitchen"]')
     tv.wait_for_selector('[data-testid="tv-home-tab-kitchen"][data-active="true"]', timeout=5000)  # REQ-3128: read-only tabs follow
     themed = tv.frame_locator('[data-testid="tv-home-frame"]').locator("html").get_attribute("data-themed")
-    assert themed and tv.locator('[data-testid="tv-home-tabs"] button').count() == 0, themed
+    assert themed == "#B3261E" and tv.locator('[data-testid="tv-home-tabs"] button').count() == 0, themed  # fix 3: the VV red, same token source as the meeting
     tv.wait_for_timeout(600)
     tv.screenshot(path=f"{OUT}/tv_home_1920.png")
     tc.set_offline(True)  # JRN-2305: the TV loses its connection; the presenter moves on
@@ -548,13 +555,37 @@ def old_site(p):  # JRN-2331: a site without the update (?features=0, like today
     b.close()
 
 
+def header_1024(p):  # #3 fix 2: one header row at 1024 on EVERY chapter (Home identical to the others)
+    b, c, pg, errs = ctx_for(p, 1024, 768)
+    sid = A["session"]
+    rows = {}
+    for ch in ("welcome", "flat", "home", "inspiration", "jewels", "customise", "review"):
+        c.request.patch(f"{BASE}/api/present/{sid}", data={"chapter": ch})
+        pg.goto(f"{BASE}/vv/meet/{sid}?chapter={ch}")
+        pg.wait_for_selector('[data-testid="present-header"]', timeout=30000)
+        pg.wait_for_timeout(1200)
+        h = pg.evaluate("""() => { const e = document.querySelector('[data-testid=present-header]'); const r = e.getBoundingClientRect();
+          const kids = [...e.children].map((k) => Math.round(k.getBoundingClientRect().top)); return [Math.round(r.height), Math.max(...kids) - Math.min(...kids), e.scrollWidth <= e.clientWidth + 1, document.documentElement.scrollWidth <= innerWidth] }""")
+        rows[ch] = h
+        if ch == "home":
+            rows["home frame height"] = pg.evaluate("() => Math.round(document.querySelector('[data-testid=home-frame]').getBoundingClientRect().height)")
+            pg.screenshot(path=f"{OUT}/header_1024_home.png")
+        if ch == "review":
+            pg.screenshot(path=f"{OUT}/header_1024_summary.png")
+        assert h[0] <= 80 and h[1] <= 12 and h[2] and h[3], (ch, h)
+    c.request.patch(f"{BASE}/api/present/{sid}", data={"chapter": "welcome"})
+    out.append({"1024 header [height, row spread, fits, no page overflow]": rows, "errors": errs})
+    assert rows["home frame height"] >= 560 and not errs, rows
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden, offline_and_hint, keyboard_and_motion, refs, old_site):
+            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden, offline_and_hint, keyboard_and_motion, refs, old_site, header_1024):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))
