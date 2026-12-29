@@ -380,6 +380,8 @@ import pkg1  # noqa: E402
 app.include_router(pkg1.router)
 import edit1  # noqa: E402
 app.include_router(edit1.router)
+import home1  # noqa: E402
+app.include_router(home1.router)
 import errlog  # noqa: E402
 errlog.install(app)
 app.include_router(errlog.router)
