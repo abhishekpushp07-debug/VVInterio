@@ -18,9 +18,9 @@ const S: Record<string, St> = {};
 const st = (sid: string) => (S[sid] ||= { d: null, subs: new Set(), p: null });
 const emit = (sid: string) => st(sid).subs.forEach((f) => f());
 const set = (sid: string, fn: (d: any) => any) => { const x = st(sid); x.d = fn(x.d || {}); emit(sid); };
-export const ROOM_WISE = new Set(["home", "pattern", "specific", "inspirational", "woa", "products", "jewels", "heart"]);
+export const ROOM_WISE = new Set(["home", "homesite", "pattern", "specific", "inspirational", "woa", "products", "jewels", "heart"]);
 const INSP: Record<string, string> = { pattern: "pattern", specific: "specific", inspirational: "inspirational", woa: "woa" };
-export const noteStep = (chapter?: string, sub?: string) => (({ flat: "home", indesign: !sub || sub === "vibeboard" ? "vibe" : "indesign", inspiration: INSP[sub || ""] || "pattern", jewels: "jewels",
+export const noteStep = (chapter?: string, sub?: string) => (({ flat: "home", home: "homesite", indesign: !sub || sub === "vibeboard" ? "vibe" : "indesign", inspiration: INSP[sub || ""] || "pattern", jewels: "jewels",
   customise: sub === "items" ? "products" : "heart", review: "summary", moodboards: "colours" } as Record<string, string>)[chapter || ""] || null);
 
 export function load2(sid: string, force = false) {
