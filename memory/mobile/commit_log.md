@@ -107,3 +107,10 @@
 - **Changes**: shared ConfirmControl on Heart + Summary (all 5 states, Heart → Summary after confirm); NOTE2 shared meeting store, Notes · N sheet with room chips/30×500/Undo/Retry, item notes + Keep/Delete, Summary "What the family said"; InDesign Home ♥ rows + board viewer (direct heart, notes, prev/next, zoom, TV) and World of Vibes tab; Home Jewels category rows + Show all grid + crumbs, walkthrough bar (logo · project · tower · Not loading?)
 - **Files modified**: mobile/src/p2/notes2.tsx (new), mobile/src/p2/homeboards.tsx (new), mobile/src/p2/heart.tsx, views.tsx, jewels.tsx, meeting.tsx, mobile/app/(staff)/present/[sid].tsx
 - **Web files referenced**: present2/ChooseHub.jsx, HeartHub.jsx, VibeBoard.jsx, vibe/HomeBoards.jsx, RoomHeart.jsx, Welcome.jsx, notes/*, pages/p5/Present.jsx
+
+## Iteration 9 — HOME H5 (Home chapter on the phone)
+- **Commits**: c7f33b9, ed21e08, 27d2a6d, 45696c2, 8528836, 267707f, 2587a8f
+- **Date**: 2026-12-29T20:07:57Z
+- **Changes**: chapters Welcome · Staged · Home · … with InDesign behind the Owner switch; host-page WebView bridge (site framed in an iframe; origin + schema checked twice; capture/open/theme in); Home stage inside our chrome (room tabs row, action row Notes/Zoom/♥/Full screen, theme, kept alive, 15 s/offline covers); ♥ capture via /home2 (6 s + Ref, Which space, Saved for, Remove/Undo, note, one save in flight, screenshot fallback with HEIC→JPG); Zoom → ZoomViewer + TV zoom; TV tv-state queue; Heart/Summary Home designs + Open in Home; staff read-only Home link; back closes newest layer
+- **Files**: mobile/src/home/{connect.ts,HomeFrame.tsx,HomeFrame.web.tsx,HomeHeart.tsx,HomeStage.tsx,HomeExtras.tsx}, mobile/src/p2/{heart.tsx,notes2.tsx}, mobile/app/(staff)/present/[sid].tsx
+- **Web files referenced**: frontend/src/home/vvConnect.js, present2/home/{HomeStage,HomeHeart,HomeZoom,HomeExtras,problem}.jsx, pages/p5/{Present,Stage}.jsx, present2/{HeartHub,BookDraft}.jsx
