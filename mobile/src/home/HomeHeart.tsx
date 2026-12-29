@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, Text, View } from "react-native";
 
 import { api, ApiError, errMsg, upload } from "@/src/api";
+import { useBackLevel } from "@/src/backstack";
 import { ItemNote } from "@/src/p2/notes2";
 import { makeStyles } from "@/src/theme";
 import { useToast } from "@/src/toast";
@@ -54,6 +55,9 @@ export function HomeHeart({ sid, url, st, ask, onErr, dark, onChanged }: Props) 
   const [shot, setShot] = useState(false);
   const [menu, setMenu] = useState(false);
   const lock = useRef(false);
+  useBackLevel(menu, () => setMenu(false));  // REQ-3144: back closes the top sheet first
+  useBackLevel(!!q, () => setQ(null));
+  useBackLevel(shot, () => setShot(false));
   const connected = !!st;
   const filled = connected ? d.designs.find((x) => x.hearted && x.link === st!.link) : null;
   const changed = () => { load(); onChanged?.(); };

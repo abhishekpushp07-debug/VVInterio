@@ -7,6 +7,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
 import { api, errWithRef } from "@/src/api";
+import { useBackLevel } from "@/src/backstack";
 import { makeStyles } from "@/src/theme";
 import { useToast } from "@/src/toast";
 import { Btn, F } from "@/src/ui";
@@ -114,6 +115,7 @@ export function NotesButton({ sid, step, room }: { sid: string; step: string | n
   const s = useStyles();
   const d = useNotes2(sid);
   const [open, setOpen] = useState<{ step: string; room: string | null } | null>(null);
+  useBackLevel(!!open, () => setOpen(null));  // back closes the Notes sheet first
   if (!step) return null;
   const n = stepCount(d, step);
   return <>

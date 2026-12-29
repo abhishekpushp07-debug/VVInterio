@@ -6,7 +6,7 @@
 import { Feather } from "@expo/vector-icons";
 import NetInfo from "@react-native-community/netinfo";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { api } from "@/src/api";
@@ -53,10 +53,14 @@ export function HomeStage({ home, sid, openLink, active, notes, onState, onChang
   const first = useRef(!home.connected && openLink ? openLink.link : home.url);
   const html = useMemo(() => hostHtml(first.current, home.origin), [home.origin, n]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => NetInfo.addEventListener((x) => {  // REQ-3142: offline message; back online → open again if it never opened
-    const on = x.isConnected !== false;
-    setOnline((was) => { if (on && !was && !loadedNow.current) setN((k) => k + 1); return on; });
-  }), []);
+  useEffect(() => {  // REQ-3142: offline message; back online → open again if it never opened
+    const set = (on: boolean) => setOnline((was) => { if (on && !was && !loadedNow.current) setN((k) => k + 1); return on; });
+    const un = NetInfo.addEventListener((x) => set(x.isConnected !== false));
+    if (Platform.OS !== "web") return un;
+    const on = () => set(true), off = () => set(false);  // the preview: the browser's own online / offline events
+    window.addEventListener("online", on); window.addEventListener("offline", off);
+    return () => { un(); window.removeEventListener("online", on); window.removeEventListener("offline", off); };
+  }, []);
   useEffect(() => { setLoaded(false); setSlow(false); const t = setTimeout(() => setSlow(true), SLOW_MS); return () => clearTimeout(t); }, [n]);
   useEffect(() => { setSlowRef(null); if (slow && !loaded && online) homeProblem(sid, "frame_timeout", home.url).then(setSlowRef); }, [slow]); // eslint-disable-line react-hooks/exhaustive-deps
   const send = useCallback((m: object) => frame.current?.send({ vv: "home", v: 1, ...m }), []);
@@ -108,7 +112,7 @@ export function HomeStage({ home, sid, openLink, active, notes, onState, onChang
     testID={active ? "chapter-home" : "chapter-home-standby"}>
     {tabs.length > 0 && <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[s.tabs, dark && s.tabsDark]} contentContainerStyle={s.tabsIn} accessibilityLabel="Rooms" testID="home-room-tabs">
       {tabs.map((x) => { const on = st?.space?.id === x.id;
-        return <Pressable key={x.id} onPress={() => send({ type: "open", space: x.id })} accessibilityRole="tab" accessibilityState={{ selected: on }} style={[s.tab, on && (dark ? s.tabOnDark : s.tabOn)]} testID={`home-room-${x.id}`}>
+        return <Pressable key={x.id} onPress={() => send({ type: "open", space: x.id })} accessibilityRole="tab" aria-selected={on} style={[s.tab, on && (dark ? s.tabOnDark : s.tabOn)]} testID={`home-room-${x.id}`}>
           <Text style={[s.tabText, on && s.tabTextOn, dark && { color: on ? "#FFFFFF" : "rgba(255,255,255,0.6)" }]} numberOfLines={1}>{x.name}</Text></Pressable>; })}
     </ScrollView>}
     <View style={[s.bar, dark && s.barDark]} testID="home-bar">

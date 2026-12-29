@@ -6,6 +6,7 @@ import { Pressable, Text, View } from "react-native";
 
 import { api, mediaUrl } from "@/src/api";
 import { AuthImage } from "@/src/AuthImage";
+import { useBackLevel } from "@/src/backstack";
 import { makeStyles } from "@/src/theme";
 import { F } from "@/src/ui";
 import { Sheet } from "@/src/vv/parts";
@@ -20,6 +21,7 @@ export function Chips({ colours, max = 8, testID }: { colours?: any[]; max?: num
 export function HomeExtras({ it, t, openHome }: { it: any; t: string; openHome?: ((link: string) => void) | null }) {
   const s = useStyles();
   const [open, setOpen] = useState(false);
+  useBackLevel(open, () => setOpen(false));
   const h = it.home || {};
   const fin: any[] = h.finishes || [];
   return <View style={s.row} testID={`${t}-home`}>
