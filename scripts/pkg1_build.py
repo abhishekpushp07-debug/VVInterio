@@ -17,9 +17,9 @@ ROOT, FE, BE = "/app", "/app/frontend/src", "/app/backend"
 DOCS = "/app/scripts/pkg1_docs"
 NAME = "vv-presentation-module"
 FE_ENTRIES = ["pages/p5/Present.jsx", "pages/p5/Tv.jsx", "pages/vv/VvModel.jsx", "pages/vv/VvTower.jsx", "pages/vv/VeenaVatika.jsx", "pages/vv/VvPdf.jsx",
-              "components/cus/ConfirmedSelections.jsx", "pages/hj1/HomeJewels.jsx", "pages/studio/VibeSources.jsx"]
+              "components/cus/ConfirmedSelections.jsx", "pages/hj1/HomeJewels.jsx", "pages/studio/VibeSources.jsx", "pages/studio/HomeSites.jsx"]
 BE_ENTRIES = ["selection", "families", "card1", "hrt1", "pre5", "book1", "book1_pdf", "book2", "design3", "design3_pdf", "meet3", "note1", "note2", "pat1", "ind4",
-              "pdf1", "pdf2", "copy1", "mod1", "vb1", "vb2", "hj1", "hj3", "present2", "vv1", "vvc1", "ind2", "conf2", "sel1", "insp6"]
+              "pdf1", "pdf2", "copy1", "mod1", "vb1", "vb2", "hj1", "hj3", "present2", "vv1", "vvc1", "ind2", "conf2", "sel1", "insp6", "home1", "home2", "home3", "home4", "home6"]
 CODE_EXT = (".js", ".jsx", ".ts", ".tsx", ".css", ".py", ".json", ".md", ".txt", ".toml", ".cfg", ".ini")
 BANNED_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".ttf", ".otf", ".woff", ".woff2", ".pdf", ".heic", ".mp4", ".mov", ".zip", ".env", ".log", ".db")
 IMP = re.compile(r"""(?:import\s[^'"]*?from\s*|import\s*\(\s*|import\s+|require\(\s*|export\s[^'"]*?from\s*)['"]([^'"]+)['"]""")
@@ -272,6 +272,11 @@ def main():
     for f in sorted(os.listdir(DOCS)):
         rel = "README.md" if f == "README.md" else f"docs/{f}"
         put(rel, open(os.path.join(DOCS, f), "rb").read(), f"scripts/pkg1_docs/{f}")
+    vc = open(f"{FE}/home/vvConnect.js", encoding="utf-8").read()  # HOME H6: the exact Owner texts, never hand-copied
+    texts = {k: re.search(rf"export const {k} = `(.*?)`;", vc, re.S).group(1) for k in ("VV_CONNECT_INSTRUCTION", "VV_CONNECT_UPDATE")}
+    files[f"{NAME}/docs/11-home-and-vv-connect.md"] += ("\n## Appendix · exact texts (from `home/vvConnect.js`)\n\n### Copy instruction\n\n```text\n" + texts["VV_CONNECT_INSTRUCTION"]
+                                                        + "\n```\n\n### Copy update\n\n```text\n" + texts["VV_CONNECT_UPDATE"] + "\n```\n").encode()
+    put("code/backend/home1_tsite.html", redact(open(f"{BE}/home1_tsite.html", encoding="utf-8").read()), "backend/home1_tsite.html")
     put("LICENSE", "Proprietary — VV Interio; all rights reserved.\n\nNo licence is granted to use, copy, modify or distribute this code or documentation without written permission.\n")
     put("CHANGELOG.md", f"# Changelog\n\n## {version}\n- Source commit: `{commit}`\n- Built: {datetime.now(timezone.utc).isoformat(timespec='seconds')}\n"
         f"- Contents: concept book, {len(fe)} frontend files, {len(be)} backend modules, API subset ({len(spec['paths'])} paths). No assets, no data, no secrets.\n")

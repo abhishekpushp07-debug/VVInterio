@@ -13,6 +13,7 @@ The package ships **no assets** (images, fonts, PDFs, logos), **no data** and **
 | `docs/01-concept.md` | The idea, the vocabulary (Pattern, Look, Keep / Rejected, Home ♥…) and the system diagram |
 | `docs/09-chapters.md` | **The heart of the book.** Every chapter: what the family sees, every interaction, switches, endpoints, TV, edge cases, wireframes |
 | `docs/10-business-rules.md` | Every rule the server enforces (no amounts, notes never on TV, one look per room, limits, versions, roles) |
+| `docs/11-home-and-vv-connect.md` | Home ("Staged") and VV Connect: the contract, the Owner's ChatGPT texts, the phone host-page rule, production safety |
 
 **Day 2: the system behind it**
 
