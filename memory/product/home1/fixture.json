@@ -1,0 +1,69 @@
+{
+ "project": "155ca86cbc4c",
+ "tower": "c368b55c1af4",
+ "tsite": "https://vv-interiors--7a7aqah4.preview.emergentagent.com/api/home1/tsite#living/1",
+ "olive": "https://vv-interio-olive-colour-studio.groovyvole65536.chatgpt.site/#living/5",
+ "a": {
+  "family": "cb9ae3342901",
+  "session": "f1471d28b087",
+  "unit": "db273fad3979",
+  "flat": "103",
+  "model": "dd6f41d8d983",
+  "meet": "/vv/meet/f1471d28b087",
+  "present": "/present/f1471d28b087",
+  "matches": [
+   {
+    "id": "living",
+    "name": "Living & Dining",
+    "match": "2e0973407e"
+   },
+   {
+    "id": "master",
+    "name": "Master Bedroom",
+    "match": "de8ed0f63f"
+   },
+   {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "match": "38dd976299"
+   },
+   {
+    "id": "puja",
+    "name": "Puja Corner",
+    "match": null
+   }
+  ]
+ },
+ "a2": {
+  "family": "db4ad2c34cbe",
+  "session": "f7b5eb13f51b",
+  "unit": "a06338674703",
+  "flat": "104",
+  "model": "dd6f41d8d983",
+  "meet": "/vv/meet/f7b5eb13f51b",
+  "present": "/present/f7b5eb13f51b"
+ },
+ "b": {
+  "family": "0edd55225a76",
+  "session": "f9c5e77306ec",
+  "meet": "/vv/meet/f9c5e77306ec",
+  "present": "/present/f9c5e77306ec",
+  "unit": "3ef26332349f",
+  "flat": "105",
+  "model": "68065e2b30f5"
+ },
+ "c": {
+  "family": "d4758a9f86c3",
+  "session": "12f34a28c431",
+  "meet": "/vv/meet/12f34a28c431",
+  "present": "/present/12f34a28c431",
+  "unit": "97359e942de7",
+  "flat": "106",
+  "model": "eb099bbda3ea"
+ },
+ "noflat": {
+  "family": "e2dc096b9ec8",
+  "session": "3d3827392605",
+  "present": "/present/3d3827392605"
+ }
+}
