@@ -17,7 +17,8 @@ function Cover({ slow, onRetry }) {
 }
 
 // HOME REQ-3108: Home is the whole page: one slim 48 px bar (chapter switch, title, Notes, ♥, full screen, staff) and the site edge to edge below it
-export function HomeStage({ home, sid, openLink, lead = null, tail = null, onState = null }) {
+// REQ-3096/3097: mounted from the moment the meeting opens and kept across chapters (hidden, never reloaded): one frame per meeting
+export function HomeStage({ home, sid, openLink, active = true, lead = null, tail = null, onState = null }) {
   const tell = useRef(onState);
   tell.current = onState;
   const wrap = useRef(null);
@@ -28,14 +29,22 @@ export function HomeStage({ home, sid, openLink, lead = null, tail = null, onSta
   const [st, setSt] = useState(null);
   const [full, setFull] = useState(false);
   useEffect(() => { setLoaded(false); setSlow(false); const t = setTimeout(() => setSlow(true), SLOW_MS); return () => clearTimeout(t); }, [n, home.url]);
+  const talks = useRef(false);  // the site has spoken VV Connect since this frame loaded
+  const pending = useRef(home.connected ? openLink : null);
+  const open = (l) => frame.current?.contentWindow?.postMessage({ vv: "home", v: 1, type: "open", link: l }, home.origin);
+  useEffect(() => {  // REQ-3067: Open in Home on that design — sent to the kept frame (no reload)
+    if (!openLink || !home.connected) return;
+    if (talks.current) open(openLink); else pending.current = openLink;
+  }, [openLink, home.connected]);  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    let opened = !openLink || !home.connected;
     const on = (e) => { const m = readMsg(e, home.origin, frame.current); if (!m || m.type === "design") return;
-      if (!opened) { opened = true; frame.current?.contentWindow?.postMessage({ vv: "home", v: 1, type: "open", link: openLink }, home.origin); }  // REQ-3067: Open in Home on that design
+      talks.current = true;
+      if (pending.current) { open(pending.current); pending.current = null; }
       if (m.type === "state") { setSt(m); tell.current?.(m); } else setSt((x) => x || { space: null, title: null, link: null }); };
     window.addEventListener("message", on);
     return () => window.removeEventListener("message", on);
-  }, [home.origin, home.connected, openLink]);
+  }, [home.origin]);  // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!active && full) { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); setFull(false); } }, [active, full]);
   useEffect(() => {
     if (!full) return undefined;
     const k = (e) => { if (e.key === "Escape" && !document.fullscreenElement) { e.stopPropagation(); setFull(false); } };
@@ -52,12 +61,13 @@ export function HomeStage({ home, sid, openLink, lead = null, tail = null, onSta
     setFull(true);
     wrap.current?.requestFullscreen?.().catch(() => {});  // iPhone Safari: no element full screen → the fixed overlay alone
   };
-  const retry = useCallback(() => { setSt(null); setN((x) => x + 1); }, []);
-  return <main ref={wrap} className={full ? "fixed inset-0 z-[150] flex flex-col bg-ink" : "flex h-[100dvh] w-full flex-col overflow-hidden bg-[#F4EFE6]"} data-testid="chapter-home">
+  const retry = useCallback(() => { setSt(null); talks.current = false; setN((x) => x + 1); }, []);
+  return <main ref={wrap} className={full ? "fixed inset-0 z-[150] flex flex-col bg-ink" : `flex h-[100dvh] w-full flex-col overflow-hidden bg-[#F4EFE6] ${active ? "" : "pointer-events-none invisible fixed inset-0 -z-10"}`}
+    aria-hidden={active ? undefined : true} inert={!active} data-testid={active ? "chapter-home" : "chapter-home-standby"} data-active={active ? "true" : "false"}>
     <div className={`flex h-12 shrink-0 items-center gap-1.5 px-2 sm:gap-2 sm:px-3 ${full ? "text-white" : "border-b border-ink/10 bg-[#FBF8F3]"}`} data-testid="home-bar">
-      {!full && lead}
+      {!full && active && lead}
       <h1 className={`min-w-0 flex-1 truncate font-serif text-base sm:text-lg md:text-xl ${full ? "text-white" : "text-ink"}`} data-testid="home-title">{title(st)}</h1>
-      {!full && tail}
+      {!full && active && tail}
       {sid && <HomeHeart sid={sid} home={home} st={st?.link ? st : null} frame={frame} dark={full} />}
       <button type="button" onClick={toggleFull} aria-label={full ? "Close full screen" : "Full screen"}
         className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors duration-150 ${full ? "bg-white text-ink hover:bg-white/85" : "bg-white/70 text-ink ring-1 ring-ink/10 hover:bg-white"}`} data-testid={full ? "home-fullscreen-close" : "home-fullscreen"}>

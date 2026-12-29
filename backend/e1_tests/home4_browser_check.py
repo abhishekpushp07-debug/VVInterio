@@ -144,13 +144,52 @@ def tv_follow(p):  # REQ-3094/3095/3070 · JRN-2304/2305 · Q-3037
     b.close()
 
 
+def kept_frame(p):  # REQ-3096/3097 · JRN-2306/2307 · Q-3038: preloaded on Welcome, kept (never reloaded) across chapters
+    import time
+    b, c, pg, errs = ctx_for(p, 1280, 800)
+    c.request.patch(f"{BASE}/api/present/{A['session']}", data={"chapter": "welcome"})
+    pg.goto(f"{BASE}/vv/meet/{A['session']}")
+    pg.wait_for_selector('[data-testid="present-header"]', timeout=30000)
+    pg.wait_for_timeout(5000)  # JRN-2307: wait on Welcome for 5 s
+    fr = pg.frame_locator('[data-testid="home-frame"]')
+    pre = fr.locator("body").evaluate("() => { window.__vvMark = 'kept'; return document.readyState; }")
+    assert pg.locator('[data-testid="chapter-home-standby"]').count() == 1 and pre == "complete", pre
+    assert pg.locator('[data-testid="home-heart"]').count() == 1 and pg.locator('[data-testid="note2-step-btn"]').count() <= 1
+    t = time.time()
+    pg.click('[data-testid="present-chapters-home"]')
+    pg.wait_for_selector('[data-testid="chapter-home"]', timeout=5000)
+    first = round(time.time() - t, 2)
+    assert pg.inner_text('[data-testid="home-title"]').startswith("Home · "), "already connected on arrival"
+    fr.locator('button[data-c="7"]').click()  # JRN-2306: customise, go to Summary, come back
+    pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.endsWith('My colours')", timeout=8000)
+    custom = fr.locator("body").evaluate("() => location.hash")
+    back = []
+    for _ in range(5):
+        pg.click('[data-testid="home-chapters-btn"]')
+        pg.click('[data-testid="home-chapters-review"]')
+        pg.wait_for_selector('[data-testid="present-header"]', timeout=10000)
+        pg.wait_for_timeout(400)
+        t = time.time()
+        pg.click('[data-testid="present-chapters-home"]')
+        pg.wait_for_selector('[data-testid="chapter-home"]', timeout=5000)
+        back.append(round(time.time() - t, 2))
+        mark, h = fr.locator("body").evaluate("() => [window.__vvMark, location.hash]")
+        assert mark == "kept" and h == custom, ("the frame reloaded", mark, h, custom)
+    assert max(back) <= 1, back  # Q-3038: must 1 s, plan 0.3 (no reload)
+    n = pg.locator("iframe[data-testid=home-frame]").count()
+    out.append({"preloaded on Welcome": pre, "first Home (s)": first, "back to Home (s)": back, "customised kept": custom, "frames": n, "errors": errs})
+    assert n == 1 and not errs, (n, errs)
+    c.request.patch(f"{BASE}/api/present/{A['session']}", data={"chapter": "welcome"})
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage, tv_follow):
+            for f in (fullpage, tv_follow, kept_frame):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))
