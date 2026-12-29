@@ -50,7 +50,7 @@ export function YourChoices({ sid }) {
   const { plan, load } = useRoomPlan(sid, d);
   if (!d || d.error) return null;
   const rooms = [...d.rooms, ...(d.whole.items.length ? [{ ...d.whole, id: "whole" }] : [])];
-  const all = (sp) => (sp.id === "whole" ? sp.items : [...sp.looks, ...(sp.pattern && sp.pattern.state !== "missing" ? [sp.pattern] : []), ...sp.patterns, ...sp.categories.flatMap((c) => c.items), ...sp.products, ...sp.picks]);
+  const all = (sp) => (sp.id === "whole" ? sp.items : [...sp.looks, ...(sp.pattern && sp.pattern.state !== "missing" ? [sp.pattern] : []), ...sp.patterns, ...sp.categories.flatMap((c) => c.items), ...sp.products, ...sp.picks, ...(sp.homes || [])]);
   return <section className="mx-auto max-w-[1180px] space-y-4" data-testid="book2-choices">
     <div className="flex flex-wrap items-baseline gap-3"><h2 className="font-serif text-3xl text-ink sm:text-4xl">Your choices</h2>
       <span className="text-sm text-ink/60" data-testid="book2-choices-top">{d.n} heart{d.n === 1 ? "" : "s"}{d.vv ? ` · ${d.to_choose} to choose` : ""}</span></div>
@@ -60,6 +60,9 @@ export function YourChoices({ sid }) {
         {(it.asset_id || it.img) && <SafeImg src={it.asset_id ? media(it.asset_id, "thumb") : it.img} alt="" title={it.title} small className="h-full w-full object-cover" />}</span>)}
         {!its.length && <span className="py-1 text-xs text-ink/45">Nothing hearted yet</span>}
         {its.length > 6 && <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-ink/5 text-xs font-semibold text-ink/60">+{its.length - 6}</span>}</div>
+      {sp.homes?.length > 0 && <ul className="mt-2 space-y-1" data-testid={`book2-choices-homes-${sp.id}`}>{sp.homes.map((h, i) => <li key={h.key || i} className="flex items-center gap-2 text-xs text-ink/75" data-testid={`book2-choices-home-${sp.id}-${i}`}>
+        <span className="font-semibold text-ink/50">Home design</span><span className="min-w-0 truncate text-ink">{h.title}</span>
+        <span className="flex shrink-0 gap-1">{(h.home?.colours || []).slice(0, 6).map((c, j) => <span key={j} title={c.name} className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: c.hex }} />)}</span></li>)}</ul>}
       <PlanList sid={sid} room={plan?.rooms.find((r) => r.id === sp.id)} onChange={load} />
       {sp.missing?.length > 0 && <p className="mt-2 text-xs text-ink/60" data-testid={`book2-choices-missing-${sp.id}`}>Still to choose: {sp.missing.map((m) => m.category).join(", ")}</p>}
     </div>; })}</div>
