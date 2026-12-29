@@ -58,7 +58,7 @@ function TvFit({ f, v, t }) {
 
 export const CHAPTERS = [
   { key: "welcome", title: "Welcome" },
-  { key: "flat", title: "Your home" },  // SIM2: one plain chapter bar (keys unchanged so the TV and saved sessions follow)
+  { key: "flat", title: "Staged" },  // HOME H4 REQ-3119: was "Your home" (key unchanged)  // SIM2: one plain chapter bar (keys unchanged so the TV and saved sessions follow)
   { key: "home", title: "Home" },  // HOME H1: the model's own design site, where InDesign was
   { key: "indesign", title: "InDesign" },  // PRE1: Designs · Inspiration · Home Vibe · Room by Room · Colours as sub-tabs
   { key: "inspiration", title: "Inspiration" },  // INSP2: between Designs and Colours
@@ -82,7 +82,7 @@ const TvSpaces = ({ spaces }) => <div className="mt-8 grid grid-cols-2 gap-4 xl:
 })}</div>;
 // MEAS1 / LIVE3: a calm "Your home" column beside the walkthrough (never on it)
 const TvSpacesPanel = ({ spaces }) => <div className="pointer-events-none absolute bottom-0 right-0 top-14 w-[440px] overflow-hidden bg-ink p-7 text-white" data-testid="tv-spaces-panel">
-  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">Your home</div>
+  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">Staged</div>
   {spaces.slice(0, 10).map((x, i) => <div key={`${x.name}-${i}`} className="mt-3" data-testid={`tv-spaces-panel-${i}`}><div className="font-serif text-xl leading-tight">{x.name}</div><div className="text-sm text-white/75">{x.size || "Size to be measured"}</div></div>)}</div>;
 const TvWaiting = ({ family }) => <div className="flex min-h-[60vh] flex-col items-start justify-center gap-4" data-testid="tv-waiting">
   <Reveal text={`${family || "Welcome"} · Waiting for the presentation`} className="text-5xl xl:text-6xl" /></div>;  // IND2 REQ-2153: never a blank TV

@@ -75,7 +75,7 @@ def test_tv_follows_presenter_home_design(o):  # REQ-3094 / REQ-3070 (the browse
         assert o.put(f"/home4/{sid}/tv-state", json={"link": link, "space": "Kitchen", "title": "Coastal Haze"}).status_code == 200
         st = httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=30).json()
         hs = st["homesite"]
-        assert hs["link"] == link and hs["origin"] == FX["tsite"].split("/api/")[0] and set(hs) == {"url", "origin", "connected", "link", "at"}
+        assert hs["link"] == link and hs["origin"] == FX["tsite"].split("/api/")[0] and set(hs) == {"url", "origin", "connected", "link", "at", "zoom"}
         bad = o.put(f"/home4/{sid}/tv-state", json={"link": "https://evil.example.org/#kitchen", "space": "Kitchen", "title": "x"})
         assert bad.status_code == 400 and httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=30).json()["homesite"]["link"] == link
         assert httpx.put(f"{BASE}/home4/{sid}/tv-state", json={"link": link}, timeout=30).status_code == 401

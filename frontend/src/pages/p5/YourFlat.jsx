@@ -62,7 +62,7 @@ export function FilmsSection({ films, level, setLevel, playing, onPlay, tv }) {
   if (!films?.length) return null;  // REQ-753: no film → no section at all
   const cur = films.find((x) => x.level === level) || films[0];
   return <section className="space-y-4" data-testid="home-films">
-    <div className="flex flex-wrap items-center justify-between gap-3"><h2 className={`font-serif text-ink ${tv ? "text-4xl" : "text-3xl"}`}>Your home films</h2>
+    <div className="flex flex-wrap items-center justify-between gap-3"><h2 className={`font-serif text-ink ${tv ? "text-4xl" : "text-3xl"}`}>Staged films</h2>
       {films.length > 1 && !tv && <Segmented value={cur.level} onChange={setLevel} testid="home-films-tabs" options={films.map((x) => ({ value: x.level, label: x.label }))} />}
       {films.length > 1 && tv && <span className="text-xl text-ink/60">{cur.label}</span>}</div>
     <CinemaPlayer key={cur.film.id} film={{ ...cur.film, level_label: films.length > 1 ? null : cur.label }} playing={playing} onPlay={onPlay} tv={tv} testid="home-film" />

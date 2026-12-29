@@ -57,7 +57,7 @@ export function BookPage({ p, img, himg }) {
       <div className="flex flex-col justify-center gap-5 p-8 sm:p-14"><p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#7A7065]" data-testid="book-cover-family">{p.family}</p>
         <h1 className="font-serif text-5xl leading-[1.02] sm:text-6xl" data-testid="book-cover-title">{p.title}</h1><p className="font-serif text-2xl text-[#7A7065]">{p.title_hi}</p>
         <span className="h-px w-16 bg-[#C9BBA6]" /><p className="text-sm">{p.place}</p><p className="text-xs text-[#7A7065]">{[p.style, p.date].filter(Boolean).join(" · ")}</p></div>
-      <div className="aspect-[4/3] md:aspect-auto"><Pic src={img(p.hero)} alt="Your home" testid="book-cover-hero" /></div></div>
+      <div className="aspect-[4/3] md:aspect-auto"><Pic src={img(p.hero)} alt="Book cover" testid="book-cover-hero" /></div></div>
       : <div className="p-7 sm:p-12">
         {k === "home" && <><Head p={p} /><div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
           <div className="grid min-h-[260px] place-items-center rounded-[16px] bg-white/50">{p.plan ? <img onError={calm} src={img(p.plan)} alt="Your plan" className="max-h-[52vh] w-full object-contain" /> : <Gentle note="Your plan appears here" />}</div>

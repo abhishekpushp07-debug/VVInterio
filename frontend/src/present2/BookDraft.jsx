@@ -72,7 +72,7 @@ export function YourChoices({ sid }) {
 
 export async function getDraftPdf(sid, name) {
   const r = await api.get(`/book2/${sid}/draft.pdf`, { responseType: "blob", timeout: 60000 });
-  const fname = `${name || "Your home"} draft book.pdf`;
+  const fname = `${name || "Family"} draft book.pdf`;
   const file = new File([r.data], fname, { type: "application/pdf" });
   if (navigator.canShare?.({ files: [file] }) && window.matchMedia("(max-width: 820px)").matches) {
     try { await navigator.share({ files: [file], title: fname }); return; } catch (e) { if (e?.name === "AbortError") return; }
