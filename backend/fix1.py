@@ -60,7 +60,7 @@ async def restore_item(iid: str, user=Depends(vv1.editor)):
 @router.get("/vv/models/{mid}/deleted", summary="FIX1: patterns / products of a model deleted in the last 30 days (restorable)")
 async def deleted_items(mid: str, user=Depends(vv1.viewer)):
     since = (datetime.now(timezone.utc) - timedelta(days=DAYS)).isoformat()
-    rows = await db.vv_items.find({"owner_kind": "model", "owner_id": mid, "deleted_at": {"$gt": since}},
+    rows = await db.vv_items.find({"owner_kind": "model", "owner_id": mid, "deleted_at": {"$gt": since, "$lte": now_iso()}},
                                   {"_id": 0, "id": 1, "kind": 1, "title": 1, "name": 1, "asset_id": 1, "deleted_at": 1, "deleted_by": 1, "space_id": 1}).sort("deleted_at", -1).to_list(200)
     return {"items": [{**r, "img": f"/api/media/{r['asset_id']}/thumb" if r.get("asset_id") else None} for r in rows]}
 

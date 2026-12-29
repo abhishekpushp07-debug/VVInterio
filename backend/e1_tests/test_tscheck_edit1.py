@@ -34,8 +34,11 @@ def o():
     return client_for("owner@vvinterio.test")
 
 
-def hearted_board():
-    r = db.card1_selections.find_one({"key": {"$regex": "^hboard:"}, "family_id": A["family"]}) or db.card1_selections.find_one({"key": {"$regex": "^hboard:"}})
+def hearted_board():  # a hearted board of OUR model: a foreign one (e.g. IND4's) isn't in MID's Recently deleted, so the restore never ran (H6 root cause)
+    mine = {b["id"] for b in db.vv_items.find({"kind": "board", "owner_id": MID, "deleted_at": None}, {"_id": 0, "id": 1})}
+    rows = list(db.card1_selections.find({"key": {"$regex": "^hboard:"}}, {"_id": 0, "key": 1, "family_id": 1}))
+    rows.sort(key=lambda r: r["family_id"] != A["family"])
+    r = next(r for r in rows if r["key"].split(":", 1)[1] in mine)
     return r["key"].split(":", 1)[1], r["family_id"]
 
 
