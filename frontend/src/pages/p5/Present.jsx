@@ -65,6 +65,8 @@ export default function Present({ vv } = {}) {
   const lastFocus = useRef({});
   const [jw, setJw] = useState(false);  // HJ3: the Home Jewels chapter (approved jewels + Owner setting)
   useEffect(() => { jewelsOn().then(setJw); }, []);
+  const [mid, setMid] = useState(() => window.matchMedia("(min-width: 1024px) and (max-width: 1279.98px)").matches);  // HOME REQ-3075
+  useEffect(() => { const mq = window.matchMedia("(min-width: 1024px) and (max-width: 1279.98px)"); const f = () => setMid(mq.matches); mq.addEventListener("change", f); return () => mq.removeEventListener("change", f); }, []);
   const [hm, setHm] = useState(undefined);  // HOME H1: the flat model's Home site + the "InDesign in meeting" switch
   useEffect(() => { api.get(`/home1/meetings/${sid}`).then((r) => setHm(r.data)).catch(() => setHm({ home: null, indesign: false })); }, [sid, s?.unit_id]);
   useEffect(() => {  // HJ3: "<Room> is complete" toast after any family heart action
@@ -76,7 +78,7 @@ export default function Present({ vv } = {}) {
     window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, []);
-  const loadFam = useCallback((id) => api.get(`/families/${id}`, { params: { meeting: true } }).then((r) => { if (r.data.project_scope && !vv) { nav(`/vv/meet/${sid}`, { replace: true }); return; } setF(r.data); openFamily.set({ id: r.data.id, name: r.data.name, unit_id: r.data.flats[0]?.unit_id }); }), [vv, sid, nav]);
+  const loadFam = useCallback((id) => api.get(`/families/${id}`, { params: { meeting: true } }).then((r) => { if (r.data.project_scope && !vv) { nav(`/vv/meet/${sid}${window.location.search}`, { replace: true }); return; } setF(r.data); openFamily.set({ id: r.data.id, name: r.data.name, unit_id: r.data.flats[0]?.unit_id }); }), [vv, sid, nav]);
   useEffect(() => {
     api.get(`/present/${sid}`).then((r) => { if (r.data.ended_at) { toast.message("This meeting has ended", { id: "meeting-ended" }); nav(vv ? vv.profile : `/families/${r.data.family_id}`, { replace: true }); return; } setS(r.data); famId.current = r.data.family_id; loadFam(r.data.family_id); }).catch((e) => toast.error(errMsg(e)));
     api.get("/films").then((r) => setFilm(r.data.films.find((x) => x.welcome) || null));
@@ -91,10 +93,10 @@ export default function Present({ vv } = {}) {
   useEffect(() => { setPicksIn(false); loadPicks(sid).finally(() => setPicksIn(true)); }, [sid]);  // INSP5: picks ready before the chapter paints (no layout shift)
   useEffect(() => {  // HRT1 REQ-2180: /present/<sid>?chapter=customise (and any chapter key) still opens that chapter
     const q = new URLSearchParams(window.location.search).get("chapter");
-    if (s && q && q !== s.chapter && CHAPTERS.some((c) => c.key === q)) api.patch(`/present/${sid}`, { chapter: q }).then((r) => setS(r.data)).catch(() => {});
+    if (s && q && q !== s.chapter && CHAPTERS.some((c) => c.key === q)) patch({ chapter: q });  // REQ-3076: at once, and a slower refresh can't put the old chapter back
   }, [s?.id]);  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setMirror((v) => api.patch(`/present/${sid}`, { viewer: v || {} }).catch(() => {})); return () => setMirror(null); }, [sid, setMirror]);
-  useEffect(() => { const f = () => api.get(`/present/${sid}`).then((r) => setS(r.data)).catch(() => {}); window.addEventListener("vv-present-refresh", f); return () => window.removeEventListener("vv-present-refresh", f); }, [sid]);
+  useEffect(() => { const f = () => api.get(`/present/${sid}`).then((r) => setS((x) => (live.current && x ? { ...r.data, chapter: x.chapter } : r.data))).catch(() => {}); window.addEventListener("vv-present-refresh", f); return () => window.removeEventListener("vv-present-refresh", f); }, [sid]);
   const focus = (fc) => { lastFocus.current = fc || {}; return api.patch(`/present/${sid}`, { focus: fc }).catch(() => {}); };
   const heartRoom = (id) => focus({ heart_room: id });  // HRT1: the TV follows the room in view
   const bookFocus = (n) => { const { book_draft: _d, ...rest } = lastFocus.current || {}; lastFocus.current = rest; return api.patch(`/present/${sid}`, { focus: { ...rest, book_page: n || null } }).catch(() => {}); };  // BOOK2: a version page is never the draft  // BOOK1: the TV mirrors the open spread
@@ -112,6 +114,7 @@ export default function Present({ vv } = {}) {
   const chapters = CHAPTERS.filter((c) => (c.key !== "jewels" || jw || s.chapter === "jewels") && (c.key !== "indesign" || hm.indesign || s.chapter === "indesign")
     && (c.key !== "home" || (hm.home && flat) || s.chapter === "home"));
   const idx = chapters.findIndex((c) => c.key === s.chapter);
+  const fold = s.chapter === "home" && mid;  // HOME REQ-3075: one header row on Home at 1024 (frame ≥ 600 px); 1280 and phones unchanged
   const room = async (r, scope) => { try { const before = r.scope; setF((await api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope })).data);
     toast.success(`${r.name}: ${scope === "deferred" ? "later" : "in scope"}`, { action: { label: "Undo", onClick: () => api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope: before }).then((x) => setF(x.data)) } }); } catch (e) { toast.error(errMsg(e)); } };
   const showTv = async () => { try { const before = (await api.get(`/present/${sid}`)).data.tv_paired_at; setTv({ ...(await api.post(`/present/${sid}/tv`)).data, before }); } catch (e) { toast.error(errMsg(e)); } };
@@ -123,12 +126,12 @@ export default function Present({ vv } = {}) {
   const wrapWelcome = (node) => (s?.chapter === "welcome" && !s.phone_only ? <Welcome sid={sid} s={s} patch={patch} onNext={() => patch({ chapter: "flat" })} fallback={node} /> : node);  // PRE1
   return (
     <NotesScope sid={sid} step={step} room={noteRoom}>
-    <div className={`${s.chapter === "home" ? "" : "min-h-screen "}px-5 py-5 lg:px-10`} data-testid="present-mode">
+    <div className={`${s.chapter === "home" ? "" : "min-h-screen "}px-5 ${fold ? "py-2" : "py-5"} lg:px-10`} data-testid="present-mode" data-fold={fold ? "true" : "false"}>
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-2 rounded-[28px] px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
         <BrandMark className="h-9 w-9" testid="present-brand-mark" />
-        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={chapters} className="min-w-0 basis-full xl:basis-auto xl:flex-1" />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
-        <span className="ml-auto flex items-center gap-2">{step && <NotesButton sid={sid} step={step} room={noteRoom} roomWise={ROOM_WISE.has(step)} />}<QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className="max-sm:sr-only">Inspiration</span></QuietButton>
+        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={chapters} compact={fold} className={fold ? "max-w-[560px]" : "min-w-0 basis-full xl:basis-auto xl:flex-1"} />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
+        <span className="ml-auto flex items-center gap-2">{step && <NotesButton sid={sid} step={step} room={noteRoom} roomWise={ROOM_WISE.has(step)} />}<QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className={fold ? "sr-only" : "max-sm:sr-only"}>Inspiration</span></QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} className="whitespace-nowrap max-sm:min-h-[40px] max-sm:px-4" data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
       </header>
@@ -146,7 +149,7 @@ export default function Present({ vv } = {}) {
         <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>
         <div id="link-flat-gate"><LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></div>
         {s.chapter !== "moodboards" && <NoFlatConfirm sid={sid} chapter={s.chapter} />}</main>}
-      {s.chapter === "home" && (hm.home && flat ? <HomeStage key={hm.home.url} home={hm.home} /> : <NoHome />)}
+      {s.chapter === "home" && (hm.home && flat ? <HomeStage key={hm.home.url} home={hm.home} fold={fold} /> : <NoHome />)}
       {s.chapter === "jewels" && <JewelStore sid={sid} patch={patch} initRoom={s.focus?.jewel_room} onFocus={focus} />}
       {untyped && s.chapter === "customise" && <HeartHub sid={sid} patch={patch} onRoom={heartRoom} />}
       {typed && s.chapter === "customise" && <HeartTabs tab={s.sub === "items" ? "items" : "hub"} onTab={(k) => patch({ sub: k })} />}
