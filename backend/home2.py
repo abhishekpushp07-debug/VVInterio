@@ -14,6 +14,8 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile
 from fastapi.concurrency import run_in_threadpool
+
+import home6
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 
@@ -27,6 +29,7 @@ log = logging.getLogger("vv.home2")
 router = APIRouter(prefix="/api/home2", tags=["HOME2 Home design hearts"])
 front = roles_only(["Owner", "Designer", "Consultant", "Front desk"], "Only studio staff can save designs")
 MB = 1024 * 1024
+RATE_MSG = "Too many saves in a minute — wait a moment and try again"
 CAPTURE_MAX, SHOT_MAX, SWATCH_MAX = 8 * MB, 25 * MB, 2 * MB
 OK_FORMATS = {"JPEG", "PNG", "WEBP"}
 HEX = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
@@ -183,11 +186,24 @@ async def designs(sid: str, user=Depends(front)):
     return {"designs": await listing(fid, uid), "spaces": [{"id": x["id"], "name": x["name"]} for x in await card1.flat_spaces(fid, uid, None)]}
 
 
+def hex_of(v):
+    """H6 REQ-3147: '#2d7f7a', '2D7F7A' and ' #2D7F7A ' all read as #2D7F7A; anything else is not a colour."""
+    if not isinstance(v, str):
+        return None
+    v = v.strip()
+    v = v if v.startswith("#") else "#" + v
+    return v.upper() if HEX.match(v) else None
+
+
 def colours_of(raw):
     out_ = []
     for c in raw if isinstance(raw, list) else []:
-        if isinstance(c, dict) and isinstance(c.get("hex"), str) and HEX.match(c["hex"].strip()):
-            out_.append({"part": _s(c.get("part"), 80), "name": _s(c.get("name"), 80), "hex": c["hex"].strip().upper()})
+        if isinstance(c, (list, tuple)) and len(c) in (2, 3):  # H6 REQ-3147: [name, hex] / [part, name, hex] pairs
+            c = dict(zip(("name", "hex") if len(c) == 2 else ("part", "name", "hex"), c))
+        elif isinstance(c, str):
+            c = {"hex": c}
+        if isinstance(c, dict) and (h := hex_of(c.get("hex"))):
+            out_.append({"part": _s(c.get("part"), 80), "name": _s(c.get("name"), 80), "hex": h})
     return out_[:40]
 
 
@@ -197,8 +213,8 @@ async def finishes_of(raw):
         if not isinstance(f, dict) or not (_s(f.get("where"), 80) or _s(f.get("finish"), 160)):
             continue
         x = {"where": _s(f.get("where"), 80), "finish": _s(f.get("finish"), 160)}
-        if isinstance(f.get("hex"), str) and HEX.match(f["hex"].strip()):
-            x["hex"] = f["hex"].strip().upper()
+        if hex_of(f.get("hex")):
+            x["hex"] = hex_of(f.get("hex"))
         if isinstance(f.get("swatch"), str) and f["swatch"].startswith("data:"):
             try:
                 b = await run_in_threadpool(reencode, data_url_bytes(f["swatch"], SWATCH_MAX, "A finish swatch"), SWATCH_MAX, "A finish swatch", 480)
@@ -212,6 +228,8 @@ async def finishes_of(raw):
 @router.post("/{sid}/designs", summary="HOME2: save the design on screen (VV Connect `design` reply: meta JSON + the picture file) as one Home design heart")
 async def capture(sid: str, meta: str = Form(..., max_length=400_000), picture: UploadFile = File(...), room_id: Optional[str] = Form(None, max_length=60), user=Depends(front)):
     s, fid, uid, m, h = await meeting(sid)
+    if not home6.rate_ok(sid):  # H6 REQ-3151
+        refuse(429, RATE_MSG, "rate limit")
     try:
         d = json.loads(meta)
         assert isinstance(d, dict)
@@ -224,7 +242,7 @@ async def capture(sid: str, meta: str = Form(..., max_length=400_000), picture: 
     again = await recent_same(fid, uid, link, req_id)
     if again:  # REQ-3078: double tap → one design
         return {"design": out(again, await db.card1_selections.find_one({"key": f"hdesign:{again['id']}", "family_id": fid}, {"_id": 0, "id": 1})), "again": True}
-    sp = d.get("space") if isinstance(d.get("space"), dict) else {}
+    sp = d.get("space") if isinstance(d.get("space"), dict) else {"id": d["space"], "name": d["space"]} if isinstance(d.get("space"), str) else {}  # H6 REQ-3147: a plain space name
     site_space = {"id": _s(sp.get("id"), 80), "name": _s(sp.get("name"), 120)}
     rid, rname = await room_for(m, h, fid, uid, site_space, room_id)
     raw = await picture.read(CAPTURE_MAX + 1)
@@ -242,6 +260,8 @@ async def capture(sid: str, meta: str = Form(..., max_length=400_000), picture: 
 async def screenshot(sid: str, file: UploadFile = File(...), room_id: str = Form(..., max_length=60), name: str = Form("", max_length=120),
                      link: str = Form("", max_length=4000), user=Depends(front)):
     s, fid, uid, m, h = await meeting(sid)
+    if not home6.rate_ok(sid):  # H6 REQ-3151
+        refuse(429, RATE_MSG, "rate limit")
     if (file.filename or "").lower().endswith((".heic", ".heif")) or (file.content_type or "").lower() in ("image/heic", "image/heif"):
         refuse(415, "HEIC photos can't be read here — please send a JPG, PNG or WebP", "heic by name/type")
     rid, rname = await room_for(m, h, fid, uid, {}, room_id)
@@ -262,6 +282,7 @@ async def remove(sid: str, did: str, user=Depends(front)):
     if not r:
         raise AppError(404, "That design isn't hearted any more")
     await db.card1_selections.delete_one({"id": r["id"]})
+    await db.home_designs.update_one({"id": did}, {"$set": {"removed_at": now_iso()}})  # H6 REQ-3153: kept 30 days for Undo / History, then tidy_orphans may drop it
     undo = await hrt1.undo_rows(fid, uid, [r], [r["id"]])
     await card1.ping(sid, r["key"])
     await card1.audit(user, fid, "remove", r["key"], r.get("title"), [r.get("room") or "Whole home"])

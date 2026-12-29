@@ -380,7 +380,7 @@ def zoom(p):  # REQ-3112–3118 · JRN-2322–2327
         pg.wait_for_selector('[data-testid="viewer"]', state="detached", timeout=5000)
         after = fr.locator("body").evaluate("() => location.hash")
         assert after == custom and designs_n(c, sid) == n0 and pg.inner_text('[data-testid="home-title"]').endswith("My colours"), (after, custom)
-        assert (label == "icon only" if w == 390 else label == "Zoom"), label
+        assert (label == "Zoom" if w >= 1280 else label == "icon only"), label  # labels at ≥1280 (#3 fix 1)
         row.update({"design kept": after, "designs added": designs_n(c, sid) - n0, "errors": errs})
         out.append(row)
         if tc:

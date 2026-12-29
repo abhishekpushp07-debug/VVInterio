@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from typing import List, Literal, Optional
@@ -171,8 +171,10 @@ async def _log(kind, x, what, user, prev, code):
 
 
 @router.put("/vv/{kind}/{oid}/home-link", summary="HOME1 (Owner / Designer): save or edit a model's or a tower's Home link (https only); Undo from History")
-async def save_link(kind: Kind, oid: str, b: LinkIn, user=Depends(editor)):
+async def save_link(kind: Kind, oid: str, b: LinkIn, request: Request, user=Depends(editor)):
     url, origin = clean_link(b.url)
+    import home6
+    await home6.guard_link(url, request)  # H6 REQ-3148
     x = await _get(kind, oid)
     prev = x.get("home_link")
     keep = prev and prev.get("origin") == origin
@@ -299,16 +301,22 @@ TSITE = open(__file__.replace("home1.py", "home1_tsite.html")).read()
 
 
 @router.get("/home1/tsite", response_class=HTMLResponse, include_in_schema=False)
-async def tsite():
+async def tsite(request: Request):
+    import home6
+    home6.test_pages_on(request)  # H6 REQ-3149: preview only
     return HTMLResponse(TSITE, headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex"})
 
 
 @router.get("/home1/tsite/hang", response_class=HTMLResponse, include_in_schema=False)
-async def tsite_hang():
+async def tsite_hang(request: Request):
+    import home6
+    home6.test_pages_on(request)
     await asyncio.sleep(40)  # TEST-ONLY: a Home link that never opens in time (15 s timeout check)
     return HTMLResponse("<!doctype html><title>late</title>")
 
 
 @router.get("/home1/tsite/deny", response_class=HTMLResponse, include_in_schema=False)
-async def tsite_deny():  # TEST-ONLY (HOME H4 REQ-3102): a Home link that refuses to be framed
+async def tsite_deny(request: Request):
+    import home6
+    home6.test_pages_on(request)  # TEST-ONLY (HOME H4 REQ-3102): a Home link that refuses to be framed
     return HTMLResponse("<!doctype html><title>no frames</title><p>TEST-ONLY: this page refuses frames.</p>", headers={"X-Frame-Options": "DENY", "Cache-Control": "no-store"})

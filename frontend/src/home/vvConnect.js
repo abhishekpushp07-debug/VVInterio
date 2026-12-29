@@ -21,10 +21,13 @@ Publish the update on the same link.`;
 export const HOME_BLOCKED = "This site can't open inside the meeting — ask ChatGPT to allow it";  // HOME H4 REQ-3102 (staff only)
 
 // scripts + the site's own origin (its saved looks); no top-page navigation
-export const HOME_SANDBOX = "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-downloads";
-export const HOME_ALLOW = "fullscreen; clipboard-write; autoplay";
+// H6 REQ-3150: the narrowest set a VV Connect site needs — its scripts, its own origin (storage / fonts), forms, and links it opens in a new tab.
+// No top navigation, no escaping the sandbox from popups, no downloads, no pointer lock, no modals.
+export const HOME_SANDBOX = "allow-scripts allow-same-origin allow-forms allow-popups";
+export const HOME_ALLOW = "fullscreen; clipboard-write";
 
 const str = (x, n = 300) => typeof x === "string" && x.length <= n;
+const asSpace = (s) => (typeof s === "string" && s.trim() && s.length <= 80 ? { id: s.trim(), name: s.trim() } : s);  // H6 REQ-3147: a plain space name
 const spaceOk = (s) => s && str(s.id, 80) && str(s.name, 120);
 
 // Only messages from the saved link's origin AND from our own frame, with the v1 shape, are read
@@ -32,10 +35,12 @@ export function readMsg(e, origin, frame) {
   if (!origin || e.origin !== origin || (frame && e.source !== frame.contentWindow)) return null;
   const d = e.data;
   if (!d || typeof d !== "object" || d.vv !== "home" || d.v !== 1) return null;
-  if (d.type === "ready") return Array.isArray(d.spaces) && d.spaces.length <= 60 && d.spaces.every(spaceOk) ? { type: "ready", spaces: d.spaces.map((s) => ({ id: s.id, name: s.name })),
-    features: Array.isArray(d.features) ? d.features.filter((f) => ["open-space", "theme", "no-chrome"].includes(f)) : [] } : null;  // Owner feedback #3
+  if (d.type === "ready") { const sps = Array.isArray(d.spaces) ? d.spaces.map(asSpace) : null;
+    return sps && sps.length <= 60 && sps.every(spaceOk) ? { type: "ready", spaces: sps.map((s) => ({ id: s.id, name: s.name })),
+    features: Array.isArray(d.features) ? d.features.filter((f) => ["open-space", "theme", "no-chrome"].includes(f)) : [] } : null; }  // Owner feedback #3
   if (d.type === "design") return typeof d.reqId === "string" ? { ...d, type: "design" } : null;  // H2: the server checks every field (tolerant)
-  if (d.type === "state") return spaceOk(d.space) && str(d.title, 200) && str(d.link, 4000) ? { type: "state", space: { id: d.space.id, name: d.space.name }, title: d.title, link: d.link } : null;
+  if (d.type === "state") { const sp = asSpace(d.space); const t = d.title == null ? "" : d.title;  // H6 REQ-3147: no title → ""
+    return spaceOk(sp) && str(t, 200) && str(d.link, 4000) ? { type: "state", space: { id: sp.id, name: sp.name }, title: t, link: d.link } : null; }
   return null;
 }
 

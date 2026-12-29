@@ -63,10 +63,23 @@ async def tv_home(s):
 
 async def framable(url):
     """REQ-3102: False when the site refuses frames (X-Frame-Options, or CSP frame-ancestors 'none' / 'self'); None when it couldn't be read."""
+    import home6
+    from urllib.parse import urljoin, urlsplit
+    from fastapi.concurrency import run_in_threadpool
     try:
-        async with httpx.AsyncClient(timeout=8, follow_redirects=True) as c:
-            async with c.stream("GET", url) as r:
-                xfo, csp = r.headers.get("x-frame-options", "").strip().lower(), r.headers.get("content-security-policy", "").lower()
+        async with httpx.AsyncClient(timeout=8, follow_redirects=False) as c:
+            for _ in range(4):  # H6 REQ-3148: every hop is checked — the server never fetches a private / local address
+                u = urlsplit(url)
+                if u.scheme != "https" or not u.hostname or await run_in_threadpool(home6.private_host, u.hostname):
+                    return None
+                async with c.stream("GET", url) as r:
+                    if r.is_redirect and r.headers.get("location"):
+                        url = urljoin(url, r.headers["location"])
+                        continue
+                    xfo, csp = r.headers.get("x-frame-options", "").strip().lower(), r.headers.get("content-security-policy", "").lower()
+                    break
+            else:
+                return None
     except Exception:  # noqa: BLE001 — unreachable now: don't guess
         return None
     fa = next((d.split(None, 1)[1:] for d in (x.strip() for x in csp.split(";")) if d.startswith("frame-ancestors")), None)
