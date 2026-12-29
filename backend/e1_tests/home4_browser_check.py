@@ -1,0 +1,100 @@
+"""HOME H4 browser check (TEST-ONLY fixture uitest HOME1). Exits 1 on any failure.
+REQ-3108/3109 whole page: the site runs edge to edge below one slim bar at 390 / 768 / 1024 / 1280 / 1920, the meeting chrome is folded, nothing scrolls
+but the site, and OLIVE shows its own horizontal room tabs wherever the frame is ≥771 px wide. Leaving Home brings the chrome back.
+Run: python e1_tests/home4_browser_check.py [fullpage ...]"""
+import glob
+import json
+import sys
+
+from playwright.sync_api import sync_playwright
+
+FX = json.load(open("/app/memory/product/home1/fixture.json"))
+BASE = open("/app/frontend/.env").read().split("REACT_APP_BACKEND_URL=")[1].split()[0]
+SHELL = sorted(glob.glob("/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux-*/chrome-headless-shell"))[-1]
+A, B = FX["a"], FX["b"]
+OUT = "/app/memory/product/home4"
+SIZES = [(390, 844), (768, 1024), (1024, 768), (1280, 800), (1920, 1080)]
+out = []
+
+
+def ctx_for(p, w, h):
+    b = p.chromium.launch(executable_path=SHELL)
+    c = b.new_context(viewport={"width": w, "height": h}, has_touch=w < 500)
+    c.request.post(f"{BASE}/api/auth/login", data={"email": "owner@vvinterio.test", "password": "VVstudio#2026"})
+    pg = c.new_page()
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
+    return b, c, pg, errs
+
+
+GEOM = """() => { const r = (s) => { const e = document.querySelector(s); if (!e || !e.offsetParent && getComputedStyle(e).position !== 'fixed') return null; const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; };
+  return {frame: r('[data-testid=home-frame]'), bar: r('[data-testid=home-bar]'), heart: r('[data-testid=home-heart]'), red: r('[data-testid=vv-meet-bar]'), header: r('[data-testid=present-header]'),
+    page: [document.documentElement.scrollWidth, document.documentElement.scrollHeight], vp: [innerWidth, innerHeight]} }"""
+
+
+def whole_page(g, label):
+    f, bar, (vw, vh) = g["frame"], g["bar"], g["vp"]
+    assert g["red"] is None and g["header"] is None, (label, "meeting chrome still shows", g)
+    assert bar and bar[1] == 0 and 44 <= bar[3] <= 52, (label, "slim bar", bar)
+    assert f[0] == 0 and abs(f[2] - vw) < 1 and abs(f[1] - bar[3]) < 1 and abs(f[1] + f[3] - vh) < 1, (label, "edge to edge", f, g["vp"])
+    assert g["page"][0] <= vw and g["page"][1] <= vh, (label, "the page itself scrolls", g["page"])
+    h = g["heart"]
+    assert h and h[1] + h[3] <= f[1] + 0.5, (label, "♥ over the site", h, f)
+
+
+def olive_tabs(pg):
+    fr = pg.frame_locator('[data-testid="home-frame"]')
+    fr.locator("body").wait_for(timeout=20000)
+    return fr.locator("body").evaluate("""() => { const v = (s) => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0; };
+      return {tabs: v('#rooms'), dropdown: v('#roomSelect'), width: innerWidth} }""")
+
+
+def fullpage(p):
+    for label, x in (("olive", B), ("tsite", A)):
+        for w, h in SIZES:
+            b, c, pg, errs = ctx_for(p, w, h)
+            pg.goto(f"{BASE}/vv/meet/{x['session']}?chapter=home")
+            try:
+                pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=30000)
+            except Exception:
+                pg.screenshot(path=f"/tmp/h4_fail_{label}_{w}.png")
+                raise AssertionError(f"{label} {w}: the site never sent ready/state ({pg.inner_text('[data-testid=home-title]')})")
+            pg.wait_for_timeout(1500)
+            g = pg.evaluate(GEOM)
+            whole_page(g, f"{label} {w}")
+            row = {"site": label, "size": f"{w}x{h}", "bar": g["bar"][3], "frame": g["frame"], "errors": errs}
+            if label == "olive":
+                t = olive_tabs(pg)
+                row["olive"] = t
+                if g["frame"][2] >= 771:  # REQ-3109: OLIVE's own horizontal tabs, never its dropdown
+                    assert t["tabs"] and not t["dropdown"], (w, t)
+                if w in (390, 1024, 1280):
+                    pg.screenshot(path=f"{OUT}/fullpage_olive_{w}.png")
+            if w == 1280:  # leaving Home brings the meeting chrome back
+                pg.click('[data-testid="home-chapters-btn"]')
+                pg.click('[data-testid="home-chapters-review"]')
+                pg.wait_for_selector('[data-testid="present-header"]', timeout=10000)
+                g2 = pg.evaluate(GEOM)
+                assert g2["red"] and g2["header"], g2
+                row["after leaving"] = "red bar + chapter header back"
+            out.append(row)
+            assert not errs, errs
+            b.close()
+
+
+if __name__ == "__main__":
+    try:
+        with sync_playwright() as p:
+            only = [a for a in sys.argv[1:] if not a.startswith("--")]
+            pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
+            SIZES[:] = pick or SIZES
+            for f in (fullpage,):
+                if not only or f.__name__ in only:
+                    f(p)
+        print(json.dumps(out, indent=1))
+        print("PASS")
+    except Exception as e:  # noqa: BLE001
+        print(json.dumps(out, indent=1))
+        import traceback
+        print("FAIL", type(e).__name__, str(e)[:700], traceback.format_exc()[-600:])
+        sys.exit(1)

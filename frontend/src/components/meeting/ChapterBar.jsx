@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { BookOpen, Gem, Home, House, Images, LayoutGrid, Heart, Palette, Sparkles } from "lucide-react";
 import { Segmented } from "../glass";
 
-const ICONS = { welcome: Sparkles, flat: Home, home: House, indesign: LayoutGrid, inspiration: Images, jewels: Gem, moodboards: Palette, customise: Heart, review: BookOpen };
+export const ICONS = { welcome: Sparkles, flat: Home, home: House, indesign: LayoutGrid, inspiration: Images, jewels: Gem, moodboards: Palette, customise: Heart, review: BookOpen };
 const SHORT = { "Choose items": "Heart", "Home Jewels": "Jewels" };  // HJ3: "Jewels" on phones  // HRT1: older saved titles read Heart too
 
 const usePhone = () => {

@@ -36,7 +36,7 @@ def bar(pg):
 
 def fit_ok(pg, label):
     f = pg.evaluate(FIT)
-    ok = f["sh"] <= f["ih"] + 1 and f["sw"] <= f["iw"] + 1 and f["left"] >= 0 and f["right"] <= f["iw"] + 1 and f["bottom"] <= f["ih"] + 1 and f["w"] >= f["iw"] * 0.8 and f["h"] >= 300
+    ok = f["sh"] <= f["ih"] + 1 and f["sw"] <= f["iw"] + 1 and f["left"] == 0 and abs(f["right"] - f["iw"]) <= 1 and abs(f["bottom"] - f["ih"]) <= 1 and f["top"] <= 52  # H4 REQ-3108: the whole page below one slim bar
     out.append({label: f, "ok": ok})
     assert ok, (label, f)
 
@@ -76,7 +76,8 @@ def model_a(p, w, h):
         pg.click('[data-testid="home-fullscreen-close"]')
         pg.wait_for_selector('[data-testid="home-stage"][data-full="false"]', timeout=5000)
         out.append({"native_fullscreen": native})
-        pg.locator('[data-testid="present-header"]').get_by_text("Heart", exact=True).click()  # JRN-2282: leave and come back
+        pg.click('[data-testid="home-chapters-btn"]')  # JRN-2282: leave and come back (H4: the chapter switch sits in Home's slim bar)
+        pg.click('[data-testid="home-chapters-customise"]')
         pg.wait_for_selector('[data-testid="chapter-home"]', state="detached")
         pg.locator('[data-testid="present-header"]').get_by_text("Home", exact=True).click()
         pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=20000)
@@ -116,6 +117,7 @@ def no_home(p):
         pg.goto(f"{BASE}{path}")
         txt = bar(pg)
         assert "\nHome\n" not in f"\n{txt}\n" and "InDesign" not in txt, (k, txt)
+    c.request.patch(f"{BASE}/api/present/{FX['a']['session']}", data={"chapter": "welcome"})  # H4: a meeting on Home has no chapter header (whole page)
     c.request.patch(f"{BASE}/api/home1/settings", data={"indesign_in_meeting": True})
     pg.goto(f"{BASE}{FX['a']['meet']}")
     on = bar(pg)
@@ -130,8 +132,8 @@ def no_home(p):
 def timeout(p):
     b, c, pg, errs = ctx_for(p, 1280, 800)
     mid = FX["b"]["model"]
+    put = c.request.put(f"{BASE}/api/vv/models/{mid}/home-link", data={"url": f"{BASE}/api/home1/tsite/hang"})
     try:
-        c.request.put(f"{BASE}/api/vv/models/{mid}/home-link", data={"url": f"{BASE}/api/home1/tsite/hang"})
         pg.goto(f"{BASE}{FX['b']['meet']}?chapter=home")
         pg.wait_for_selector('[data-testid="home-loading"]', timeout=30000)
         t = time.time()
@@ -140,23 +142,26 @@ def timeout(p):
         assert "Home is taking long to open" in pg.inner_text('[data-testid="home-slow"]') and 13 <= took <= 18, took
         pg.click('[data-testid="home-retry"]')
         pg.wait_for_selector('[data-testid="home-loading"]', timeout=3000)
-        pg.locator('[data-testid="present-header"]').get_by_text("Summary", exact=True).click()
+        pg.click('[data-testid="home-chapters-btn"]')
+        pg.click('[data-testid="home-chapters-review"]')
         pg.wait_for_selector('[data-testid="chapter-home"]', state="detached", timeout=8000)
         out.append({"timeout_s": round(took, 1)})
     finally:
-        c.request.put(f"{BASE}/api/vv/models/{mid}/home-link", data={"url": FX["olive"]})
-        c.request.put(f"{BASE}/api/vv/models/{mid}/home-link/check", data={"url": FX["olive"], "connected": False, "spaces": []})
+        c.request.post(f"{BASE}/api/vv/changes/{put.json()['undo_id']}/undo")  # OLIVE back exactly as it was (link, Connected check, space matches)
     b.close()
 
 
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
-            for w, h in ((1280, 800), (1024, 768), (390, 844)):
-                model_a(p, w, h)
-                model_b(p, w, h)
-            no_home(p)
-            timeout(p)
+            only = sys.argv[1:]
+            if not only:
+                for w, h in ((1280, 800), (1024, 768), (390, 844)):
+                    model_a(p, w, h)
+                    model_b(p, w, h)
+            for f in (no_home, timeout):
+                if not only or f.__name__ in only:
+                    f(p)
         print(json.dumps(out, indent=1))
         print("PASS")
     except AssertionError as e:

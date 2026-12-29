@@ -5,6 +5,7 @@ export const VV_CONNECT_INSTRUCTION = `Please add "VV Connect" to this website s
 3. Every time the room, the look or any colour changes, send {vv:'home', v:1, type:'state', space:{id, name}, title: the look name (or 'My colours' when customised), link: the full page address including the # part}.
 4. Listen for window 'message' events with data.vv==='home' and data.type==='capture'. Reply to event.source with {vv:'home', v:1, type:'design', reqId: data.reqId, space:{id, name}, title, story, link, colours: [{part, name, hex}] for every colour on screen, finishes: [{where, finish, hex if it is a plain colour, swatch: a small JPEG data URL (max 240 px wide) if it is a texture}] for the full "Colours & finishes" list of what is on screen, picture: the room picture exactly as shown, as a JPEG data URL, max 1600 px wide, quality 0.9}.
 5. Listen for {vv:'home', type:'open', link} and show that design, the same as opening that link.
+6. When the page is shown inside another page, always show the rooms as horizontal tabs in one row at every screen width (on small screens the row scrolls sideways), and never show the "Room" dropdown.
 Send nothing else. Do not change any picture, colour or layout.`;
 
 // scripts + the site's own origin (its saved looks); no top-page navigation

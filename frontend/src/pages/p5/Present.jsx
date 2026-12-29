@@ -33,6 +33,7 @@ import { loadPicks, PicksStrip } from "../../present2/PicksStrip";
 import { JewelStore, jewelsOn } from "../../present2/JewelStore";
 import { leaveMeeting, useLeaveGuard } from "../../present2/backstack";
 import { HomeStage, NoHome } from "../../present2/home/HomeStage";
+import { HomeChapters } from "../../present2/home/HomeChapters";
 
 function Untyped({ sid, k }) {
   return <main className="mt-8" data-testid={`chapter-${k}-vv`}><PicksStrip sid={sid} testid={`p3-picks-${k}`} />
@@ -65,8 +66,6 @@ export default function Present({ vv } = {}) {
   const lastFocus = useRef({});
   const [jw, setJw] = useState(false);  // HJ3: the Home Jewels chapter (approved jewels + Owner setting)
   useEffect(() => { jewelsOn().then(setJw); }, []);
-  const [mid, setMid] = useState(() => window.matchMedia("(min-width: 1024px) and (max-width: 1279.98px)").matches);  // HOME REQ-3075
-  useEffect(() => { const mq = window.matchMedia("(min-width: 1024px) and (max-width: 1279.98px)"); const f = () => setMid(mq.matches); mq.addEventListener("change", f); return () => mq.removeEventListener("change", f); }, []);
   const [hm, setHm] = useState(undefined);  // HOME H1: the flat model's Home site + the "InDesign in meeting" switch
   useEffect(() => { api.get(`/home1/meetings/${sid}`).then((r) => setHm(r.data)).catch(() => setHm({ home: null, indesign: false })); }, [sid, s?.unit_id]);
   useEffect(() => {  // HJ3: "<Room> is complete" toast after any family heart action
@@ -114,7 +113,8 @@ export default function Present({ vv } = {}) {
   const chapters = CHAPTERS.filter((c) => (c.key !== "jewels" || jw || s.chapter === "jewels") && (c.key !== "indesign" || hm.indesign || s.chapter === "indesign")
     && (c.key !== "home" || (hm.home && flat) || s.chapter === "home"));
   const idx = chapters.findIndex((c) => c.key === s.chapter);
-  const fold = s.chapter === "home" && mid;  // HOME REQ-3075: one header row on Home at 1024 (frame ≥ 600 px); 1280 and phones unchanged
+  const homePage = s.chapter === "home" && !!hm.home && !!flat;  // HOME REQ-3108: Home is the whole page; the meeting chrome folds away
+  const goChapter = (c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); };
   const room = async (r, scope) => { try { const before = r.scope; setF((await api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope })).data);
     toast.success(`${r.name}: ${scope === "deferred" ? "later" : "in scope"}`, { action: { label: "Undo", onClick: () => api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope: before }).then((x) => setF(x.data)) } }); } catch (e) { toast.error(errMsg(e)); } };
   const showTv = async () => { try { const before = (await api.get(`/present/${sid}`)).data.tv_paired_at; setTv({ ...(await api.post(`/present/${sid}/tv`)).data, before }); } catch (e) { toast.error(errMsg(e)); } };
@@ -126,16 +126,16 @@ export default function Present({ vv } = {}) {
   const wrapWelcome = (node) => (s?.chapter === "welcome" && !s.phone_only ? <Welcome sid={sid} s={s} patch={patch} onNext={() => patch({ chapter: "flat" })} fallback={node} /> : node);  // PRE1
   return (
     <NotesScope sid={sid} step={step} room={noteRoom}>
-    <div className={`${s.chapter === "home" ? "" : "min-h-screen "}px-5 ${fold ? "py-2" : "py-5"} lg:px-10`} data-testid="present-mode" data-fold={fold ? "true" : "false"}>
+    <div className={homePage ? "" : "min-h-screen px-5 py-5 lg:px-10"} data-testid="present-mode" data-home-page={homePage ? "true" : "false"}>
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
-      <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-2 rounded-[28px] px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
+      {!homePage && <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-2 rounded-[28px] px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
         <BrandMark className="h-9 w-9" testid="present-brand-mark" />
-        <ChapterBar value={s.chapter} onChange={(c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); }} chapters={chapters} compact={fold} className={fold ? "max-w-[560px]" : "min-w-0 basis-full xl:basis-auto xl:flex-1"} />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
-        <span className="ml-auto flex items-center gap-2">{step && <NotesButton sid={sid} step={step} room={noteRoom} roomWise={ROOM_WISE.has(step)} />}<QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className={fold ? "sr-only" : "max-sm:sr-only"}>Inspiration</span></QuietButton>
+        <ChapterBar value={s.chapter} onChange={goChapter} chapters={chapters} className="min-w-0 basis-full xl:basis-auto xl:flex-1" />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
+        <span className="ml-auto flex items-center gap-2">{step && <NotesButton sid={sid} step={step} room={noteRoom} roomWise={ROOM_WISE.has(step)} />}<QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className="max-sm:sr-only">Inspiration</span></QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} className="whitespace-nowrap max-sm:min-h-[40px] max-sm:px-4" data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
-      </header>
-      {tv?.paired && <div className="pearl fixed bottom-6 left-6 z-30 flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-sm font-semibold" data-testid="tv-connected-pill">TV connected
+      </header>}
+      {tv?.paired && !homePage && <div className="pearl fixed bottom-6 left-6 z-30 flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-sm font-semibold" data-testid="tv-connected-pill">TV connected
         <QuietButton onClick={() => api.post(`/present/${sid}/tv/end`).then(() => { setTv(null); toast.success("TV session ended"); })} data-testid="end-tv-btn-pill">End TV session</QuietButton></div>}
       {tv && !tv.paired && <div className="pearl fixed bottom-6 left-6 z-30 w-80 space-y-2 rounded-[26px] p-5" data-testid="tv-code-card"><div className="flex items-center justify-between"><span className="eyebrow">On the TV open /tv and enter</span><button type="button" onClick={() => setTv(null)} aria-label="Close"><X className="h-4 w-4" /></button></div>
         <div className="font-serif text-5xl tracking-[0.2em] text-ink" data-testid="tv-code">{tv.code}</div><p className="text-xs text-ink/55">Valid for {tv.minutes} minutes.</p>
@@ -149,7 +149,9 @@ export default function Present({ vv } = {}) {
         <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>
         <div id="link-flat-gate"><LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></div>
         {s.chapter !== "moodboards" && <NoFlatConfirm sid={sid} chapter={s.chapter} />}</main>}
-      {s.chapter === "home" && (hm.home && flat ? <HomeStage key={`${hm.home.url}|${s.focus?.home_link || ""}`} home={hm.home} fold={fold} sid={sid} openLink={s.focus?.home_link} /> : <NoHome />)}
+      {s.chapter === "home" && (hm.home && flat ? <HomeStage key={`${hm.home.url}|${s.focus?.home_link || ""}`} home={hm.home} sid={sid} openLink={s.focus?.home_link}
+        lead={<HomeChapters value={s.chapter} chapters={chapters} onChange={goChapter} />}
+        tail={<>{step && <NotesButton sid={sid} step={step} room={noteRoom} roomWise={ROOM_WISE.has(step)} />}<StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} /></>} /> : <NoHome />)}
       {s.chapter === "jewels" && <JewelStore sid={sid} patch={patch} initRoom={s.focus?.jewel_room} onFocus={focus} />}
       {untyped && s.chapter === "customise" && <HeartHub sid={sid} patch={patch} onRoom={heartRoom} />}
       {typed && s.chapter === "customise" && <HeartTabs tab={s.sub === "items" ? "items" : "hub"} onTab={(k) => patch({ sub: k })} />}
