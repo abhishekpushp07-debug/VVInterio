@@ -175,8 +175,15 @@ def test_woa_one_aisle_per_category_and_stock_covers_out(fx, fd):  # iteration_1
     ids = [g["id"] for g in d["groups"]]
     assert not [i for i, n in collections.Counter(ids).items() if n > 1]
     assert len({c["id"] for c in d["categories"]}) == len(d["categories"])
+    import cont1
     for g in d["groups"]:
-        kinds = [c["kind"] for c in g["cards"]]
+        cards = g["cards"]
+        if cont1.is_cont1_group(g["name"]):  # CONT1 iter 167 (8b3b77f, CTO-approved): the AI-concept block leads Bedside / Bed / False ceiling aisles
+            n = 0
+            while n < len(cards) and str(cards[n].get("title") or "").startswith("AI concept"):
+                n += 1
+            cards = cards[n:]
+        kinds = [c["kind"] for c in cards]
         assert kinds == sorted(kinds, key=lambda k: k != "item")  # WoA items first, then pictures
     s = fd.get(f"/families/{fx['older']['family']}/indesign", params={"theme": "minimal", "unit_id": fx["older"]["unit"]}).json()["styles"]
     assert all((x.get("hero") or {}).get("source") in (None, "vv") for x in s)
