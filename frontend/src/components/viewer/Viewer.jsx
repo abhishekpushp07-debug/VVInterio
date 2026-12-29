@@ -31,6 +31,8 @@ export function ViewerProvider({ children }) {
   const close = useCallback(() => setSt(null), []);
   const setI = useCallback((f) => setSt((s) => ({ ...s, i: typeof f === "function" ? f(s.i) : f })), []);
   const cur = st ? st.items[st.i] : null;
+  const last = useRef(null);
+  useEffect(() => { const prev = last.current; last.current = st; if (prev?.opts?.onClose && (!st || st.opts !== prev.opts)) prev.opts.onClose(); }, [st]);  // HOME H4 Zoom: tell the opener it closed
   // Present → paired TV: mirror only the asset id, caption and AI label (never prices, notes or names)
   useEffect(() => { cur?.track?.(); }, [cur]);  // ID3.22: picture views
   useEffect(() => { mirror.current?.(cur ? { asset_id: cur.asset_id || null, picture_id: cur.picture_id || null, caption: cur.caption || "", label: cur.label || null } : null); }, [cur]);

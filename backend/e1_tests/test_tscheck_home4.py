@@ -165,3 +165,39 @@ def test_frame_refused_site_staff_message_and_no_tv(o):  # REQ-3102 / JRN-2312 (
         o.post(f"/present/{C['session']}/tv/end")
         o.patch(f"/present/{C['session']}", json={"chapter": "welcome"})
         o.delete(f"/vv/models/{C['model']}/home-link")
+
+
+def test_zoom_is_memory_only_and_reaches_the_tv(o):  # REQ-3113/3117 · JRN-2326: no record, file, heart or asset
+    import base64
+    import io
+
+    import httpx
+    from PIL import Image
+    from conftest import BASE
+    sid = A["session"]
+    buf = io.BytesIO()
+    Image.new("RGB", (640, 400), (45, 127, 122)).save(buf, "JPEG")
+    pic = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    cols = ("home_designs", "assets", "card1_selections", "step_notes", "item_notes", "error_log")
+    n0 = {k: db[k].count_documents({}) for k in cols}
+    o.patch(f"/present/{sid}", json={"chapter": "home"})
+    code = o.post(f"/present/{sid}/tv").json()["code"]
+    tok = httpx.post(f"{BASE}/public/tv/claim", json={"code": code}, timeout=30).json()["token"]
+    try:
+        assert o.put(f"/home4/{sid}/zoom", json={"picture": "data:text/plain;base64,SGVsbG8="}).status_code == 400
+        assert o.put(f"/home4/{sid}/zoom", json={"picture": pic}).status_code == 200
+        st = httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=30).json()["homesite"]
+        assert st["zoom"] and st["zoom"]["at"]
+        z = httpx.get(f"{BASE}/public/tv/home-zoom", params={"token": tok}, timeout=30)
+        assert z.status_code == 200 and z.content == buf.getvalue() and z.headers["content-type"] == "image/jpeg"
+        assert o.delete(f"/home4/{sid}/zoom").status_code == 200
+        assert httpx.get(f"{BASE}/public/tv/state", params={"token": tok}, timeout=30).json()["homesite"]["zoom"] is None
+        assert httpx.get(f"{BASE}/public/tv/home-zoom", params={"token": tok}, timeout=30).status_code == 404
+        assert httpx.put(f"{BASE}/home4/{sid}/zoom", json={"picture": pic}, timeout=30).status_code == 401
+        assert {k: db[k].count_documents({}) for k in cols} == n0
+        assert not db.present_sessions.find_one({"id": sid}, {"_id": 0, "home_zoom": 1}).get("home_zoom")
+    finally:
+        o.delete(f"/home4/{sid}/zoom")
+        o.post(f"/present/{sid}/tv/end")
+        o.patch(f"/present/{sid}", json={"chapter": "welcome"})
+    assert httpx.get(f"{BASE}/public/tv/home-zoom", params={"token": tok}, timeout=30).status_code in (404, 410)

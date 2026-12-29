@@ -282,13 +282,108 @@ def blocked(p):  # REQ-3102 · JRN-2312: a site that refuses frames — staff me
     b.close()
 
 
+BAR3 = """() => { const r = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]; };
+  return {zoom: r('[data-testid=home-zoom]'), heart: r('[data-testid=home-heart]'), full: r('[data-testid=home-fullscreen]'), frame: r('[data-testid=home-frame]'), vw: innerWidth} }"""
+
+
+def designs_n(c, sid):
+    return len(c.request.get(f"{BASE}/api/home2/{sid}/designs").json()["designs"])
+
+
+def zoom(p):  # REQ-3112–3118 · JRN-2322–2327
+    import time
+    sid = A["session"]
+    for w, h in ((390, 844), (1024, 768), (1280, 800)):
+        b, c, pg, errs = ctx_for(p, w, h)
+        pg.goto(f"{BASE}/vv/meet/{sid}?chapter=home")
+        pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=30000)
+        fr = pg.frame_locator('[data-testid="home-frame"]')
+        fr.locator('button[data-c="5"]').click()  # customise
+        pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.endsWith('My colours')", timeout=8000)
+        custom, n0 = fr.locator("body").evaluate("() => location.hash"), designs_n(c, sid)
+        g = pg.evaluate(BAR3)
+        for k in ("zoom", "heart", "full"):  # JRN-2327: all three in the slim bar, on screen, never over the site
+            assert g[k] and g[k][2] <= g["vw"] and g[k][3] <= g["frame"][1] + 1 and g[k][0] >= 0, (w, k, g)
+        label = "icon only" if g["zoom"][2] - g["zoom"][0] <= 44 else pg.inner_text('[data-testid="home-zoom"]').strip()
+        tv = tc = None
+        if w == 1280:
+            tc, tv = pair_tv(b, c, sid)
+            tv.wait_for_selector('[data-testid="tv-home-frame"]', timeout=30000)
+        pg.click('[data-testid="home-zoom"]')
+        pg.wait_for_selector('[data-testid="viewer-image"]', timeout=10000)
+        src = pg.get_attribute('[data-testid="viewer-image"]', "src") or ""
+        assert src.startswith("data:image/"), src[:40]
+        pg.click('[data-testid="viewer-zoom-in"]')
+        pg.click('[data-testid="viewer-zoom-in"]')
+        pg.wait_for_timeout(700)
+        zoomed = pg.evaluate("() => getComputedStyle(document.querySelector('[data-testid=viewer-image]')).transform")
+        assert zoomed.startswith("matrix(2"), zoomed  # ± works (fit-to-screen start, 0.5 a step)
+        row = {"size": w, "zoom label": label, "viewer": "data picture", "after ±": zoomed}
+        if tv:
+            t = time.time()
+            tv.wait_for_selector('[data-testid="tv-home-zoom-image"]', timeout=5000)
+            tv.wait_for_function("document.querySelector('[data-testid=tv-home-zoom-image]')?.naturalWidth > 0", timeout=5000)
+            row["TV opened (s)"] = round(time.time() - t, 2)
+            tv.screenshot(path=f"{OUT}/tv_zoom_1920.png")
+        pg.screenshot(path=f"{OUT}/zoom_viewer_{w}.png")
+        pg.click('[data-testid="viewer-close"]')  # JRN-2323: X …
+        pg.wait_for_selector('[data-testid="viewer"]', state="detached", timeout=5000)
+        if tv:
+            t = time.time()
+            tv.wait_for_selector('[data-testid="tv-home-zoom"]', state="detached", timeout=5000)
+            row["TV closed (s)"] = round(time.time() - t, 2)
+        pg.click('[data-testid="home-zoom"]')  # … then Esc
+        pg.wait_for_selector('[data-testid="viewer-image"]', timeout=10000)
+        pg.keyboard.press("Escape")
+        pg.wait_for_selector('[data-testid="viewer"]', state="detached", timeout=5000)
+        after = fr.locator("body").evaluate("() => location.hash")
+        assert after == custom and designs_n(c, sid) == n0 and pg.inner_text('[data-testid="home-title"]').endswith("My colours"), (after, custom)
+        assert (label == "icon only" if w == 390 else label == "Zoom"), label
+        row.update({"design kept": after, "designs added": designs_n(c, sid) - n0, "errors": errs})
+        out.append(row)
+        if tc:
+            c.request.post(f"{BASE}/api/present/{sid}/tv/end")
+            assert row["TV opened (s)"] <= 2 and row["TV closed (s)"] <= 2, row
+        assert not errs, errs
+        b.close()
+
+
+def zoom_fail_and_hidden(p):  # JRN-2324 (no reply → 6 s → message + Retry) and JRN-2325 (not connected → no Zoom)
+    import time
+    b, c, pg, errs = ctx_for(p, 1280, 800)
+    TS = FX["tsite"].split("#")[0]
+    put = c.request.put(f"{BASE}/api/vv/models/{A['model']}/home-link", data={"url": f"{TS}?noreply=1#living/1"})
+    try:
+        pg.goto(f"{BASE}/vv/meet/{A['session']}?chapter=home")
+        pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=30000)
+        t = time.time()
+        pg.click('[data-testid="home-zoom"]')
+        pg.wait_for_selector('[data-testid="home-zoom-error"]', timeout=10000)
+        took, msg = round(time.time() - t, 1), pg.get_attribute('[data-testid="home-zoom-retry"]', "aria-label")
+        assert 5.5 <= took <= 8 and msg == "Couldn't open zoom — try again" and pg.locator('[data-testid="viewer"]').count() == 0, (took, msg)
+    finally:
+        c.request.post(f"{BASE}/api/vv/changes/{put.json()['undo_id']}/undo")
+    put = c.request.put(f"{BASE}/api/vv/models/{B['model']}/home-link", data={"url": f"{TS}?silent=1#living/1"})
+    try:
+        pg.goto(f"{BASE}/vv/meet/{B['session']}?chapter=home")
+        pg.wait_for_selector('[data-testid="home-heart"]', timeout=30000)
+        pg.wait_for_timeout(1500)
+        hidden, full = pg.locator('[data-testid="home-zoom"]').count() == 0, pg.locator('[data-testid="home-fullscreen"]').count() == 1
+        assert hidden and full, (hidden, full)
+    finally:
+        c.request.post(f"{BASE}/api/vv/changes/{put.json()['undo_id']}/undo")
+    out.append({"no reply": f"{took} s → {msg} + Retry", "not connected": "no Zoom, Full screen kept", "errors": errs})
+    assert not errs, errs
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked):
+            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))

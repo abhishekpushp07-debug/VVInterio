@@ -22,7 +22,7 @@ function toBlob(u) {
   catch { return new Blob([], { type: "application/octet-stream" }); }
 }
 
-function ask(frame, origin) {  // capture → the `design` reply with our reqId, from our own frame and the saved origin only
+export function ask(frame, origin) {  // capture → the `design` reply with our reqId, from our own frame and the saved origin only
   const reqId = `vv-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   return new Promise((ok, no) => {
     const t = setTimeout(() => { window.removeEventListener("message", on); no(new Error("timeout")); }, WAIT_MS);

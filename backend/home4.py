@@ -1,6 +1,9 @@
 """HOME H4: the paired TV follows the presenter's Home design (REQ-3069/3094/3095; the TV shows the site only — no ♥, notes or staff controls)."""
+import base64
+import time
+
 import httpx
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field
 from typing import Optional
 
@@ -54,7 +57,8 @@ async def tv_home(s):
         return None
     hs = s.get("home_tv") or {}
     link = same_site(hs.get("link") or "", h)
-    return {"url": h["url"], "origin": h["origin"], "connected": h["connected"], "link": link, "at": link and hs.get("at")}
+    z = zoom_of(s["id"])
+    return {"url": h["url"], "origin": h["origin"], "connected": h["connected"], "link": link, "at": link and hs.get("at"), "zoom": z and {"at": z["at"]}}
 
 
 async def framable(url):
@@ -85,3 +89,55 @@ async def top_looks(kind: home1.Kind, oid: str, user=Depends(insight)):
     site = await db.sites.find_one({"id": x.get("site_id")}, {"_id": 0, "test_only": 1})
     top = sorted(n.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
     return {"looks": [{"title": names[k], "hearts": c} for k, c in top], "total": sum(n.values()), "test_only": bool((site or {}).get("test_only"))}
+
+
+# ---------- REQ-3112–3118: Zoom — the captured picture lives in memory only (never a record, file or heart) so the paired TV can show it too ----------
+ZOOM, ZOOM_TTL, ZOOM_MAX = {}, 15 * 60, 8 * 1024 * 1024
+
+
+def zoom_of(sid):
+    z = ZOOM.get(sid)
+    if z and time.time() - z["t"] > ZOOM_TTL:
+        ZOOM.pop(sid, None)
+        z = None
+    return z
+
+
+class ZoomIn(BaseModel):
+    picture: str = Field(min_length=30, max_length=12_000_000, description="data:image/jpeg|png|webp;base64,…")
+
+
+@router.put("/home4/{sid}/zoom", summary="HOME4: the presenter opened Zoom — hold this picture in memory for the paired TV (nothing stored); DELETE closes it")
+async def zoom_open(sid: str, b: ZoomIn, user=Depends(home1.viewer)):
+    await _home(sid)
+    head, _, data = b.picture.partition(",")
+    mime = head[5:].split(";")[0] if head.startswith("data:") and head.endswith(";base64") else ""
+    if mime not in ("image/jpeg", "image/png", "image/webp"):
+        raise AppError(400, "Zoom needs a JPEG, PNG or WebP picture")
+    try:
+        raw = base64.b64decode(data, validate=True)
+    except Exception:  # noqa: BLE001
+        raise AppError(400, "That picture can't be read")
+    if len(raw) > ZOOM_MAX:
+        raise AppError(413, "That picture is too large to zoom")
+    ZOOM[sid] = {"bytes": raw, "mime": mime, "t": time.time(), "at": now_iso()}
+    await db.present_sessions.update_one({"id": sid}, {"$inc": {"seq": 1}})
+    return {"ok": True}
+
+
+@router.delete("/home4/{sid}/zoom", summary="HOME4: the presenter closed Zoom — the TV goes back to the site")
+async def zoom_close(sid: str, user=Depends(home1.viewer)):
+    ZOOM.pop(sid, None)
+    await db.present_sessions.update_one({"id": sid}, {"$inc": {"seq": 1}})
+    return {"ok": True}
+
+
+@router.get("/public/tv/home-zoom", summary="HOME4 (TV token): the Zoom picture the presenter has open, from memory")
+async def tv_zoom(token: str):
+    link = await db.tv_links.find_one({"token": token}, {"_id": 0, "session_id": 1, "revoked": 1})
+    if not link or link.get("revoked"):
+        raise AppError(410, "This TV session has ended")
+    z = zoom_of(link["session_id"])
+    if not z:
+        raise AppError(404, "No zoom open")
+    return Response(z["bytes"], media_type=z["mime"], headers={"Cache-Control": "no-store"})

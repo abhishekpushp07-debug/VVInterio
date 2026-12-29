@@ -61,7 +61,7 @@ export default function Tv() {
     <div className="min-h-screen px-[5vw] py-[5vh]" data-testid="tv-screen">
       {!s.homesite && !(s.walkthrough && ["welcome", "flat"].includes(s.chapter) && !(s.chapter === "flat" && s.gallery) && !s.p3 && !s.hub && !s.jewels) && <div className="pointer-events-none fixed bottom-5 left-5 z-30 opacity-90" data-testid="tv-corner-mark"><BrandMark className="h-12 w-12" testid="tv-brand-mark" /></div>}  {/* LIVE3: the WalkBar carries the logo while a walkthrough shows */}
       {offline && <div className="glass fixed right-6 top-6 rounded-full px-4 py-1.5 text-xs font-semibold text-ink/60" data-testid="tv-offline">Reconnecting…</div>}
-      {s.homesite ? <TvHomeSite h={s.homesite} /> : s.p3 ? <TvInspo p={s.p3} token={token} /> : s.hub ? <TvHub h={s.hub} token={token} /> : s.jewels ? <TvJewels j={s.jewels} token={token} /> : <Stage s={s} tvToken={token} />}
+      {s.homesite ? <TvHomeSite h={s.homesite} token={token} /> : s.p3 ? <TvInspo p={s.p3} token={token} /> : s.hub ? <TvHub h={s.hub} token={token} /> : s.jewels ? <TvJewels j={s.jewels} token={token} /> : <Stage s={s} tvToken={token} />}
       <TvMoment mo={s.moment} token={token} />
       <TvTour tour={s.tour} />
       {(s.viewer?.asset_id || s.viewer?.src) && <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[#FBF8F3] p-[4vh]" data-testid="tv-viewer">

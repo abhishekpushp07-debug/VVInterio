@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, Maximize2, Minimize2, RefreshCw } from "lucide-react";
 import { HOME_ALLOW, HOME_BLOCKED, HOME_SANDBOX, readMsg } from "../../home/vvConnect";
 import { HomeHeart } from "./HomeHeart";
+import { HomeZoom } from "./HomeZoom";
 
 const SLOW_MS = 15000;
 
@@ -68,6 +69,7 @@ export function HomeStage({ home, sid, openLink, active = true, lead = null, tai
       {!full && active && lead}
       <h1 className={`min-w-0 flex-1 truncate font-serif text-base sm:text-lg md:text-xl ${full ? "text-white" : "text-ink"}`} data-testid="home-title">{title(st)}</h1>
       {!full && active && tail}
+      {sid && !home.blocked && <HomeZoom sid={sid} home={home} frame={frame} dark={full} />}
       {sid && !home.blocked && <HomeHeart sid={sid} home={home} st={st?.link ? st : null} frame={frame} dark={full} />}
       <button type="button" onClick={toggleFull} aria-label={full ? "Close full screen" : "Full screen"}
         className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors duration-150 ${full ? "bg-white text-ink hover:bg-white/85" : "bg-white/70 text-ink ring-1 ring-ink/10 hover:bg-white"}`} data-testid={full ? "home-fullscreen-close" : "home-fullscreen"}>
