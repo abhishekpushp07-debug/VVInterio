@@ -123,7 +123,7 @@ def link_out(m, t=None, tower=False):
             return {"link": None}
         chk = h.get("check") or {}
         return {"link": {"url": h["url"], "origin": h["origin"], "by": h.get("by"), "at": h.get("at"), "inherited": False,
-                         "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "framable": chk.get("framable"), "spaces": [{"id": s["id"], "name": s["name"], "match": None} for s in chk.get("spaces") or []]} if chk else None},
+                         "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "framable": chk.get("framable"), "features": chk.get("features") or [], "spaces": [{"id": s["id"], "name": s["name"], "match": None} for s in chk.get("spaces") or []]} if chk else None},
                 "model_spaces": []}
     h = effective(m, t)
     spaces = sorted(m.get("spaces") or [], key=lambda s: s.get("order", 0))
@@ -135,7 +135,7 @@ def link_out(m, t=None, tower=False):
     matches = h.get("matches") or {}
     site = [{"id": s["id"], "name": s["name"], "match": matches.get(s["id"])} for s in chk.get("spaces") or []]
     return {"link": {"url": h["url"], "origin": h["origin"], "by": h.get("by"), "at": h.get("at"), "inherited": h["inherited"], "tower_name": h.get("tower_name"),
-                     "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "framable": chk.get("framable"), "spaces": site} if chk else None},
+                     "check": {"connected": bool(chk.get("connected")), "checked_at": chk.get("checked_at"), "framable": chk.get("framable"), "features": chk.get("features") or [], "spaces": site} if chk else None},
             "model_spaces": ms, **tw}
 
 
@@ -210,6 +210,7 @@ class CheckIn(BaseModel):
     url: str = Field(max_length=4000)
     connected: bool
     spaces: List[SpaceIn] = Field(default_factory=list, max_length=60)
+    features: List[str] = Field(default_factory=list, max_length=10, description="Owner feedback #3: what the site's `ready` reported (open-space, theme, no-chrome)")
 
 
 @router.put("/vv/{kind}/{oid}/home-link/check", summary="HOME1: save the Connected check result (from the page's hidden frame); models auto-match spaces by name")
@@ -221,7 +222,8 @@ async def save_check(kind: Kind, oid: str, b: CheckIn, user=Depends(editor)):
         raise AppError(409, "The Home link changed — check again")
     spaces = [s.model_dump() for s in b.spaces] if b.connected else []
     import home4
-    chk = {"connected": b.connected, "spaces": spaces, "checked_at": now_iso(), "framable": await home4.framable(h["url"])}  # H4 REQ-3102
+    feats = sorted({f for f in b.features if f in ("open-space", "theme", "no-chrome")}) if b.connected else []
+    chk = {"connected": b.connected, "spaces": spaces, "checked_at": now_iso(), "framable": await home4.framable(h["url"]), "features": feats}  # H4 REQ-3102 / REQ-3127
     if kind == "towers":
         await db.towers.update_one({"id": oid}, {"$set": {"home_link.check": chk}})
         return await out_for(kind, oid)

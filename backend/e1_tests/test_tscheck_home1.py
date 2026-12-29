@@ -146,10 +146,18 @@ def test_tsite_and_openapi(o):
 
 def test_instruction_text_single_source():
     req = open("/app/memory/product/hlink1/requirement.md").read()
-    lines = [x[2:] for x in req.splitlines() if x.startswith("> ")]
+    blocks, cur = [], []
+    for x in req.splitlines() + [""]:
+        if x.startswith("> "):
+            cur.append(x[2:])
+        elif cur:
+            blocks.append("\n".join(cur))
+            cur = []
     js = open("/app/frontend/src/home/vvConnect.js").read()
     body = js.split("VV_CONNECT_INSTRUCTION = `", 1)[1].split("`;", 1)[0]
-    assert body == "\n".join(lines)  # REQ-3038 / REQ-3074: the exact text, one copy in the code
+    update = js.split("VV_CONNECT_UPDATE = `", 1)[1].split("`;", 1)[0]
+    assert len(blocks) == 2 and body == blocks[0] and update == blocks[1]  # REQ-3038 / REQ-3074 / REQ-3127: the exact texts, one copy each in the code
+    assert js.count(blocks[0][:60]) == 1 and js.count(blocks[1][:60]) == 1
     hits = [p for p, _, fs in os.walk("/app/frontend/src") for f in fs if f.endswith((".js", ".jsx")) and "Please add \"VV Connect\"" in open(os.path.join(p, f)).read()]
     assert len(hits) == 1
 

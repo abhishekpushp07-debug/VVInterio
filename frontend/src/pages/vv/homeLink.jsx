@@ -4,7 +4,7 @@ import { Copy, ExternalLink, Heart, Home, Loader2, RefreshCw } from "lucide-reac
 import { api, errMsg } from "../../lib/api";
 import { ItemActions } from "../../components/edit1/ItemActions";
 import { VvButton, VvQuiet } from "./kit";
-import { HOME_ALLOW, HOME_BLOCKED, HOME_SANDBOX, VV_CONNECT_INSTRUCTION, copyText, readMsg } from "../../home/vvConnect";
+import { HOME_ALLOW, HOME_BLOCKED, HOME_SANDBOX, VV_CONNECT_INSTRUCTION, VV_CONNECT_UPDATE, copyText, readMsg } from "../../home/vvConnect";
 
 const NOT_YET = "Shows in the meeting, not connected yet — hearts will ask for a screenshot";
 
@@ -14,7 +14,7 @@ function HiddenCheck({ link, onDone }) {
   useEffect(() => {
     let done = false;
     const finish = (r) => { if (!done) { done = true; onDone(r); } };
-    const on = (e) => { const m = readMsg(e, link.origin, ref.current); if (m?.type === "ready") finish({ connected: true, spaces: m.spaces }); };
+    const on = (e) => { const m = readMsg(e, link.origin, ref.current); if (m?.type === "ready") finish({ connected: true, spaces: m.spaces, features: m.features || [] }); };
     window.addEventListener("message", on);
     const t = setTimeout(() => finish({ connected: false, spaces: [] }), 10000);
     return () => { window.removeEventListener("message", on); clearTimeout(t); };
@@ -59,6 +59,9 @@ function Status({ d, checking, onCheck }) {
     {checking ? <span className="inline-flex items-center gap-2 text-sm text-ink/70" data-testid="vv-home-checking"><Loader2 className="h-4 w-4 animate-spin" />Checking the site…</span>
       : c?.connected ? <span className="rounded-full bg-[#E3EFE3] px-3 py-1.5 text-sm font-semibold text-[#1E5B2E]" data-testid="vv-home-connected">Connected · {c.spaces.length} space{c.spaces.length === 1 ? "" : "s"}</span>
         : c ? <span className="text-sm text-ink/70" data-testid="vv-home-not-connected">{NOT_YET}</span> : <span className="text-sm text-ink/55" data-testid="vv-home-unchecked">Not checked yet</span>}
+    {c?.connected && !checking && ["open-space", "theme", "no-chrome"].some((f) => !(c.features || []).includes(f)) && <span className="inline-flex flex-wrap items-center gap-2" data-testid="vv-home-update">
+      <span className="rounded-full bg-[#FBEDEB] px-3 py-1.5 text-sm font-semibold text-[#8C1D18]">Update available — tabs &amp; theme</span>
+      {d.can_edit && <VvQuiet onClick={async () => { if (await copyText(VV_CONNECT_UPDATE)) toast.success("Update copied — paste it into ChatGPT for this site"); else toast.error("Couldn't copy — select the text instead"); }} className="min-h-[40px]" data-testid="vv-home-copy-update"><Copy className="h-4 w-4" />Copy update</VvQuiet>}</span>}  {/* REQ-3127 */}
     {d.can_edit && !checking && <VvQuiet onClick={onCheck} className="min-h-[40px]" data-testid="vv-home-check-again"><RefreshCw className="h-4 w-4" />Check again</VvQuiet>}
   </div>;
 }
