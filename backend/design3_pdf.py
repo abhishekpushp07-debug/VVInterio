@@ -418,7 +418,7 @@ def room(c, b, p, pics, fallback):
     if hm.get("finishes"):
         eyebrow(c, "Finishes", x, y)
         y -= 14
-        for f in hm["finishes"][:5]:
+        for f in hm["finishes"][:8]:
             si = pics.get(f["swatch"], "small") if f.get("swatch") else None
             if si:
                 c.saveState()
@@ -430,6 +430,8 @@ def room(c, b, p, pics, fallback):
                 c.roundRect(x, y - 11, 22, 15, 3, stroke=0, fill=1)
             txt(c, " · ".join(z for z in (f.get("where"), f.get("finish")) if z), x + 30, y - 7, "D3Sans", 8, INK, cw - 30, 10, 1)
             y -= 20
+        if len(hm["finishes"]) > 8:
+            y = txt(c, f"+{len(hm['finishes']) - 8} more", x + 30, y - 7, "D3Sans", 7.6, MUTED, cw - 30, 10, 1) - 6
         y -= 6
     if p.get("materials"):
         eyebrow(c, "Materials", x, y)
