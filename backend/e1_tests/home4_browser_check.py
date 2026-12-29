@@ -596,6 +596,17 @@ def test_my_site(p):  # H6 REQ-3146 · JRN-2351: T-site, features=0, OLIVE, hang
             if name == "features0":
                 pg.locator('[data-testid="vv-home-test"]').screenshot(path=f"{OUT}/../home6/test_my_site_features0.png")
                 res["features0 fix"] = pg.inner_text('[data-testid="vv-home-test-features-fix"]')
+        # polish: /deny while a /hang test is still running in another tab → the frame row is a real ✗, never "can't tell"
+        c.request.put(f"{BASE}/api/vv/models/{C['model']}/home-link", data={"url": cases["hang"]})
+        pg.goto(f"{BASE}/vv/models/{C['model']}")
+        pg.click('[data-testid="vv-home-test-btn"]')
+        c.request.put(f"{BASE}/api/vv/models/{C['model']}/home-link", data={"url": cases["deny"]})
+        p2 = c.new_page()
+        p2.goto(f"{BASE}/vv/models/{C['model']}")
+        p2.click('[data-testid="vv-home-test-btn"]')
+        p2.wait_for_function("() => { const r = [...document.querySelectorAll('[data-testid^=vv-home-test-][data-result]')]; return r.length === 11 && r.every((x) => x.dataset.result !== 'running'); }", timeout=90000)
+        res["deny during hang"] = p2.get_attribute('[data-testid="vv-home-test-frame"][data-result]', "data-result")
+        p2.close()
     finally:
         c.request.delete(f"{BASE}/api/vv/models/{C['model']}/home-link")
     out.append({"test my site": res, "errors": errs})
@@ -603,7 +614,7 @@ def test_my_site(p):  # H6 REQ-3146 · JRN-2351: T-site, features=0, OLIVE, hang
     assert all(v == "ok" for v in t.values()), t
     assert res["features0"]["features"] == "fail" and res["features0"]["openSpace"] == "fail" and res["features0"]["capture"] == "ok" and "Copy update" in res["features0 fix"]
     assert res["olive"]["ready"] == "ok" and res["olive"]["features"] == "fail"
-    assert res["hang"]["ready"] == "fail" and res["deny"]["frame"] == "fail"
+    assert res["hang"]["ready"] == "fail" and res["deny"]["frame"] == "fail" and res["deny during hang"] == "fail", res
     b.close()
 
 

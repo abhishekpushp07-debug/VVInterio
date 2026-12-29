@@ -1,5 +1,6 @@
 """HOME H6: live readiness. Home-link guard (REQ-3148), test pages off in production (REQ-3149), per-meeting rate limit (REQ-3151)."""
 import os
+import re
 from datetime import datetime, timezone
 import time
 from urllib.parse import urlsplit
@@ -167,6 +168,35 @@ async def health():
     last = await db.home_designs.find_one({"model_id": {"$in": mids}}, {"_id": 0, "at": 1}, sort=[("at", -1)])
     since = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
     path = {"$regex": "^/api/(home1|home2|home4|home6)/|/home-link"}
-    errs = await db.error_log.count_documents({"at": {"$gte": since}, "$or": [{"path": path}, {"what": {"$regex": "^HOME"}}]})
-    errs += await db.client_errors.count_documents({"at": {"$gte": since}, "$or": [{"url": {"$regex": "^/(home1|home2|home4|home6)/|/home-link"}}, {"message": {"$regex": "^Home"}}]})
-    return {"links": links, "connected": connected, "last_capture": (last or {}).get("at"), "errors_7d": errs}
+    rows = await db.error_log.find({"at": {"$gte": since}, "$or": [{"path": path}, {"what": {"$regex": "^HOME"}}]}, {"_id": 0, "what": 1, "path": 1, "ids": 1, "status": 1}).to_list(5000)
+    rows += await db.client_errors.find({"at": {"$gte": since}, "$or": [{"url": {"$regex": "^/(home1|home2|home4|home6)/|/home-link"}}, {"message": {"$regex": "^Home"}}]},
+                                        {"_id": 0, "message": 1, "url": 1, "page": 1, "status": 1}).to_list(5000)
+    errs = await _real_errors(rows, sites)
+    when = None
+    if last and last.get("at"):
+        t = datetime.fromisoformat(last["at"]).astimezone(timezone(timedelta(hours=5, minutes=30)))
+        when = f"{t.day} {t:%b}, {t.hour % 12 or 12}:{t:%M} {'am' if t.hour < 12 else 'pm'}"
+    return {"links": links, "connected": connected, "last_capture": when, "errors_last_7_days": errs}
+
+
+async def _real_errors(rows, real_sites):
+    """Real Home errors only: no ids at all, or tied to a real (non-test) project. 429 refusals and test / gone records never count."""
+    keep, all_ids = [], set()
+    for r_ in rows:
+        if r_.get("status") == 429 or "Too many saves" in (r_.get("what") or r_.get("message") or ""):
+            continue
+        found = set(re.findall(r"[0-9a-f]{12}", " ".join([r_.get("path") or r_.get("url") or "", r_.get("page") or "", *map(str, (r_.get("ids") or {}).values())])))
+        keep.append(found)
+        all_ids |= found
+    if not all_ids:
+        return len(keep)
+    q = {"id": {"$in": list(all_ids)}}
+    site_of = {}
+    for col in ("models", "towers", "units"):
+        async for x in db[col].find(q, {"_id": 0, "id": 1, "site_id": 1}):
+            site_of[x["id"]] = x.get("site_id")
+    async for x in db.present_sessions.find(q, {"_id": 0, "id": 1, "unit_id": 1}):
+        u = await db.units.find_one({"id": x.get("unit_id")}, {"_id": 0, "site_id": 1}) if x.get("unit_id") else None
+        site_of[x["id"]] = (u or {}).get("site_id")
+    real = set(real_sites)
+    return sum(1 for found in keep if not found or any(site_of.get(i) in real for i in found))

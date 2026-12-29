@@ -1,6 +1,7 @@
 """HOME H6 backend checks: link guard (REQ-3148), test pages off in production (REQ-3149), rate limit (REQ-3151), Zoom memory only (REQ-3152),
 retention (REQ-3153), tolerant parser (REQ-3147). TEST-ONLY fixture: home1/fixture.json."""
 import json
+import re
 import os
 import subprocess
 import sys
@@ -133,4 +134,32 @@ def test_live_setup_home_section_req3156():
     assert r.status_code == 200
     s = next(x for x in r.json()["steps"] if x["id"] == "home")
     assert s["done"] is None and s["status_only"] and s["go"] == "/studio/home-sites"
-    assert set(s["detail"]) == {"links", "connected", "last_capture", "errors_7d"} and s["detail"]["connected"] <= s["detail"]["links"]
+    assert set(s["detail"]) == {"links", "connected", "last_capture", "errors_last_7_days"} and s["detail"]["connected"] <= s["detail"]["links"]
+    assert s["label"] == "Home sites"  # the page adds "· status only" itself
+    lc = s["detail"]["last_capture"]
+    assert lc is None or re.fullmatch(r"\d{1,2} [A-Z][a-z]{2}, \d{1,2}:\d{2} (am|pm)", lc), lc  # friendly IST, not ISO
+
+
+def test_live_setup_home_errors_are_real_only():
+    """Home errors (7 d) skip test projects, gone records and 429 refusals; errors with no ids or on a real project count."""
+    import uuid
+    from datetime import datetime, timezone
+    from conftest import client_for
+    from uitest_live1_fixture import db
+    fx = json.load(open("/app/memory/product/home1/fixture.json"))
+    real_model = db.models.find_one({"site_id": {"$in": [x["id"] for x in db.sites.find({"vv1": True, "test_only": {"$ne": True}, "deleted_at": None})]}})["id"]
+    now = datetime.now(timezone.utc).isoformat()
+    tag = uuid.uuid4().hex[:8]
+    rows = [{"path": f"/api/home2/{fx['a']['session']}/design", "ids": {"sid": fx['a']['session']}, "what": "HOME2 refused x"},  # test meeting
+            {"path": "/api/home2/zzzz/design", "status": 429, "what": "HOME2 refused Too many saves in a minute"},  # rate limit
+            {"path": "/api/home2/0123456789ab/design", "ids": {"sid": "0123456789ab"}, "what": "HOME2 gone"},  # gone record
+            {"path": f"/api/vv/models/{real_model}/home-link", "ids": {"mid": real_model}, "what": "HOME1 real"},  # real project → counts
+            {"path": "/api/home4/fonts.css", "what": "HOME4 no ids"}]  # no ids → counts
+    o = client_for("owner@vvinterio.test")
+    get = lambda: next(x for x in o.get("/live1/setup").json()["steps"] if x["id"] == "home")["detail"]["errors_last_7_days"]
+    before = get()
+    db.error_log.insert_many([{**r, "id": f"h6e-{tag}-{i}", "at": now} for i, r in enumerate(rows)])
+    try:
+        assert get() - before == 2
+    finally:
+        db.error_log.delete_many({"id": {"$regex": f"^h6e-{tag}-"}})

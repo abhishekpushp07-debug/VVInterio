@@ -205,7 +205,7 @@ async def setup(request: Request, user=Depends(owner)):
         {"id": "vibe_504", "label": "The Vibe Board shows 504 vibes", "done": looks == 504, "detail": {"vibes": looks}, "go": "/studio/vibe-sources"},
         {"id": "hj_count", "label": f"Home Jewels shows {hj_n}", "done": bool(hj_n) and hj >= hj_n, "detail": {"jewels": hj, "bundle": hj_n}, "go": "/studio/home-jewels"},
         {"id": "reader", "label": "The live reader is ON", "done": bool(sw.get("lib1_live")), "detail": {"on": bool(sw.get("lib1_live")), "month_inr": spend}, "go": "/studio/ai"},
-        {"id": "home", "label": "Home sites (status only)", "done": None, "status_only": True, "detail": await home6.health(), "go": "/studio/home-sites"},  # HOME H6 REQ-3156
+        {"id": "home", "label": "Home sites", "done": None, "status_only": True, "detail": await home6.health(), "go": "/studio/home-sites"},  # HOME H6 REQ-3156
         {"id": "fresh", "label": "Fresh start (optional, status only)", "done": None, "status_only": True, "detail": fr, "go": "/studio/fresh-start"},
         {"id": "looked", "label": "Looked at the new parts", "done": looked, "manual": True, "go": "/gallery",
          "links": [{"label": "Gallery", "to": "/gallery"}, {"label": "Vibe Board", "to": "/studio/vibe"}, {"label": "Notes", "to": "/families"}, {"label": "Upload your dream", "to": "/families"}]}]

@@ -31,11 +31,19 @@ function useSiteMessages(frame, origin) {
   return { q, next };
 }
 
+async function frameCheck(url) {  // own 25 s timeout + one retry; "can't tell" only if the server truly has no answer
+  let fc = null;
+  for (let i = 0; i < 2; i += 1) {
+    fc = await api.get("/home6/frame-check", { params: { url }, timeout: 25000 }).then((r) => r.data).catch(() => fc);
+    if (fc && (!fc.allowed || fc.framable !== null)) return fc;
+  }
+  return fc;
+}
+
 async function run(url, origin, frame, { q, next }, set) {
   const put = (k, v) => set((r) => ({ ...r, [k]: v }));
   const send = (m) => frame.current?.contentWindow?.postMessage({ vv: "home", v: 1, ...m }, origin);
-  const fc = await api.get("/home6/frame-check", { params: { url } }).then((r) => r.data).catch(() => null);
-  put("frame", !fc ? "unknown" : !fc.allowed ? { fail: fc.why } : fc.framable === false ? "fail" : fc.framable ? "ok" : "unknown");
+  void frameCheck(url).then((fc) => put("frame", !fc ? "unknown" : !fc.allowed ? { fail: fc.why } : fc.framable === false ? "fail" : fc.framable ? "ok" : "unknown"));  // in parallel, never cut short by the frame rows
   const ready = await next((m) => m.type === "ready", 10000);
   put("ready", ready ? "ok" : "fail");
   if (!ready) { for (const [k] of RULES.slice(2)) put(k, "fail"); return; }
@@ -71,7 +79,7 @@ export function TestMySite({ link }) {
   const done = res && RULES.every(([k]) => res[k]);
   return <div className="mt-4 border-t border-ink/10 pt-4" data-testid="vv-home-test">
     <VvQuiet onClick={start} disabled={!!res && !done} className="min-h-[40px]" data-testid="vv-home-test-btn">{res && !done ? <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : <Check className="h-4 w-4" />}Test my site</VvQuiet>
-    {res && <><iframe key={n} ref={frame} src={link.url} title="Test my site" sandbox={HOME_SANDBOX} allow={HOME_ALLOW} className="mt-3 h-[200px] w-[320px] rounded-xl border-0 ring-1 ring-ink/10" data-testid="vv-home-test-frame" />
+    {res && <><iframe key={n} ref={frame} src={link.url} title="Test my site" sandbox={HOME_SANDBOX} allow={HOME_ALLOW} className="mt-3 h-[200px] w-[320px] rounded-xl border-0 ring-1 ring-ink/10" data-testid="vv-home-test-iframe" />
       <ul className="mt-3 space-y-2" data-testid="vv-home-test-results">{RULES.map(([k, label, fix]) => { const v = res[k]; const r = v?.fail ? "fail" : v || "running";
         return <li key={k} className="flex gap-2 text-sm" data-testid={`vv-home-test-${k}`} data-result={r}>
           <span className="mt-0.5 shrink-0">{r === "ok" ? <Check className="h-4 w-4 text-[#2F7D4F]" /> : r === "fail" ? <X className="h-4 w-4 text-[#B3261E]" /> : r === "unknown" ? <CircleHelp className="h-4 w-4 text-ink/45" /> : <Loader2 className="h-4 w-4 animate-spin text-ink/40 motion-reduce:animate-none" />}</span>
