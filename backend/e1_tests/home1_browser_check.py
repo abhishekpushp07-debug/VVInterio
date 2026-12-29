@@ -53,7 +53,7 @@ def model_a(p, w, h):
     fr.locator('button[data-c="4"]').click()
     pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent === 'Home · Kitchen · My colours'", timeout=8000)
     assert fr.locator("#save").is_hidden() and fr.locator("#openSaved").is_hidden() and fr.locator("#copy").is_hidden()
-    assert pg.locator('[data-testid="chapter-home"]').get_by_text("Heart this design").count() == 0 and pg.locator('[data-testid="chapter-home"] [data-testid*="heart"]').count() == 0  # REQ-3073
+    assert pg.locator('[data-testid="home-heart"]').count() == 1  # H1 REQ-3073 (no ♥) is superseded by H2: exactly one ♥, ours, outside the site
     fit_ok(pg, f"A-{w}")
     pg.evaluate("window.postMessage({vv:'home', v:1, type:'state', space:{id:'x', name:'Forged'}, title:'Forged', link:'x'}, '*')")  # not from our frame
     pg.wait_for_timeout(600)
