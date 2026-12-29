@@ -29,3 +29,28 @@ Each test family must end with 6 Home designs; tests remove what they add.
 | 3159 | `e1_tests/h6_regression.sh` | One run per area; results in `/tmp/h6reg/summary.txt`. |
 
 Browser: `python e1_tests/home4_browser_check.py test_my_site home_sites` (and the H1–H4 checks). Backend: `pytest -n 0 e1_tests/test_tscheck_home6.py`.
+
+## Release regression (REQ-3159), 29 Dec, after every H6 commit
+Backend: one pytest process per file (`e1_tests/h6_regression.sh`): 30 files, 0 failed.
+
+| Area | Files | Result |
+|---|---|---|
+| Present chapters | pres1–4, app4_present_flat | 27 passed, 1 skipped |
+| Heart | hrt1, hrt1_gaps, card1 | 27 passed |
+| Summary / Confirm | conf2, conf3, sel1 | 30 passed |
+| PDF (3 books + health) | book1, book2, book3, pdfx, rel2_health | 35 passed |
+| TV | p5_tv_fixes, meas1_tv | 3 passed |
+| Copy | copy1, copy1x | 13 passed, 1 skipped |
+| EDIT1 | edit1, edit1_qa | 7 passed |
+| IND4 (switch ON) | ind4 | 8 passed |
+| Home H1–H4 + H6 | home1, home2, home3, home4, home6 | 63 passed |
+| Phone app checks | home5_api, app3_mobile | 5 passed |
+
+Browser: home1, home2 and home3 PASS. home4 PASS on every function. `fullpage` and `header_1024` each timed out once waiting 30 s for the first paint while the long runs were going, then passed when run again.
+
+Root causes found on the way, all test or data, not H6 code:
+1. **conf3 dry run**: it can't share a pytest process with an earlier event loop, so the runner now runs one file per process.
+2. **EDIT1 board delete**: FIX1's "Recently deleted" counted IND4's `deleted_at: "test-cleanup"` markers as dates. They sort above every ISO date and filled the 200 cap, so the test never reached its restore step and left an IND4 board deleted. Fixed: the query now takes real dates only (`fix1.py`). The test's board choice is also pinned to its own model.
+3. **IND4 copy test**: that leftover made the copy test fail before its Undo, which left a "Home 102" model on AQUA-102. Undone with the batch's own Undo.
+
+Tidy: Home designs are back to 6 per test family (a 6, b 6). `/tmp/hj5.stop` is present.
