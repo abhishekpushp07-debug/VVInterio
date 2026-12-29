@@ -97,7 +97,7 @@ async def payload(s):
         nm = await present2.names(s["unit_id"])
         name = ((f or {}).get("name") or "").replace(" family", "")
         return {"family": f"{name.split(' ')[-1] if name else 'Your'} family", "flat": nm.get("tower") or "", "project": nm.get("project"),
-                "flat_type": None, "designs": [], "hearts": [], "expires_at": s["expires_at"], "vv": True}
+                "flat_type": None, "designs": [], "hearts": [], "homes": await home_hearts(s), "expires_at": s["expires_at"], "vv": True}
     c = await SEL.context(s["family_id"], s["unit_id"])
     sel, f = c["sel"], c["f"]
     loved = [k for k, v in (sel.get("reactions") or {}).items() if v == "love"]
@@ -120,8 +120,17 @@ async def payload(s):
             "flat_type": (c["flat"].get("flat_type") or {}).get("bhk"), "designs": designs, "hearts": hearts, "expires_at": s["expires_at"]}
 
 
+async def home_hearts(s):
+    """HOME H2 REQ-3080: the family's hearted Home designs — picture, look name, space, colours. No prices, notes or staff fields."""
+    import home2
+    rows = [r async for r in db.card1_selections.find({"family_id": s["family_id"], "unit_id": s["unit_id"], "kind": "home"}, {"_id": 0, "key": 1, "room": 1, "title": 1, "asset_id": 1}).sort("at", 1)]
+    hd = await home2.details([r["key"] for r in rows])
+    return [{"title": r.get("title") or "Home design", "room": r.get("room"), "colours": [c["hex"] for c in (hd.get(r["key"]) or {}).get("colours") or []][:8],
+             "image": {"asset_id": r["asset_id"], "url": None} if r.get("asset_id") else None} for r in rows]
+
+
 def assets_of(p):
-    return {x["image"]["asset_id"] for x in p["designs"] + p["hearts"] if x.get("image") and x["image"].get("asset_id")}
+    return {x["image"]["asset_id"] for x in p["designs"] + p["hearts"] + p.get("homes", []) if x.get("image") and x["image"].get("asset_id")}
 
 
 @router.get("/public/share/{token}", summary="Public share page data: loved designs and hearted pictures for one flat. No prices, no staff names, no quantities. 410 once expired or revoked")

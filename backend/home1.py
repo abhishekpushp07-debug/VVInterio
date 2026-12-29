@@ -206,12 +206,15 @@ mod1.PACK_HOOKS.append(pack_rows)
 
 @router.get("/home1/meetings/{sid}", summary="HOME1: the meeting's Home site (the flat's model Home link) + whether InDesign shows")
 async def meeting_home(sid: str, user=Depends(viewer)):
+    return {"home": resolved(await session_model(sid)), "indesign": await indesign_in_meeting()}
+
+
+async def session_model(sid):
     s = await db.present_sessions.find_one({"id": sid}, {"_id": 0, "unit_id": 1})
     if not s:
         raise AppError(404, "Meeting not found")
     u = await db.units.find_one({"id": s.get("unit_id"), "vv1": True}, {"_id": 0, "model_id": 1}) if s.get("unit_id") else None
-    m = await db.models.find_one({"id": u["model_id"], "deleted_at": None, "archived": {"$ne": True}}, {"_id": 0}) if u and u.get("model_id") else None
-    return {"home": resolved(m), "indesign": await indesign_in_meeting()}
+    return await db.models.find_one({"id": u["model_id"], "deleted_at": None, "archived": {"$ne": True}}, {"_id": 0}) if u and u.get("model_id") else None
 
 
 TSITE = open(__file__.replace("home1.py", "home1_tsite.html")).read()

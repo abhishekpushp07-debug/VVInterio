@@ -28,6 +28,11 @@ def row(r, det, label=None, locked=False):
             "favourite": str(r["id"]).startswith("legacy-fav:"), "locked": bool(r.get("legacy")) or locked, "unavailable": bool(r.get("unavailable"))}
 
 
+def home_row(r, det, hd):
+    d = hd.get(r["key"]) or {}
+    return {**row(r, det, "Home design"), "room": r.get("room"), "home": {k: d.get(k) for k in ("id", "link", "story", "colours", "finishes", "source", "site_space")}}
+
+
 async def rooms_of(fid, uid):
     p = await present2.unit_pack(uid)
     lst = ((p or {}).get("spaces") or {}).get("list") or []
@@ -56,6 +61,8 @@ async def heart_data(fid, uid):
     lock = set() if vv else await mirrored(fid, uid)
     fill = await pre5.plan_filled(fid, uid) if vv else {}  # SEL1: what the vibe fills is not 'to choose'
     ids = {sp["id"] for sp in lst}
+    import home2
+    hd = await home2.details([r["key"] for r in rows if r.get("kind") == "home"])  # HOME H2: Home designs (picture, look, colours, finishes)
     out, total_missing = [], 0
     for sp in lst:
         mine = [r for r in rows if r.get("room_id") == sp["id"]]
@@ -92,11 +99,13 @@ async def heart_data(fid, uid):
         used |= {x["id"] for x in products}
         jewels = [row(r, det, "Home Jewels") for r in await hj3.jewel_rows(mine) if r["id"] not in used]  # HJ3: approved jewels only
         used |= {r["id"] for r in mine if r.get("kind") == "jewel"}
+        homes = [home_row(r, det, hd) for r in mine if r.get("kind") == "home" and r["id"] not in used]
+        used |= {x["id"] for x in homes}
         picks = [row(r, det, r.get("source"), r["key"] in lock) for r in mine if r["id"] not in used]
         n = len(mine)
         total_missing += len(missing)
         out.append({"id": sp["id"], "name": sp["name"], "size": pre5.size(sp) if vv else None, "looks": looks, "pattern": pattern, "patterns": extra_pats,
-                    "categories": cats, "products": products, "picks": picks, "jewels": jewels, "n": n, "to_choose": len(missing), "missing": missing})
+                    "categories": cats, "products": products, "picks": picks, "jewels": jewels, "homes": homes, "n": n, "to_choose": len(missing), "missing": missing})
     whole = [row(r, det, "Whole home", r["key"] in lock) for r in rows if not r.get("room_id") or r.get("room_id") not in ids]
     n_all = len(rows)
     return {"vv": vv, "rooms": out, "whole": {"id": None, "name": "Whole home", "items": whole, "n": len(whole)},
@@ -218,7 +227,7 @@ async def tv_heart(s):
     sps = []
     for sp in d["rooms"]:
         its = sp["looks"] + ([sp["pattern"]] if sp["pattern"] and sp["pattern"]["state"] != "missing" else []) + sp["patterns"] + \
-            [x for c in sp["categories"] for x in c["items"]] + sp["products"] + sp["picks"]
+            [x for c in sp["categories"] for x in c["items"]] + sp["products"] + sp["picks"] + sp.get("homes", [])
         sps.append({"id": sp["id"], "name": sp["name"], "n": sp["n"], "missing": [m["category"] for m in sp["missing"]], "items": [tv(i) for i in its]})
     if d["whole"]["items"]:
         sps.append({"id": "whole", "name": "Whole home", "n": d["whole"]["n"], "missing": [], "items": [tv(i) for i in d["whole"]["items"]]})

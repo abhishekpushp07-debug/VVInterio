@@ -92,6 +92,7 @@ document.addEventListener("click", function (e) {
   else if (b.dataset.c) { var c = cols().slice(); c[part] = +b.dataset.c; go({space: cur.space, look: cur.look, custom: c}); }
 });
 function jpeg(w) { var cv = document.getElementById("view"), o = document.createElement("canvas"); o.width = w; o.height = Math.round(cv.height * w / cv.width); o.getContext("2d").drawImage(cv, 0, 0, o.width, o.height); return o.toDataURL("image/jpeg", 0.9); }
+function noise(w, h) { var o = document.createElement("canvas"); o.width = w; o.height = h; var g = o.getContext("2d"), im = g.createImageData(w, h); for (var i = 0; i < im.data.length; i++) im.data[i] = (i % 4 === 3) ? 255 : (Math.random() * 256) | 0; g.putImageData(im, 0, 0); return o.toDataURL("image/png"); }  // TEST switch ?bigpic=1: > 8 MB
 function swatch(hex) { var o = document.createElement("canvas"); o.width = 240; o.height = 160; var g = o.getContext("2d"); g.fillStyle = hex; g.fillRect(0, 0, 240, 160); g.strokeStyle = "rgba(0,0,0,.15)"; for (var y = 0; y < 160; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(240, y + 8); g.stroke(); } return o.toDataURL("image/jpeg", 0.9); }
 window.addEventListener("message", function (e) {
   var d = e.data || {};
@@ -100,9 +101,11 @@ window.addEventListener("message", function (e) {
     if (Q.get("noreply")) return;
     var c = cols();
     var finishes = c.map(function (ci, i) { return i === 1 ? {where: PARTS[i], finish: COLOURS[ci][0] + " oak-look planks", swatch: swatch(COLOURS[ci][1])} : {where: PARTS[i], finish: COLOURS[ci][0] + " matt", hex: COLOURS[ci][1]}; });
-    var pic = Q.get("badpic") ? "data:text/plain;base64,SGVsbG8=" : jpeg(1600);
-    e.source.postMessage({vv: "home", v: 1, type: "design", reqId: d.reqId, space: space(), title: title(), story: document.getElementById("story").textContent, link: link(),
-      colours: c.map(function (ci, i) { return {part: PARTS[i], name: COLOURS[ci][0], hex: COLOURS[ci][1]}; }), finishes: finishes, picture: pic}, "*");
+    var pic = Q.get("badpic") ? "data:text/plain;base64,SGVsbG8=" : Q.get("bigpic") ? noise(2300, 1500) : jpeg(1600);
+    var reply = {vv: "home", v: 1, type: "design", reqId: d.reqId, space: space(), title: title(), story: document.getElementById("story").textContent, link: link(),
+      colours: c.map(function (ci, i) { return {part: PARTS[i], name: COLOURS[ci][0], hex: COLOURS[ci][1]}; }), finishes: finishes, picture: pic};
+    var src = e.source;
+    setTimeout(function () { src.postMessage(reply, "*"); }, 1000 * (parseFloat(Q.get("slow")) || 0));  // TEST switch: ?slow=<seconds>
   }
   if (d.type === "open" && typeof d.link === "string") { var i = d.link.indexOf("#"); go(parse(i >= 0 ? d.link.slice(i) : "")); }
 });
