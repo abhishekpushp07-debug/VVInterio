@@ -13,7 +13,7 @@ const usePhone = () => {
 };
 
 // SIM2 JRN-657 / INSP2: on a phone all 7 chapters show at once, 4 + 3 (no sideways scrolling)
-export function ChapterBar({ value, onChange, chapters, className, compact }) {  // HOME REQ-3075: compact = the slim icon row on a 1024 tablet's Home
+export function ChapterBar({ value, onChange, chapters, className, compact }) {  // compact = the icon + label row that fits one header row at 1024–1279 (every chapter)
   const phone = usePhone();
   if (!phone && !compact) return <Segmented value={value} onChange={onChange} testid="present-chapters" options={chapters.map((c) => ({ value: c.key, label: c.title }))} className={className} />;
   return <div className={`grid gap-1 ${compact && !phone ? `min-w-0 flex-1 ${className || ""}` : "w-full"}`} style={{ gridTemplateColumns: `repeat(${Math.max(6, chapters.length)}, minmax(0, 1fr))` }} role="tablist" data-testid="present-chapters">  {/* INSP5: one slim row on phones */}

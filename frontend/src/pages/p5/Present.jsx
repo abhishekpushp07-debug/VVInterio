@@ -39,6 +39,13 @@ function Untyped({ sid, k }) {
     <p className="mt-6 text-sm text-ink/55" data-testid={`chapter-${k}-vv-note`}>Your picks are saved above. The full {k === "summary" ? "book" : "list"} for this home is coming soon.</p></main>;
 }
 
+const MID = "(min-width: 1024px) and (max-width: 1279.98px)";
+function useMid() {  // a 1024 tablet / small laptop: the chapter tabs fit the header's single row
+  const [m, setM] = useState(() => window.matchMedia(MID).matches);
+  useEffect(() => { const q = window.matchMedia(MID); const f = () => setM(q.matches); q.addEventListener("change", f); return () => q.removeEventListener("change", f); }, []);
+  return m;
+}
+
 const ROOM_WISE = new Set(["home", "homesite", "pattern", "specific", "inspirational", "woa", "products", "jewels", "heart"]);  // NOTE2 REQ-2792
 const INSP = { pattern: "pattern", specific: "specific", inspirational: "inspirational", woa: "woa" };
 const noteStep = (s) => ({ flat: "home", home: "homesite", indesign: !s.sub || s.sub === "vibeboard" ? "vibe" : "indesign", inspiration: INSP[s.sub] || "pattern", jewels: "jewels",
@@ -64,6 +71,7 @@ export default function Present({ vv } = {}) {
   const [back, setBack] = useState(null);  // INSP2: the chapter staff jumped from with the top-bar Inspiration button
   const lastFocus = useRef({});
   const tvQ = useRef({ busy: false, next: null });
+  const mid = useMid();
   const [jw, setJw] = useState(false);  // HJ3: the Home Jewels chapter (approved jewels + Owner setting)
   useEffect(() => { jewelsOn().then(setJw); }, []);
   const [hm, setHm] = useState(undefined);  // HOME H1: the flat model's Home site + the "InDesign in meeting" switch
@@ -133,8 +141,8 @@ export default function Present({ vv } = {}) {
       {next && <link rel="prefetch" href={film?.thumbnail || "/"} />}
       <header className={`glass sticky top-3 z-20 flex flex-wrap items-center gap-2 rounded-[28px] px-2.5 py-1.5 sm:gap-3 sm:px-3 sm:py-2 transition-[padding] duration-300 lg:rounded-full ${compact ? "!py-1.5" : ""}`} data-testid="present-header" data-compact={compact ? "true" : "false"}>
         <BrandMark className="h-9 w-9" testid="present-brand-mark" />
-        <ChapterBar value={s.chapter} onChange={goChapter} chapters={chapters} className="min-w-0 basis-full xl:basis-auto xl:flex-1" />  {/* IND2: own row below 1280 (VVC2 tablet bar) for every family */}
-        <span className="ml-auto flex items-center gap-2">{step && !homePage && <NotesButton sid={sid} step={step} room={noteRoom} roomWise={ROOM_WISE.has(step)} />}<QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className="max-sm:sr-only">Inspiration</span></QuietButton>
+        <ChapterBar value={s.chapter} onChange={goChapter} chapters={chapters} compact={mid} className={mid ? "" : "min-w-0 basis-full xl:basis-auto xl:flex-1"} />  {/* IND2: own row below 1024; HOME #3 fix 2: one row (icon + label tabs) at 1024–1279 on every chapter */}
+        <span className="ml-auto flex items-center gap-2">{step && !homePage && <NotesButton sid={sid} step={step} room={noteRoom} roomWise={ROOM_WISE.has(step)} />}<QuietButton onClick={() => { const cur = live.current || s.chapter; if (cur !== "inspiration") { setBack(cur); patch({ chapter: "inspiration" }); } }} className="max-sm:min-h-[40px] max-sm:px-3" data-testid="present-inspiration-btn"><Images className="h-4 w-4" /><span className="max-sm:sr-only lg:max-xl:sr-only">Inspiration</span></QuietButton>
         <StaffMenu s={s} fid={f.id} unitId={flat?.unit_id} patch={patch} showTv={showTv} staff={["Owner", "Designer"].includes(user?.role)} />
         <PrimaryButton onClick={finish} className="whitespace-nowrap max-sm:min-h-[40px] max-sm:px-4" data-testid="end-meeting-btn">End meeting</PrimaryButton></span>
       </header>
