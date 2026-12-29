@@ -15,6 +15,7 @@ import { CopyButton } from "./copy1";
 import { RecentlyDeleted, SavedPill, StillToAdd, useItemsChanged } from "./fix1Parts";
 import { LinkPreview, ModelGallery } from "./galStudio";
 import { InDesignType } from "./ind2Parts";
+import { HomeLinkBox } from "./homeLink";
 
 function Walk({ m, onSaved, reload }) {
   const [url, setUrl] = useState(m.walkthrough?.url || "");
@@ -135,6 +136,7 @@ export default function VvModel() {
         {m.can_edit && <RecentlyDeleted mid={m.id} />}
         {m.can_edit && <ModelPdfs mid={m.id} />}
         <Walk key={`w${m.walkthrough?.url}`} m={m} onSaved={setM} reload={load} />
+        <HomeLinkBox key={`h${m.changes?.map((c) => c.id + (c.undone_at || "")).join()}`} m={m} />
         <Gallery key={`g${m.gallery_url}`} m={m} onSaved={setM} reload={load} />
         <section className="glass rounded-[24px] p-6" data-testid="vv-model-plans"><h2 className="mb-4 text-base font-semibold md:text-lg">Plans</h2>
           <div className="grid gap-4 sm:grid-cols-2"><Plan m={m} kind="2d" onSaved={setM} reload={load} /><Plan m={m} kind="3d" onSaved={setM} reload={load} /></div></section>

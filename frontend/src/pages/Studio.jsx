@@ -7,6 +7,7 @@ import { PageHead, PrimaryButton, QuietButton } from "../components/glass";
 import { WhereBanner } from "./studio/Sto3Panel";
 import { Denied, Label, inputCls } from "./People";
 import { Toggle } from "../components/kit";
+import { InDesignInMeeting } from "./studio/InDesignInMeeting";
 
 function MeetingPrices() {
   const [on, setOn] = useState(null);
@@ -98,6 +99,7 @@ export default function Studio() {
         <WhereBanner testid="studio-sto3-where" />
         <MeetingPrices />
         <PdfInMeeting />
+        <InDesignInMeeting />
         <NewDesignBook />
         <FcSwap />
         <section>

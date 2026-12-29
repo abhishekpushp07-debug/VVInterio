@@ -7,6 +7,7 @@ import { useAuth } from "../../lib/auth";
 import { PageHead } from "../../components/glass";
 import { SafeImg } from "../../components/SafeImg";
 import { BookHealth } from "./BookHealth";
+import { InDesignInMeeting } from "./InDesignInMeeting";
 
 // LIVE1 P4 + P6: Studio → Missing pictures (Owner, Designer) with Re-upload / Mark as gone, the Studio home banner, and the Owner's Live setup page
 const when = (s) => (s ? new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "");
@@ -78,6 +79,7 @@ export function LiveSetup() {
   return <div className="max-w-3xl space-y-6" data-testid="live-setup">
     <PageHead eyebrow={`${d.label} · build ${String(d.version).slice(0, 8)}`} title="Live setup"><p className="max-w-2xl text-sm text-ink/60">Each step ticks by itself from what this site really has.</p></PageHead>
     {user?.role === "Owner" && <BookHealth />}
+    {user?.role === "Owner" && <InDesignInMeeting testid="live-indesign-in-meeting" />}
     <ol className="space-y-2">{d.steps.map((s, i) => <li key={s.id} className="flex min-w-0 flex-wrap items-center gap-3 rounded-2xl bg-white/60 px-4 py-3" data-testid={`live-step-${s.id}`}>
       <span className="text-xs font-semibold tabular-nums text-ink/40">{String(i + 1).padStart(2, "0")}</span>
       {s.done ? <Check className="h-5 w-5 shrink-0 text-[#1E5B2E]" data-testid={`live-step-${s.id}-done`} /> : <Circle className="h-5 w-5 shrink-0 text-ink/30" data-testid={`live-step-${s.id}-todo`} />}
