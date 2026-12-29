@@ -104,7 +104,7 @@ def model_b(p, w, h):
     edit = fr.locator("#edit").is_visible()
     title = pg.inner_text('[data-testid="home-title"]')
     out.append({f"B-{w}": {"palette": [t0, t1], "lock": [l0, l1], "customise": edit, "header": title, "errors": errs}})
-    assert t0 != t1 and l0 != l1 and edit and title == "Home" and not errs
+    assert t0 != t1 and l0 != l1 and edit and title.startswith("Home") and not errs  # the Owner added VV Connect to OLIVE on 29 Dec → "Home · <space> · <look>"
     fit_ok(pg, f"B-{w}")
     b.close()
 
@@ -112,6 +112,7 @@ def model_b(p, w, h):
 def no_home(p):
     b, c, pg, errs = ctx_for(p, 1280, 800)
     for k, path in (("c", FX["c"]["meet"]), ("noflat", FX["noflat"]["present"])):
+        c.request.patch(f"{BASE}/api/present/{FX[k]['session']}", data={"chapter": "welcome"})  # a meeting left on Home keeps that tab while it is open
         pg.goto(f"{BASE}{path}")
         txt = bar(pg)
         assert "\nHome\n" not in f"\n{txt}\n" and "InDesign" not in txt, (k, txt)

@@ -160,14 +160,45 @@ def misbehaving_sites(p):
     b.close()
 
 
-def olive_fallback(p):
+def olive_capture(p):  # the real OLIVE site now speaks VV Connect (added by the Owner): ♥ → capture → saved
+    b, c, pg, errs = ctx_for(p, 1280, 800)
+    pg.goto(f"{BASE}/vv/models/{B['model']}")  # the model page's Connected check now finds OLIVE's spaces
+    pg.locator('[data-testid="vv-home-check-again"]').click()
+    pg.wait_for_selector('[data-testid="vv-home-connected"]', timeout=20000)
+    chk = pg.inner_text('[data-testid="vv-home-connected"]')
+    sp = pg.inner_text('[data-testid="vv-home-spaces"]').replace("\n", " | ")
+    open_home(pg, B["session"])
+    fr = pg.frame_locator('[data-testid="home-frame"]')
+    fr.locator("#grid button.palette").nth(7).click()
+    pg.wait_for_timeout(800)
+    clear_overlap(pg, "OLIVE connected 1280")
+    if pg.get_attribute('[data-testid="home-heart"]', "data-state") != "filled":
+        pg.locator('[data-testid="home-heart"]').click()
+    try:
+        pg.wait_for_selector('[data-testid="home-heart"][data-state="filled"], [data-testid="home-which-space"]', timeout=20000)
+    except Exception:
+        raise AssertionError(f"OLIVE ♥: {pg.locator('[data-testid=home-heart-error]').all_inner_texts()}")
+    if pg.locator('[data-testid="home-which-space"]').count():
+        pg.locator('[data-testid^="home-which-space-"]').first.click()
+        pg.wait_for_selector('[data-testid="home-heart"][data-state="filled"]', timeout=20000)
+    d = c.request.get(f"{BASE}/api/home2/{B['session']}/designs").json()["designs"]
+    cap = [x for x in d if x["source"] == "capture"]
+    out.append({"OLIVE check": chk, "OLIVE spaces": sp, "OLIVE capture": pg.get_attribute('[data-testid="home-heart"]', "aria-label"), "colours": len(cap[-1]["colours"]), "finishes": len(cap[-1]["finishes"]), "errors": errs})
+    assert cap and cap[-1]["picture_asset"] and not errs
+    b.close()
+
+
+def olive_fallback(p):  # an unconnected site (T-site ?silent=1 stands in, since OLIVE is connected now) → Add screenshot
     png = io.BytesIO()
     Image.new("RGB", (1400, 900), (120, 140, 110)).save(png, "PNG")
+    silent = f"{TS}?silent=1#living/1"
     for w, h in ((1280, 800), (1024, 768), (390, 844)):
         b, c, pg, errs = ctx_for(p, w, h)
+        c.request.put(f"{BASE}/api/vv/models/{B['model']}/home-link", data={"url": silent})
+        c.request.put(f"{BASE}/api/vv/models/{B['model']}/home-link/check", data={"url": silent, "connected": False, "spaces": []})
         open_home(pg, B["session"], connected=False)
         pg.wait_for_selector('[data-testid="home-loading"]', state="detached", timeout=25000)
-        clear_overlap(pg, f"OLIVE {w}")
+        clear_overlap(pg, f"unconnected {w}")
         pg.locator('[data-testid="home-heart"]').click()
         pg.wait_for_selector('[data-testid="home-shot"]')
         pg.set_input_files('[data-testid="home-shot-file"]', files=[{"name": "IMG_2041.HEIC", "mimeType": "image/heic", "buffer": b"\x00\x00\x00\x18ftypheic"}])
@@ -177,7 +208,8 @@ def olive_fallback(p):
         pg.fill('[data-testid="home-shot-name"]', f"Final living {w}")
         pg.click('[data-testid="home-shot-save"]')
         pg.wait_for_selector('[data-testid="home-shot"]', state="detached", timeout=20000)
-        out.append({f"OLIVE {w}": "screenshot saved", "errors": errs})
+        out.append({f"unconnected {w}": "screenshot saved", "errors": errs})
+        c.request.put(f"{BASE}/api/vv/models/{B['model']}/home-link", data={"url": FX["olive"]})
         assert not errs, errs
         b.close()
 
@@ -225,7 +257,7 @@ def tower_link(p):  # REQ-3082 / JRN-2292
         inp.scroll_into_view_if_needed()
         inp.fill(FX["olive"])
         inp.press("Enter")
-        pg.wait_for_selector('[data-testid="vv-tower-home-link"] [data-testid="vv-home-not-connected"]', timeout=20000)
+        pg.wait_for_selector('[data-testid="vv-tower-home-link"] [data-testid="vv-home-not-connected"], [data-testid="vv-tower-home-link"] [data-testid="vv-home-connected"]', timeout=20000)
         pg.goto(f"{BASE}/vv/models/{C['model']}")
         pg.wait_for_selector('[data-testid="vv-home-inherited"]', timeout=30000)
         txt = pg.inner_text('[data-testid="vv-home-inherited"]')
@@ -241,6 +273,7 @@ def tower_link(p):  # REQ-3082 / JRN-2292
         assert not errs, errs
     finally:
         c.request.delete(f"{BASE}/api/vv/towers/{tid}/home-link")
+        c.request.patch(f"{BASE}/api/present/{C['session']}", data={"chapter": "welcome"})
     b.close()
 
 
@@ -248,7 +281,7 @@ if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:]]
-            for f in (tower_link, tsite_sizes, menu_remove_and_which_space, misbehaving_sites, olive_fallback, heart_page_and_share):
+            for f in (tower_link, tsite_sizes, menu_remove_and_which_space, misbehaving_sites, olive_fallback, olive_capture, heart_page_and_share):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))
