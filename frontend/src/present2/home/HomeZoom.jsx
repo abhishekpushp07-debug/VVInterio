@@ -28,6 +28,6 @@ export function HomeZoom({ sid, home, frame, dark }) {
       <button type="button" onClick={go} aria-label={err} className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-white/80 px-3 text-ink" data-testid="home-zoom-retry"><RefreshCw className="h-3.5 w-3.5" />Retry</button></span>}
     <button type="button" onClick={go} disabled={busy} aria-label="Zoom — see this design bigger" aria-busy={busy}
       className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors duration-150 disabled:opacity-60 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C6E9E] focus-visible:ring-offset-2 ${dark ? "bg-white/15 text-white hover:bg-white/25" : "bg-white/70 text-ink ring-1 ring-ink/10 hover:bg-white"}`} data-testid="home-zoom">
-      {busy ? <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : <ZoomIn className="h-4 w-4" />}<span className="max-md:sr-only">Zoom</span></button>
+      {busy ? <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : <ZoomIn className="h-4 w-4" />}<span className="max-xl:sr-only">Zoom</span></button>
   </>;
 }

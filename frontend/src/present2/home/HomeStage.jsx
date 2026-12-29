@@ -99,13 +99,14 @@ export function HomeStage({ home, sid, openLink, active = true, tail = null, onS
   return <main ref={wrap} style={active && !full ? { height: `calc(100dvh - ${top}px)` } : undefined}
     className={full ? "fixed inset-0 z-[150] flex flex-col bg-ink" : `-mx-5 flex flex-col overflow-hidden bg-paper lg:-mx-10 ${active ? "" : "pointer-events-none invisible fixed inset-0 -z-10 h-[100dvh]"}`}
     aria-hidden={active ? undefined : true} inert={!active} data-testid={active ? "chapter-home" : "chapter-home-standby"} data-active={active ? "true" : "false"}>
-    <div className={`flex h-12 shrink-0 items-center gap-2 px-5 lg:px-10 ${full ? "text-white" : "border-b border-ink/10"}`} data-testid="home-bar">
+    <div className={`flex shrink-0 px-5 lg:px-10 ${tabs.length ? "flex-col lg:h-12 lg:flex-row lg:items-center lg:gap-2" : "h-12 items-center gap-2"} ${full ? "text-white" : "border-b border-ink/10"}`} data-testid="home-bar">
       {tabs.length > 0 ? <><h1 className="sr-only" data-testid="home-title">{title(st)}</h1>
-        <nav className="-mb-px flex min-w-0 flex-1 gap-5 self-stretch overflow-x-auto [scrollbar-width:none] sm:gap-6" aria-label="Rooms" data-testid="home-room-tabs">{tabs.map((x) => { const on = st?.space?.id === x.id;
+        <nav className={`-mb-px flex min-w-0 gap-5 overflow-x-auto [scrollbar-width:none] max-lg:h-11 max-lg:border-b sm:gap-6 lg:flex-1 lg:self-stretch ${full ? "max-lg:border-white/15" : "max-lg:border-ink/10"}`} aria-label="Rooms" data-testid="home-room-tabs">{tabs.map((x) => { const on = st?.space?.id === x.id;
           return <button key={x.id} type="button" onClick={() => pickSpace(x.id)} aria-current={on ? "true" : undefined}
             className={`-mb-px shrink-0 whitespace-nowrap border-b-2 text-sm font-semibold transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C6E9E] ${on ? (full ? "border-white text-white" : "border-[var(--vv-red,#1F2A37)] text-ink") : (full ? "border-transparent text-white/60 hover:text-white" : "border-transparent text-ink/45 hover:text-ink/80")}`}
             data-testid={`home-room-${x.id}`} data-active={on ? "true" : "false"}>{x.name}</button>; })}</nav></>
         : <><span className="flex-1 sm:hidden" aria-hidden="true" /><h1 className={`min-w-0 flex-1 truncate font-serif text-base max-sm:sr-only sm:text-lg md:text-xl ${full ? "text-white" : "text-ink"}`} data-testid="home-title">{title(st)}</h1></>}
+      <div className={`flex shrink-0 items-center gap-2 ${tabs.length ? "h-12 justify-end lg:h-auto" : "contents"}`} data-testid="home-actions">
       {active && tail}
       {sid && !home.connected && !home.blocked && <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink/5 px-2.5 py-1 text-xs font-medium text-ink/65" title={NOT_CONNECTED} data-testid="home-not-connected">
         <Info className="h-3.5 w-3.5" aria-hidden="true" /><span className="max-lg:sr-only">{NOT_CONNECTED}</span></span>}  {/* REQ-3104: staff only (the TV never mounts this stage) */}
@@ -113,8 +114,8 @@ export function HomeStage({ home, sid, openLink, active = true, tail = null, onS
       {sid && !home.blocked && <HomeHeart sid={sid} home={home} st={st?.link ? st : null} frame={frame} dark={full} />}
       <button type="button" onClick={toggleFull} aria-label={full ? "Close full screen" : "Full screen"}
         className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C6E9E] focus-visible:ring-offset-2 ${full ? "bg-white text-ink hover:bg-white/85" : "bg-white/70 text-ink ring-1 ring-ink/10 hover:bg-white"}`} data-testid={full ? "home-fullscreen-close" : "home-fullscreen"}>
-        {full ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}<span className="max-lg:sr-only">{full ? "Close full screen" : "Full screen"}</span></button>
-    </div>
+        {full ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}<span className="max-xl:sr-only">{full ? "Close full screen" : "Full screen"}</span></button>
+    </div></div>
     <div className="relative min-h-0 w-full flex-1" data-testid="home-stage" data-full={full ? "true" : "false"}>
       {home.blocked ? <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center" data-testid="home-blocked">  {/* REQ-3102: staff only; the TV gets no Home */}
         <p className="max-w-xl font-serif text-2xl text-ink md:text-3xl">{HOME_BLOCKED}</p>
