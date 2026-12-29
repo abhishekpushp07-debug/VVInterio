@@ -54,13 +54,18 @@ STAFF_NOTES = ("Owner", "Consultant", "Front desk", "Designer", "Estimator")
 async def confirmed(fid: str, user=Depends(current_user)):
     out = []
     jobs = {j["version_id"]: j async for j in db.meet3_pdf_jobs.find({"family_id": fid}, {"_id": 0}).sort("started_at", 1)}
-    async for v in db.pre5_versions.find({"family_id": fid}, {"_id": 0, "id": 1, "unit_id": 1, "n": 1, "at": 1, "by": 1, "counts": 1, "pdf_path": 1, "pdf_pages": 1, "pdfs": 1, "notes2": 1}).sort("n", -1):
+    import home3
+    vs = [v async for v in db.pre5_versions.find({"family_id": fid}, {"_id": 0, "id": 1, "unit_id": 1, "n": 1, "at": 1, "by": 1, "counts": 1, "pdf_path": 1, "pdf_pages": 1, "pdfs": 1, "notes2": 1, "home": 1}).sort("n", -1)]
+    for i, v in enumerate(vs):
         j = jobs.get(v["id"])
+        older = next((o for o in vs[i + 1:] if o["unit_id"] == v["unit_id"]), None)
+        hm = {"home": [{k: b.get(k) for k in ("key", "room", "title", "picture_asset", "colours", "note")} for b in v["home"]],
+              "home_changes": home3.changes(v["home"], older["home"]) if older and older.get("home") is not None else None} if v.get("home") is not None else {}  # HOME H3 REQ-3085/3086
         revs = ([{"rev": 1, "at": v["at"], "pages": v.get("pdf_pages"), "original": True}] if v.get("pdf_path") else []) + \
                [{"rev": p["rev"], "at": p["at"], "by": p.get("by"), "pages": p.get("pages"), "design": p.get("design"), "missing": p.get("missing")} for p in v.get("pdfs") or []]
         out.append({"kind": "meeting", "id": v["id"], "unit_id": v["unit_id"], "label": f"Version {v['n']}", "n": v["n"], "at": v["at"], "by": v["by"], "counts": v.get("counts"),
                     "pdf": _state(v, j), "revisions": revs, "job": j and {k: j.get(k) for k in ("id", "state", "stage", "ref", "error", "started_at")},
-                    **({"notes2": v["notes2"]} if v.get("notes2") and user["role"] in STAFF_NOTES else {})})  # NOTE2: the version's frozen notes (staff only)
+                    **({"notes2": v["notes2"]} if v.get("notes2") and user["role"] in STAFF_NOTES else {}), **hm})  # NOTE2: the version's frozen notes (staff only)
     async for s in db.selections.find({"family_id": fid}, {"_id": 0, "unit_id": 1, "versions": 1}):
         for x in reversed(s.get("versions") or []):
             out.append({"kind": "selection", "id": x["ref"], "unit_id": s.get("unit_id"), "label": f"Selection {x['ref']}", "n": x.get("v"), "at": x["at"], "by": x.get("by"),
@@ -214,6 +219,14 @@ async def book_health(user=Depends(owner_only("Book health is for the Owner only
         back, _ = get_object(put["path"])
         return (back == body, "Saved and read back a test file" if back == body else "The test file came back different")
     out.append(await run_in_threadpool(_check, "Storage", storage))
+
+    def home_sample():  # HOME H3: a Home design line prints in the plain summary (the last fallback) with its colours' names
+        import bookplain
+        snap = {"spaces": [{"name": "Living room", "size": "", "looks": [], "pattern": {"state": "missing"}, "categories": [], "extras": [],
+                            "homes": [{"title": "Sample Home design", "colours": ["#2D7F7A"]}]}], "whole": [], "missing": []}
+        data = bookplain.render({"n": 0, "at": now_iso(), "snapshot": snap}, "Health", "")
+        return (data[:4] == b"%PDF", "A sample Home design prints in the selection summary")
+    out.append(await run_in_threadpool(_check, "Home design sample", home_sample))
 
     v = await db.pre5_versions.find_one({}, {"_id": 0}, sort=[("at", -1)]) or {
         "id": "health", "family_id": "health", "unit_id": None, "n": 0, "at": now_iso(), "lst": [], "rich": None, "notes2": [],

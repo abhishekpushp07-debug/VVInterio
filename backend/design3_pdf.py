@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import requests
 from PIL import Image
+from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.utils import ImageReader, simpleSplit
 from reportlab.pdfbase import pdfmetrics
@@ -85,6 +86,7 @@ class Pics:
                 if p.get(k):
                     need.add((p[k], "big"))
             need |= {(a, "small") for a in p.get("heroes") or []}
+            need |= {(f["swatch"], "small") for f in (p.get("home") or {}).get("finishes") or [] if f.get("swatch")}  # HOME H3
             for i in p.get("items") or []:
                 if i.get("asset_id") or i.get("img"):
                     need.add((i.get("asset_id") or i["img"], "small"))
@@ -145,6 +147,15 @@ def heroes(book, pics):
         if "heroes" not in p:
             continue
         p["hero"] = None
+        hh = p.get("home_hero")  # HOME H3 REQ-3087/3088: the latest Home design is this room's hero; unreadable → "Picture to follow"
+        if hh:
+            im = pics.get(hh, "small")
+            if im is None:
+                p["to_follow"] = True
+            else:
+                used.append(dhash(im))
+                p["hero"] = hh
+            continue
         for a in p["heroes"]:
             im = pics.get(a, "small")
             if im is None or flat(im):
@@ -380,7 +391,7 @@ def room(c, b, p, pics, fallback):
     else:
         c.setFillColorRGB(*CARD)
         c.rect(0, 0, x0, H, stroke=0, fill=1)
-        txt(c, p["title"], x0 / 2, H / 2, "D3SerifIt", 30, MUTED, x0 - 80, 32, 2, "center")
+        txt(c, "Picture to follow" if p.get("to_follow") else p["title"], x0 / 2, H / 2, "D3SerifIt", 30, MUTED, x0 - 80, 32, 2, "center")
     x, cw = x0 + 40, W - M - (x0 + 40)
     eyebrow(c, p["eyebrow"], x, H - 66, BRASS)
     y = txt(c, p["title"], x, H - 104, "D3Serif", 30, INK, cw, 31, 2)
@@ -391,12 +402,31 @@ def room(c, b, p, pics, fallback):
     if p.get("look"):
         eyebrow(c, "The look", x, y)
         y = txt(c, p["look"], x, y - 15, "D3SerifIt", 13.5, INK, cw, 15, 2) - 12
+    hm = p.get("home") or {}
+    if hm.get("story"):
+        y = txt(c, hm["story"], x, y + 4, "D3Sans", 8.2, MUTED, cw, 11, 3) - 12
     sw = p.get("swatches") or (dominant(im) if im else [])
     fallback[p["title"]] = sw
     if sw:
         eyebrow(c, "Palette", x, y)
         swatches(c, sw[:6], x, y - 22, 11, cw / 6)
         y -= 70
+    if hm.get("finishes"):
+        eyebrow(c, "Finishes", x, y)
+        y -= 14
+        for f in hm["finishes"][:5]:
+            si = pics.get(f["swatch"], "small") if f.get("swatch") else None
+            if si:
+                c.saveState()
+                clip_round(c, x, y - 11, 22, 15, 3)
+                fill(c, si, x, y - 11, 22, 15)
+                c.restoreState()
+            else:
+                c.setFillColor(HexColor(f.get("hex") or "#DDD5C8"))
+                c.roundRect(x, y - 11, 22, 15, 3, stroke=0, fill=1)
+            txt(c, " · ".join(z for z in (f.get("where"), f.get("finish")) if z), x + 30, y - 7, "D3Sans", 8, INK, cw - 30, 10, 1)
+            y -= 20
+        y -= 6
     if p.get("materials"):
         eyebrow(c, "Materials", x, y)
         y = txt(c, " · ".join(p["materials"]), x, y - 14, "D3Sans", 8.5, INK, cw, 12, 3) - 12
@@ -559,6 +589,7 @@ def render(book, paths):
     pics = Pics(paths)
     pics.want(b)
     missing, fallback = list(book.get("missing_pictures") or []), {}
+    missing += [f"{p['title']} · {(p.get('home') or {}).get('title') or 'Home design'} (Home design picture)" for p in b["pages"] if p.get("to_follow")]
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=(W, H))
     c.setTitle(f"{book['family']} — {book['title']}")

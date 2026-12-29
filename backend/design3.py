@@ -213,6 +213,9 @@ async def compose(v):  # noqa: C901
         return out
 
     async def section(title, eyebrow, room_id, cards, size=("", ""), gal=None, gal_more=()):
+        hm = hb.get(room_id) or []  # HOME H3 (versions frozen with Home blocks only): its cards first, the latest one is the room's hero
+        cards = [card({"key": x["key"], "title": x["title"], "asset_id": x.get("picture_asset")}, "Home design", "Home",
+                      details=" · ".join(c.get("name") or c["hex"] for c in x.get("colours") or []) or None, note=x.get("note"), room=title) for x in reversed(hm)] + cards
         looks = [c for c in cards if c["category"] == "Look"]
         looks = [c for c in reversed(looks) if str(c.get("key") or "").startswith("hboard:")] + [c for c in looks if not str(c.get("key") or "").startswith("hboard:")]  # IND4: latest Home ♥ board first
         photos = [c["asset_id"] for c in cards if c["asset_id"] and c["category"] in ("Look", "Inspiration")]
@@ -226,8 +229,15 @@ async def compose(v):  # noqa: C901
         for c in cards:
             if not (c["asset_id"] or c["img"]):
                 missing.append(f"{title} · {c['title']}")
-        pages = [{"kind": "d3_room", "eyebrow": eyebrow, "title": title, "ftin": size[0], "metres": size[1], "heroes": cands, "look": (first or {}).get("title"),
-                  "swatches": sw, "materials": mats[:6], "notes": notes, "count": len(rest)}]
+        if hm:  # REQ-3087: latest Home design → latest IND4 board → today's rule; its look, story, colours and finishes on the room page
+            last = hm[-1]
+            sw = [c for c in _pal(last.get("colours"))] + [c for c in sw if c["hex"] not in {x["hex"].upper() for x in last.get("colours") or [] if x.get("hex")}]
+            mats = list(dict.fromkeys([f["finish"] for f in last.get("finishes") or [] if f.get("finish")] + mats))
+        pages = [{"kind": "d3_room", "eyebrow": eyebrow, "title": title, "ftin": size[0], "metres": size[1], "heroes": cands, "look": (hm[-1]["title"] if hm else (first or {}).get("title")),
+                  "swatches": sw[:8], "materials": mats[:6], "notes": notes, "count": len(rest),
+                  **({"home_hero": hm[-1].get("picture_asset") or f"missing:{hm[-1]['key']}",
+                      "home": {"title": hm[-1]["title"], "story": (hm[-1].get("story") or "")[:300],
+                               "finishes": [{"where": f.get("where"), "finish": f.get("finish"), "hex": f.get("hex"), "swatch": f.get("swatch_asset")} for f in hm[-1].get("finishes") or []]}} if hm else {})}]
         for j, ch in enumerate(chunks(rest, PER_ITEMS)):
             pages.append({"kind": "d3_items", "eyebrow": f"{title} · the details", "title": title + (" (continued)" if j else ""), "items": ch})
         return pages, {"name": title, "swatches": sw, "materials": mats[:6]}
@@ -240,6 +250,8 @@ async def compose(v):  # noqa: C901
         home = [{"kind": "d3_home", "title": "Your home", "flat": " · ".join(y for y in (place, ftype, nm.get("floor")) if y), "plan": plan, "rooms": rooms_t}]
         home += [{"kind": "d3_plan", "title": p["title"], "asset_id": p["asset_id"]} for p in await book2.plan_pages(uid) if p["asset_id"] != plan]
         sections.append(("Your home", home))
+    import home3
+    hb = home3.by_room(v.get("home"))
     colours = []
     whole = h["whole"]["items"]
     wc = ([card(i, "Look", i.get("source") or "InDesign", note=note_of(i), room="Whole home") for i in whole if i.get("kind") in book2.LOOKS] if on("indesign") else []) + \
@@ -252,7 +264,7 @@ async def compose(v):  # noqa: C901
     for i, sp in enumerate(rooms):
         rp = pl.get(sp["id"]) or {"products": []}
         cs = room_cards(sp, rp, sp["name"])
-        if not cs and not nts.get(sp["id"]) and not step_room.get(sp["id"]) and not (on("rooms") or on("indesign")):
+        if not cs and not hb.get(sp["id"]) and not nts.get(sp["id"]) and not step_room.get(sp["id"]) and not (on("rooms") or on("indesign")):
             continue
         pg, col = await section(book2.short(sp["name"], 44), f"Room {i + 1:02d} of {len(rooms):02d}", sp["id"], cs, size_of.get(sp["id"], ("", "")), gallery.get(sp["name"]))
         sections.append((book2.short(sp["name"], 44), pg))
@@ -300,7 +312,8 @@ async def compose(v):  # noqa: C901
 async def paths(book):
     """asset id → {big: hero / plan file, small: card file} for every picture of the book."""
     ids = {a for p in book["pages"] for a in p.get("heroes") or []} | {p.get("plan") for p in book["pages"]} | {p.get("asset_id") for p in book["pages"]} | \
-          {i.get("asset_id") for p in book["pages"] for i in p.get("items") or []}
+          {i.get("asset_id") for p in book["pages"] for i in p.get("items") or []} | {p.get("home_hero") for p in book["pages"]} | \
+          {f.get("swatch") for p in book["pages"] for f in (p.get("home") or {}).get("finishes") or []}  # HOME H3
     ids.discard(None)
     out = {}
     async for a in db.assets.find({"id": {"$in": list(ids)}}, {"_id": 0, "id": 1, "variants": 1}):

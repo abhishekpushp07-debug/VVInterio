@@ -33,6 +33,7 @@ def rows_of(sp):
         for i in items:
             out.append((c.get("name") or i.get("category") or "Item", i.get("title") or "Product", LABEL.get(i.get("state"), "")))
     out += [(x.get("category") or "Also chosen", x.get("title") or "Item", "Chosen") for x in sp.get("extras") or []]
+    out += [("Home design", x.get("title") or "Home design", "Chosen") for x in sp.get("homes") or []]  # HOME H3
     return out
 
 

@@ -214,6 +214,12 @@ async def vv_rich(fid, uid, lst, n=None, at=None, draft=False, frozen=None):  # 
         for upid, rs in pdfs.items():
             pages += note1.pages_of(f"From your PDF · {short(note1.mask(ups.get(upid) or 'PDF'), 50)}",
                                     [f"{r['title']} — {r['room']} · {r['category']} · p.{r['pdf_page']}" for r in sorted(rs, key=lambda x: x["pdf_page"])], 1, eyebrow)
+    if on(opts, "rooms") and x.get("home"):  # HOME H3 REQ-3066: versions frozen with Home blocks list them by space and name (older versions: unchanged)
+        hg = {}
+        for hb in x["home"]:
+            hg.setdefault(short(hb.get("room") or "Whole home", 40), []).append({"title": short(hb["title"]), "asset_id": hb.get("picture_asset"), "label": "Home design",
+                                                                               "details": " · ".join(c.get("name") or c["hex"] for c in hb.get("colours") or [])[:120] or None, "state": "picked"})
+        pages += loved_pages("Home designs", list(hg.items()), eyebrow)
     if on(opts, "inspiration"):
         gs = [(sp["name"], [i for i in sp["picks"] if i.get("kind") not in LOOKS]) for sp in rooms]
         gs.append(("Whole home", [i for i in h["whole"]["items"] if i.get("kind") not in LOOKS]))
