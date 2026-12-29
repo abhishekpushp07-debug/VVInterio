@@ -161,3 +161,13 @@ async def problem(sid: str, b: ProblemIn, user=Depends(home1.viewer)):
     r = home2.ref()
     logging.getLogger("vv.home4").error("HOME4 %s · meeting %s · %s · Ref %s", PROBLEMS[b.kind], sid, (b.url or "")[:200], r)
     return {"ref": r}
+
+
+FONTS_CSS = """/* VV Interio presentation fonts for VV Connect sites (Owner feedback #3, REQ-3125) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap');
+"""
+
+
+@router.get("/home4/fonts.css", summary="HOME4: our presentation fonts as a stylesheet any Home site may load (CORS *)", include_in_schema=False)
+async def fonts_css():
+    return Response(FONTS_CSS, media_type="text/css", headers={"Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=86400"})
