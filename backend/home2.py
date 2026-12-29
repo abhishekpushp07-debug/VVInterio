@@ -282,3 +282,13 @@ class FailIn(BaseModel):
 async def set_fail(b: FailIn, user=Depends(owner_only("Only the Owner can use test switches"))):
     await db.settings.update_one({"id": "home2_test"}, {"$set": {"fail_save": b.fail_save, "at": now_iso()}}, upsert=True)
     return {"fail_save": b.fail_save}
+
+
+class FreezeFailIn(BaseModel):
+    fail_freeze: bool
+
+
+@router.put("/test/freeze-fail-switch", summary="HOME3 TEST-ONLY (Owner): make the Home part of the next Confirm fail (REQ-3084 check)", include_in_schema=False)
+async def set_freeze_fail(b: FreezeFailIn, user=Depends(owner_only("Only the Owner can use test switches"))):
+    await db.settings.update_one({"id": "home3_test"}, {"$set": {"fail_freeze": b.fail_freeze, "at": now_iso()}}, upsert=True)
+    return {"fail_freeze": b.fail_freeze}

@@ -85,6 +85,8 @@ async def hub_data(fid, uid, lst):
     whole = [pick(r, det, "Whole home look" if r["kind"] in LOOKS else r.get("source") or "Whole home") for r in rows if not r.get("room_id") and r["kind"] not in ("pattern", "product")]
     spaces, missing = [], []
     fill = await plan_filled(fid, uid)
+    import home2
+    hd = await home2.details([r["key"] for r in rows if r["kind"] == "home"])  # HOME H3 REQ-3062: Home designs in the Summary (picture, look, chips)
     for sp in lst:
         mine = [r for r in rows if r.get("room_id") == sp["id"]]
         cats = sp.get("categories") or []
@@ -113,8 +115,11 @@ async def hub_data(fid, uid, lst):
                 its = []
             out_c.append({"id": c["id"], "name": c["name"], "state": "picked" if ps else "default" if dflt else "missing", "items": its})
         missing += missing_in(sp, mine, fill.get(sp["id"]))
+        homes = [{**pick(r, det, "Home design"), "colours": [c["hex"] for c in (hd.get(r["key"]) or {}).get("colours") or []][:8]} for r in mine if r["kind"] == "home"]
+        used |= {r["key"] for r in mine if r["kind"] == "home"}
         extras = [pick(r, det, r.get("source")) for r in mine if r["key"] not in used]
-        spaces.append({"id": sp["id"], "name": sp["name"], "size": size(sp), "looks": looks, "pattern": pattern, "categories": out_c, "extras": extras})
+        spaces.append({"id": sp["id"], "name": sp["name"], "size": size(sp), "looks": looks, "pattern": pattern, "categories": out_c, "extras": extras,
+                       **({"homes": homes} if homes else {})})  # only when there are some: every other family's digest stays the same
     return {"whole": whole, "spaces": spaces, "missing": missing}
 
 
@@ -253,7 +258,7 @@ async def older_pages(fid, uid):
 def groups_of(snap):
     gs = [{"name": "Whole home", "items": snap["whole"]}] if snap["whole"] else []
     for sp in snap["spaces"]:
-        its = sp["looks"] + ([sp["pattern"]] if sp["pattern"]["state"] != "missing" else []) + [x for c in sp["categories"] for x in c["items"]] + sp["extras"]
+        its = sp["looks"] + ([sp["pattern"]] if sp["pattern"]["state"] != "missing" else []) + [x for c in sp["categories"] for x in c["items"]] + sp["extras"] + sp.get("homes", [])
         gs.append({"name": sp["name"], "size": sp["size"], "items": its, "missing": [c["name"] for c in sp["categories"] if c["state"] == "missing"]})
     return gs
 
@@ -391,6 +396,10 @@ async def _confirm(sid, b, user):
     v = {"id": hashlib.sha1(f"{fid}{uid}{n}".encode()).hexdigest()[:12], "family_id": fid, "unit_id": uid, "n": n, "at": at, "by": user.get("name") or user.get("email") or "Staff",
          "counts": counts, "snapshot": snap, "hash": h, "lst": lst, "older": older, "rich": rich, "book": None, "pdf_path": None, "pdf_status": "to_make", "pdfs": [], "meet3": True,
          **plan, "sel_sig": await _safe(sel_sig(fid, uid), None, "selection signature", skipped), "notes2": await _safe(note2.grouped(fid, uid), [], "notes", skipped)}
+    import home3
+    v["home"] = await _safe(home3.freeze(fid, uid, v["id"]), [], "home designs", skipped)  # HOME H3 REQ-3083/3084: own blocks + picture copies
+    if v.get("rich"):
+        v["rich"]["home"] = v["home"]  # the classic book reads its frozen inputs
     v = _storable(v, skipped)
     v["skipped"] = skipped
     try:
