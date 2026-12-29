@@ -9,7 +9,7 @@ import { PlanStrip, useRoomPlan } from "./RoomPlan";
 import { DreamPanel } from "./dream/DreamPanel";
 import { maskAmount } from "./notes/NumberedList";
 import { ItemNote, NoteText } from "./notes/ItemNote";
-import { askKeep } from "./notes/notes2";
+import { askKeep, useNotes2 } from "./notes/notes2";
 import { Badge, ConfirmControl, Versions, backKey, downloadVersion, pdfInMeeting, useHub } from "./ChooseHub";
 import { HomeExtras } from "./home/HomeExtras";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "../components/ui/dropdown-menu";
@@ -67,6 +67,13 @@ function Tile({ it, name, t, a, onOpen, go }) {
     </figcaption></figure>;
 }
 
+function HomeStepNotes({ sid, room }) {  // HOME H4 REQ-3098: notes made on the Home step, under the room they were filed for
+  const pts = useNotes2(sid)?.steps?.[`homesite|${room}`]?.points || [];
+  if (!pts.length) return null;
+  return <div className="rounded-2xl bg-[#F4E3C7]/50 px-4 py-3 text-sm text-ink" data-testid={`heart-room-${room}-home-notes`}><div className="eyebrow mb-1">Notes on Home</div>
+    <ol className="list-decimal space-y-0.5 pl-5">{pts.map((x, i) => <li key={i}>{x}</li>)}</ol></div>;
+}
+
 function Room({ sp, a, vv, plan }) {
   const rid = sp.id || "whole";
   const t = (k) => `heart-${rid}-${k}`;
@@ -87,6 +94,7 @@ function Room({ sp, a, vv, plan }) {
     {rows.length ? <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 lg:grid-cols-6">
       {rows.map(([it, name, go], i) => <Tile key={`${it.id || it.key || name}${i}`} it={it} name={name} t={t(i)} a={a} go={vv ? go : null} onOpen={() => a.open(list, list.indexOf(it))} />)}</div>
       : <p className="text-sm text-ink/45" data-testid={`heart-room-${rid}-empty`}>Nothing hearted here yet</p>}
+    {sp.id && a.sid && <HomeStepNotes sid={a.sid} room={sp.id} />}
     {plan && <PlanStrip room={plan.rooms.find((r) => r.id === sp.id)} sid={a.sid} setPlan={plan.set} />}
   </section>;
 }

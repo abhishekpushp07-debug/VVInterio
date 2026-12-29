@@ -40,9 +40,9 @@ function Untyped({ sid, k }) {
     <p className="mt-6 text-sm text-ink/55" data-testid={`chapter-${k}-vv-note`}>Your picks are saved above. The full {k === "summary" ? "book" : "list"} for this home is coming soon.</p></main>;
 }
 
-const ROOM_WISE = new Set(["home", "pattern", "specific", "inspirational", "woa", "products", "jewels", "heart"]);  // NOTE2 REQ-2792
+const ROOM_WISE = new Set(["home", "homesite", "pattern", "specific", "inspirational", "woa", "products", "jewels", "heart"]);  // NOTE2 REQ-2792
 const INSP = { pattern: "pattern", specific: "specific", inspirational: "inspirational", woa: "woa" };
-const noteStep = (s) => ({ flat: "home", indesign: !s.sub || s.sub === "vibeboard" ? "vibe" : "indesign", inspiration: INSP[s.sub] || "pattern", jewels: "jewels",
+const noteStep = (s) => ({ flat: "home", home: "homesite", indesign: !s.sub || s.sub === "vibeboard" ? "vibe" : "indesign", inspiration: INSP[s.sub] || "pattern", jewels: "jewels",
   customise: s.sub === "items" ? "products" : "heart", review: "summary", moodboards: "colours" })[s.chapter] || null;  // NOTE2: the step a note files under (Welcome has none)
 
 export default function Present({ vv } = {}) {
@@ -115,7 +115,7 @@ export default function Present({ vv } = {}) {
     && (c.key !== "home" || (hm.home && flat) || s.chapter === "home"));
   const idx = chapters.findIndex((c) => c.key === s.chapter);
   const homePage = s.chapter === "home" && !!hm.home && !!flat;  // HOME REQ-3108: Home is the whole page; the meeting chrome folds away
-  const tvHome = (st) => { const q = tvQ.current; q.next = { link: st.link, space: st.space?.name || null, title: st.title || null };  // HOME H4 REQ-3094: the TV follows; one PUT in flight, the latest design wins
+  const tvHome = (st) => { const q = tvQ.current; q.space = st.space?.id || null; q.next = { link: st.link, space: st.space?.name || null, title: st.title || null };  // HOME H4 REQ-3094: the TV follows; one PUT in flight, the latest design wins
     if (q.busy) return; const send = () => { const b = q.next; q.next = null; if (!b) { q.busy = false; return; } q.busy = true; api.put(`/home4/${sid}/tv-state`, b).catch(() => {}).finally(send); }; send(); };
   const goChapter = (c) => { setBack(null); if (s.chapter === "inspiration") inspFocus(null); if (s.chapter === "review") bookFocus(null); patch({ chapter: c }); };
   const room = async (r, scope) => { try { const before = r.scope; setF((await api.patch(`/families/${f.id}/rooms`, { unit_id: flat.unit_id, room_id: r.room_id, scope })).data);
@@ -125,6 +125,7 @@ export default function Present({ vv } = {}) {
   const next = chapters[idx + 1];
   const step = noteStep(s);
   const noteRoom = () => { const fc = { ...s.focus, ...lastFocus.current };  // NOTE2: the room of the CURRENT step, read when Notes is tapped (focus changes don't re-render)
+    if (step === "homesite") return (hm.home?.matches || {})[tvQ.current.space] || null;  // HOME H4 REQ-3098: the current site space's matched flat space
     return (step === "jewels" ? fc.jewel_room : ["heart", "products"].includes(step) ? fc.heart_room : INSP[step] ? fc.p3_space : null) || null; };
   const wrapWelcome = (node) => (s?.chapter === "welcome" && !s.phone_only ? <Welcome sid={sid} s={s} patch={patch} onNext={() => patch({ chapter: "flat" })} fallback={node} /> : node);  // PRE1
   return (

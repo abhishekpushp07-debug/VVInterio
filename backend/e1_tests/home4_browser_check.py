@@ -183,13 +183,53 @@ def kept_frame(p):  # REQ-3096/3097 · JRN-2306/2307 · Q-3038: preloaded on Wel
     b.close()
 
 
+def home_notes(p):  # REQ-3098 · JRN-2308: Notes on the Home step file under the site space's matched flat space
+    b, c, pg, errs = ctx_for(p, 1280, 800)
+    sid, master = A["session"], next(m["match"] for m in A["matches"] if m["id"] == "master")
+    pg.goto(f"{BASE}/vv/meet/{sid}?chapter=home")
+    pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=30000)
+    fr = pg.frame_locator('[data-testid="home-frame"]')
+    fr.locator('button[data-s="master"]').click()
+    pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · Master Bedroom')", timeout=8000)
+    try:
+        pg.click('[data-testid="note2-step-btn"]')
+        pg.wait_for_selector('[data-testid="note2-panel"]', timeout=10000)
+        title = pg.inner_text('[data-testid="note2-panel-title"]')
+        room = pg.get_attribute('[data-testid^="note2-room-"][aria-pressed="true"]', "data-testid")
+        assert room == f"note2-room-{master}", (room, master)
+        pg.fill('[data-testid="note2-list-input-1"]', "Wardrobe handles in brass")
+        pg.click('[data-testid="note2-save"]')
+        pg.wait_for_function(f"() => document.querySelector('[data-testid=note2-room-{master}]')?.textContent.includes('· 1')", timeout=10000)
+        pg.keyboard.press("Escape")
+        pg.wait_for_selector('[data-testid="note2-step-count"]', timeout=10000)
+        count = pg.inner_text('[data-testid="note2-step-count"]')
+        api = c.request.get(f"{BASE}/api/note2/{sid}").json()["steps"].get(f"homesite|{master}", {})
+        assert count == "1" and api.get("points") == ["Wardrobe handles in brass"], (count, api)
+        pg.click('[data-testid="home-chapters-btn"]')
+        pg.click('[data-testid="home-chapters-review"]')
+        pg.wait_for_selector('[data-testid="present-header"]', timeout=10000)
+        pg.wait_for_function("document.body.innerText.includes('Wardrobe handles in brass')", timeout=20000)
+        pg.click('[data-testid="present-chapters-customise"]')
+        heart = True
+        try:
+            pg.wait_for_function("document.body.innerText.includes('Wardrobe handles in brass')", timeout=15000)
+        except Exception:
+            heart = False
+        out.append({"notes panel": title, "filed under": room, "count": count, "in Summary": True, "on Heart page": heart, "errors": errs})
+        assert heart and not errs, (heart, errs)
+    finally:
+        c.request.put(f"{BASE}/api/note2/{sid}/step", data={"step": "homesite", "room": master, "points": []})
+        c.request.patch(f"{BASE}/api/present/{sid}", data={"chapter": "welcome"})
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage, tv_follow, kept_frame):
+            for f in (fullpage, tv_follow, kept_frame, home_notes):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))

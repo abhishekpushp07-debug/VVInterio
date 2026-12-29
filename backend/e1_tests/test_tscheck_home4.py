@@ -84,3 +84,16 @@ def test_tv_follows_presenter_home_design(o):  # REQ-3094 / REQ-3070 (the browse
     finally:
         o.post(f"/present/{sid}/tv/end")
         o.patch(f"/present/{sid}", json={"chapter": "welcome"})
+
+
+def test_home_step_notes(o):  # REQ-3098: a "Home" NOTE2 step, filed per flat space (the presenter picks the site space's matched space)
+    sid, master = A["session"], next(m["match"] for m in A["matches"] if m["id"] == "master")
+    try:
+        r = o.put(f"/note2/{sid}/step", json={"step": "homesite", "room": master, "points": ["Wardrobe handles in brass"]})
+        assert r.status_code == 200, r.text
+        d = o.get(f"/note2/{sid}").json()
+        assert d["labels"]["homesite"] == "Home" and list(d["labels"])[:3] == ["home", "homesite", "indesign"]
+        assert d["steps"][f"homesite|{master}"]["points"] == ["Wardrobe handles in brass"]
+    finally:
+        o.put(f"/note2/{sid}/step", json={"step": "homesite", "room": master, "points": []})
+    assert f"homesite|{master}" not in o.get(f"/note2/{sid}").json()["steps"]

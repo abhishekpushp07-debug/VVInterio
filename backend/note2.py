@@ -13,7 +13,7 @@ from core import AppError, db, now_iso
 from families import front
 
 router = APIRouter(prefix="/api/note2", tags=["NOTE2 notes on every step + item notes"])
-STEPS = [("home", "Your home"), ("indesign", "InDesign"), ("vibe", "Vibe board"), ("pattern", "Pattern"), ("specific", "Specific"), ("inspirational", "Inspirational"),
+STEPS = [("home", "Your home"), ("homesite", "Home"), ("indesign", "InDesign"), ("vibe", "Vibe board"), ("pattern", "Pattern"), ("specific", "Specific"), ("inspirational", "Inspirational"),
          ("woa", "World of Aesthetics"), ("products", "Products"), ("colours", "Colours"), ("jewels", "Home Jewels"), ("heart", "Heart"), ("summary", "Summary")]
 LABEL = dict(STEPS)
 ORDER = {k: i for i, (k, _) in enumerate(STEPS)}
