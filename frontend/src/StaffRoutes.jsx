@@ -50,6 +50,7 @@ import { MastersHome, ProjectMaster } from "./pages/p4b/Masters";
 import { FlatLooks, FlatTypePage, SocietyMatrix } from "./pages/p4b/Looks";
 import { InDesign, RecipeEditor } from "./pages/p4b/InDesign";
 import DesignKit from "./pages/DesignKit";
+import HomeSites from "./pages/studio/HomeSites";
 import Eng0Proof from "./pages/Eng0Proof";
 import FitOptions from "./pages/FitOptions";
 import RenderSession from "./pages/fm2b/RenderSession";
@@ -170,6 +171,7 @@ export default function StaffRoutes() {
         <Route path="projects" element={<NewProject />} />
         <Route path="projects/:id" element={<ProjectPage />} />
         <Route path="studio/design-kit" element={<DesignKit />} />
+        <Route path="studio/home-sites" element={<HomeSites />} />
         <Route path="studio/eng0" element={<Eng0Proof />} />
         <Route path="studio/fit" element={<FitOptions />} />
         <Route path="studio/fit/:lid" element={<FitOptions />} />

@@ -607,13 +607,35 @@ def test_my_site(p):  # H6 REQ-3146 · JRN-2351: T-site, features=0, OLIVE, hang
     b.close()
 
 
+def home_sites(p):  # H6 REQ-3154/3155 · JRN-2354/2355: Studio guide + rollout board (real towers; test projects behind a toggle)
+    res = {}
+    for w, h in ((390, 844), (1280, 800)):
+        b, c, pg, errs = ctx_for(p, w, h)
+        pg.goto(f"{BASE}/studio")
+        pg.click('[data-testid="studio-home-sites-link"]')
+        pg.wait_for_selector('[data-testid="home-rollout-count"]', timeout=30000)
+        towers = [t.inner_text().split("\n")[0] for t in pg.locator('[data-testid^="home-rollout-tower-"]').all()]
+        res[w] = {"guide": pg.locator('[data-testid^="home-guide-"]').count(), "towers": towers, "count": pg.inner_text('[data-testid="home-rollout-count"]'),
+                  "overflow": pg.evaluate("document.documentElement.scrollWidth > innerWidth"), "errors": errs}
+        pg.screenshot(path=f"{OUT}/../home6/home_sites_{w}.png", full_page=False)
+        if w == 1280:
+            pg.check('[data-testid="home-rollout-tests"]')
+            pg.wait_for_selector(f'[data-testid="home-rollout-model-{A["model"]}"]', timeout=30000)
+            res["test model status"] = pg.get_attribute(f'[data-testid="home-rollout-model-{A["model"]}"]', "data-status")
+        b.close()
+    out.append({"home sites": res})
+    for w in (390, 1280):
+        assert res[w]["guide"] == 7 and {"Pearl", "Aqua", "Marine", "Aries", "Orion"} <= set(res[w]["towers"]) and not res[w]["overflow"] and not res[w]["errors"], res[w]
+    assert res["test model status"] in ("ready", "update"), res
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden, offline_and_hint, keyboard_and_motion, refs, old_site, header_1024, test_my_site):
+            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden, offline_and_hint, keyboard_and_motion, refs, old_site, header_1024, test_my_site, home_sites):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))

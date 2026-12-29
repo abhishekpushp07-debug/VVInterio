@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Plus, X } from "lucide-react";
 import { toast } from "sonner";
@@ -100,6 +101,7 @@ export default function Studio() {
         <MeetingPrices />
         <PdfInMeeting />
         <InDesignInMeeting />
+        <Link to="/studio/home-sites" className="flex min-h-[56px] items-center justify-between rounded-2xl bg-white/70 px-5 py-4 ring-1 ring-ink/10 transition-colors hover:bg-white" data-testid="studio-home-sites-link"><span><span className="block font-semibold text-ink">How Home works · rollout</span><span className="text-sm text-ink/60">Guide for Home sites and the status of every tower and model</span></span><span aria-hidden="true">→</span></Link>
         <NewDesignBook />
         <FcSwap />
         <section>

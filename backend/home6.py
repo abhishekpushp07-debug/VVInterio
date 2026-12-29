@@ -105,3 +105,50 @@ async def frame_check(url: str, request: Request, user=Depends(_editor())):
     except AppError as e:
         return {"allowed": False, "why": e.message, "framable": None}
     return {"allowed": True, "why": None, "framable": await home4.framable(clean)}
+
+
+def status_of(h):
+    """One plain word for the rollout board."""
+    if not h:
+        return "no-link"
+    c = h.get("check") or {}
+    if c.get("framable") is False:
+        return "blocked"
+    if not c.get("connected"):
+        return "not-connected"
+    if not all(f in (c.get("features") or []) for f in ("open-space", "theme", "no-chrome")):
+        return "update"
+    return "ready"
+
+
+@router.get("/rollout", summary="HOME6 (Owner / Designer): every tower and model with its Home status — no link / not connected / can't open / update available / ready")
+async def rollout(tests: bool = False, user=Depends(_editor())):
+    from core import db
+    import home1
+    sites = {x["id"]: x async for x in db.sites.find({"vv1": True, "deleted_at": None}, {"_id": 0, "id": 1, "name": 1, "test_only": 1}) if tests or not x.get("test_only")}
+    hearts = {}
+    async for d in db.home_designs.find({}, {"_id": 0, "id": 1, "model_id": 1}):
+        hearts[d["id"]] = d.get("model_id")
+    per_model = {}
+    async for r in db.card1_selections.find({"kind": "home"}, {"_id": 0, "key": 1}):
+        mid = hearts.get(r["key"].split(":", 1)[1])
+        if mid:
+            per_model[mid] = per_model.get(mid, 0) + 1
+    rows = {}
+    async for t in db.towers.find({"site_id": {"$in": list(sites)}, "deleted_at": None}, {"_id": 0, "id": 1, "name": 1, "site_id": 1, "home_link": 1}):
+        sx = sites[t["site_id"]]
+        rows[t["id"]] = {"tower_id": t["id"], "tower": t.get("name") or "Tower", "project": sx.get("name") or "", "test_only": bool(sx.get("test_only")),
+                         "tower_link": status_of(t.get("home_link")), "models": [], "_t": t}
+    async for m in db.models.find({"tower_id": {"$in": list(rows)}, "deleted_at": None}, {"_id": 0, "id": 1, "name": 1, "tower_id": 1, "home_link": 1, "home_tower": 1, "spaces": 1}):
+        row = rows[m["tower_id"]]
+        h = home1.effective(m, row["_t"])
+        row["models"].append({"id": m["id"], "name": m.get("name") or "Model", "status": status_of(h), "inherited": bool(h and h.get("inherited")),
+                              "url": h and h.get("url"), "checked_at": h and (h.get("check") or {}).get("checked_at"), "hearts": per_model.get(m["id"], 0)})
+    for r in rows.values():
+        r.pop("_t")
+    out = sorted(rows.values(), key=lambda r: (r["test_only"], r["project"].lower(), r["tower"].lower()))
+    count = {}
+    for r in out:
+        for x in r["models"]:
+            count[x["status"]] = count.get(x["status"], 0) + 1
+    return {"towers": out, "count": count}
