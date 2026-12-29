@@ -20,6 +20,7 @@ export function readMsg(e, origin, frame) {
   const d = e.data;
   if (!d || typeof d !== "object" || d.vv !== "home" || d.v !== 1) return null;
   if (d.type === "ready") return Array.isArray(d.spaces) && d.spaces.length <= 60 && d.spaces.every(spaceOk) ? { type: "ready", spaces: d.spaces.map((s) => ({ id: s.id, name: s.name })) } : null;
+  if (d.type === "design") return typeof d.reqId === "string" ? { ...d, type: "design" } : null;  // H2: the server checks every field (tolerant)
   if (d.type === "state") return spaceOk(d.space) && str(d.title, 200) && str(d.link, 4000) ? { type: "state", space: { id: d.space.id, name: d.space.name }, title: d.title, link: d.link } : null;
   return null;
 }

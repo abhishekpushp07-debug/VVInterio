@@ -149,7 +149,7 @@ export default function Present({ vv } = {}) {
         <p className="text-lg text-ink/65">This chapter builds on the family's flat. Bring it from our records and everything chosen so far stays.</p>
         <div id="link-flat-gate"><LinkFlat sid={sid} hasFlat={false} onLinked={reloadAll} /></div>
         {s.chapter !== "moodboards" && <NoFlatConfirm sid={sid} chapter={s.chapter} />}</main>}
-      {s.chapter === "home" && (hm.home && flat ? <HomeStage key={hm.home.url} home={hm.home} fold={fold} /> : <NoHome />)}
+      {s.chapter === "home" && (hm.home && flat ? <HomeStage key={`${hm.home.url}|${s.focus?.home_link || ""}`} home={hm.home} fold={fold} sid={sid} openLink={s.focus?.home_link} /> : <NoHome />)}
       {s.chapter === "jewels" && <JewelStore sid={sid} patch={patch} initRoom={s.focus?.jewel_room} onFocus={focus} />}
       {untyped && s.chapter === "customise" && <HeartHub sid={sid} patch={patch} onRoom={heartRoom} />}
       {typed && s.chapter === "customise" && <HeartTabs tab={s.sub === "items" ? "items" : "hub"} onTab={(k) => patch({ sub: k })} />}

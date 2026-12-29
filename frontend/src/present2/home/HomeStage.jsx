@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { createPortal } from "react-dom";
 import { Loader2, Maximize2, Minimize2, RefreshCw } from "lucide-react";
 import { HOME_ALLOW, HOME_SANDBOX, readMsg } from "../../home/vvConnect";
+import { HomeHeart } from "./HomeHeart";
 
 const SLOW_MS = 15000;
 
@@ -27,7 +28,7 @@ function Cover({ slow, onRetry }) {
   </div>;
 }
 
-export function HomeStage({ home, fold = false }) {
+export function HomeStage({ home, fold = false, sid, openLink }) {
   const wrap = useRef(null);
   const frame = useRef(null);
   const [n, setN] = useState(0);
@@ -39,10 +40,13 @@ export function HomeStage({ home, fold = false }) {
   const slot = fold && !full ? document.getElementById("vv-meet-bar-slot") : null;  // REQ-3075: on a 1024 VV tablet the title row moves into the red bar
   useEffect(() => { setLoaded(false); setSlow(false); const t = setTimeout(() => setSlow(true), SLOW_MS); return () => clearTimeout(t); }, [n, home.url]);
   useEffect(() => {
-    const on = (e) => { const m = readMsg(e, home.origin, frame.current); if (!m) return; if (m.type === "state") setSt(m); else setSt((x) => x || { space: null, title: null }); };
+    let opened = !openLink || !home.connected;
+    const on = (e) => { const m = readMsg(e, home.origin, frame.current); if (!m || m.type === "design") return;
+      if (!opened) { opened = true; frame.current?.contentWindow?.postMessage({ vv: "home", v: 1, type: "open", link: openLink }, home.origin); }  // REQ-3067: Open in Home on that design
+      if (m.type === "state") setSt(m); else setSt((x) => x || { space: null, title: null, link: null }); };
     window.addEventListener("message", on);
     return () => window.removeEventListener("message", on);
-  }, [home.origin]);
+  }, [home.origin, home.connected, openLink]);
   useEffect(() => {
     if (!full) return undefined;
     const k = (e) => { if (e.key === "Escape" && !document.fullscreenElement) { e.stopPropagation(); setFull(false); } };
@@ -62,6 +66,7 @@ export function HomeStage({ home, fold = false }) {
   const retry = useCallback(() => { setSt(null); setN((x) => x + 1); }, []);
   const bar = <div className={`flex min-h-[44px] shrink-0 items-center gap-3 ${full ? "px-4 py-2 text-white" : ""} ${slot ? "text-white" : ""}`}>
         <h1 className={`min-w-0 flex-1 truncate font-serif ${slot ? "text-lg text-white" : `text-2xl md:text-3xl ${full ? "text-white" : "text-ink"}`}`} data-testid="home-title">{title(st)}</h1>
+        {sid && <HomeHeart sid={sid} home={home} st={st?.link ? st : null} frame={frame} dark={full || !!slot} />}
         <button type="button" onClick={toggleFull} aria-label={full ? "Close full screen" : "Full screen"}
           className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-150 ${full ? "bg-white text-ink hover:bg-white/85" : slot ? "bg-white/15 text-white hover:bg-white/25" : "glass text-ink hover:bg-white/80"}`} data-testid={full ? "home-fullscreen-close" : "home-fullscreen"}>
           {full ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}<span className="max-sm:sr-only">{full ? "Close full screen" : "Full screen"}</span></button>
@@ -70,7 +75,7 @@ export function HomeStage({ home, fold = false }) {
     <div ref={wrap} style={full ? undefined : { height: h }} className={full ? "fixed inset-0 z-[150] flex flex-col bg-ink" : `flex flex-col ${slot ? "" : "gap-3"}`} data-testid="home-stage" data-full={full ? "true" : "false"}>
       {slot ? createPortal(bar, slot) : bar}
       <div className={`relative min-h-0 flex-1 overflow-hidden bg-[#F4EFE6] ${full ? "" : "rounded-[26px] shadow-[0_18px_50px_-30px_rgba(40,30,20,.45)] ring-1 ring-ink/10"}`}>
-        <iframe key={n} ref={frame} src={home.url} title="Home" sandbox={HOME_SANDBOX} allow={HOME_ALLOW} referrerPolicy="no-referrer-when-downgrade"
+        <iframe key={n} ref={frame} src={!home.connected && openLink ? openLink : home.url} title="Home" sandbox={HOME_SANDBOX} allow={HOME_ALLOW} referrerPolicy="no-referrer-when-downgrade"
           onLoad={() => { setLoaded(true); setSlow(false); }} className="block h-full w-full border-0" data-testid="home-frame" />
         {!loaded && <Cover slow={slow} onRetry={retry} />}
       </div>

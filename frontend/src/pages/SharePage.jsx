@@ -22,6 +22,13 @@ const Card = ({ src, title, sub, children, testid }) => <figure className="overf
   <figcaption className="space-y-1 p-4"><p className="font-serif text-xl text-[#2B2620]">{title}</p>{sub && <p className="text-sm text-[#2B2620]/60">{sub}</p>}{children}</figcaption>
 </figure>;
 
+function Homes({ d, token }) {  // HOME H2 REQ-3080: hearted Home designs (picture, look, space, colours) — no prices
+  if (!d.homes?.length) return null;
+  return <section className="mx-auto mt-10 max-w-5xl space-y-4" data-testid="share-homes"><h2 className="text-lg font-semibold text-[#2B2620]">Your Home designs</h2>
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{d.homes.map((h, i) => <Card key={i} src={img(token, h.image)} title={h.title} sub={h.room} testid={`share-home-${i}`}>
+      {h.colours?.length > 0 && <div className="flex gap-1.5 pt-1">{h.colours.map((c, j) => <span key={`${c}${j}`} className="h-5 w-5 rounded-full border border-black/5" style={{ background: c }} />)}</div>}</Card>)}</div></section>;
+}
+
 export default function SharePage() {
   const { token } = useParams();
   const [d, setD] = useState(null);
@@ -46,6 +53,7 @@ export default function SharePage() {
   if (book && !list) return <main className="min-h-screen bg-[#EFE9DF] px-4 py-8 sm:px-10" data-testid="share-book">  {/* BOOK1: the read-only book */}
     <div className="mx-auto mb-6 flex max-w-5xl justify-center"><BrandLogo className="h-14" testid="share-book-brand-logo" /></div>  {/* REL3: the VV logo, as on the other share pages */}
     <BookReader book={book} img={big} himg={(h) => (h?.asset_id ? big(h.asset_id) : h?.img || null)} onList={() => setList(true)} />
+    <Homes d={d} token={token} />
     <footer className="mx-auto mt-10 max-w-5xl text-center text-xs text-[#2B2620]/50">Private link · works until {new Date(d.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "long" })}</footer></main>;
   return <main className="min-h-screen bg-[#F6F1E8] px-5 py-10 sm:px-10" data-testid="share-page">
     <header className="mx-auto max-w-5xl space-y-2"><BrandLogo className="h-14" testid="share-page-brand-logo" /><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6A3B]">VV Interio · for the {d.family}</p>
@@ -59,6 +67,7 @@ export default function SharePage() {
         : <p className="text-[#2B2620]/60" data-testid="share-no-designs">No designs saved yet.</p>}</section>
     {d.hearts.length > 0 && <section className="mx-auto mt-10 max-w-5xl space-y-4"><h2 className="text-lg font-semibold text-[#2B2620]">Pictures you hearted</h2>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{d.hearts.map((h, i) => <Card key={i} src={img(token, h.image)} title={h.title ? h.title[0].toUpperCase() + h.title.slice(1) : "Inspiration"} testid={`share-heart-${i}`} />)}</div></section>}
+    <Homes d={d} token={token} />
     <footer className="mx-auto mt-12 max-w-5xl text-xs text-[#2B2620]/50">Private link · works until {new Date(d.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "long" })}</footer>
   </main>;
 }

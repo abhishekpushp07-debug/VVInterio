@@ -11,6 +11,7 @@ import { maskAmount } from "./notes/NumberedList";
 import { ItemNote, NoteText } from "./notes/ItemNote";
 import { askKeep } from "./notes/notes2";
 import { Badge, ConfirmControl, Versions, backKey, downloadVersion, pdfInMeeting, useHub } from "./ChooseHub";
+import { HomeExtras } from "./home/HomeExtras";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "../components/ui/dropdown-menu";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../components/ui/alert-dialog";
 
@@ -62,7 +63,7 @@ function Tile({ it, name, t, a, onOpen, go }) {
       {it.key && it.state !== "missing" && <NoteText k={it.key} className="line-clamp-3 text-xs text-ink/70" testid={`${t}-note-text`} />}
       <div className="flex flex-wrap items-center gap-1">
         {go && <button type="button" onClick={go} className="min-h-[36px] pr-2 text-xs font-semibold text-[#17628D] underline-offset-4 hover:underline" data-testid={`${t}-${it.state === "missing" ? "choose" : "change"}`}>{it.state === "missing" ? "Choose" : "Change"}</button>}
-        <Actions it={it} t={t} a={a} tight={!!go} />{it.key && it.state !== "missing" && <ItemNote c={{ key: it.key, title: it.title, hearted: true }} room={it.room_id || undefined} variant="inline" testid={`${t}-note`} />}</div>
+        <Actions it={it} t={t} a={a} tight={!!go} />{it.home && <HomeExtras it={it} t={t} a={a} />}{it.key && it.state !== "missing" && <ItemNote c={{ key: it.key, title: it.title, hearted: true }} room={it.room_id || undefined} variant="inline" testid={`${t}-note`} />}</div>
     </figcaption></figure>;
 }
 
@@ -74,7 +75,7 @@ function Room({ sp, a, vv, plan }) {
     ...(sp.pattern ? [[sp.pattern, "Pattern", () => a.go("pattern", sp.id)]] : []), ...sp.patterns.map((it) => [it, "Pattern"]),
     ...sp.categories.flatMap((c) => (c.items.length ? c.items : [{ state: "missing", title: c.name, id: null }]).map((it, i) => [it, c.name, i === 0 && (() => a.go("specific", sp.id, c.id))])),
     ...sp.products.map((it) => [it, it.label || "Product"]), ...sp.picks.map((it) => [it, it.label || "Inspiration"]),
-    ...(sp.jewels || []).map((it) => [it, "Home Jewels"]),
+    ...(sp.jewels || []).map((it) => [it, "Home Jewels"]), ...(sp.homes || []).map((it) => [it, "Home design"]),
   ] : sp.items.map((it) => [it, it.label === "Whole home" ? "Whole home" : it.label || "Whole home"]);
   const list = rows.filter(([it]) => it.state !== "missing" && pic(it)).map(([it]) => it);
   return <section id={`heart-room-${sp.id || "whole"}`} data-room={sp.id || "whole"} className="heart-room scroll-mt-28 space-y-3" data-testid={`heart-room-${sp.id || "whole"}`}>
@@ -139,6 +140,7 @@ export function HeartHub({ sid, patch, onRoom, onItems, older }) {
   };
   const a = {
     sid, targets: d.targets, whole: d.kinds_whole || [], items: onItems,
+    openHome: (link) => patch?.({ chapter: "home", focus: { home_link: link } }),  // HOME REQ-3067
     jewels: jw ? (room) => patch({ chapter: "jewels", focus: { jewel_room: room } }) : null,  // HJ3
     go: (sub, space, cat) => { sessionStorage.setItem(backKey(sid), JSON.stringify({ space, cat, y: window.scrollY })); patch({ chapter: "inspiration", sub, focus: { p3_space: space, p3_cat: cat || null } }); },
     open: (list, i) => { if (i < 0) return; setView({ list: list.map(asCard), i }); patch({ viewer: { asset_id: list[i].asset_id, caption: list[i].description || list[i].title, key: list[i].key } }); },
