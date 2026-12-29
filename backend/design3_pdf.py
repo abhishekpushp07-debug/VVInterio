@@ -386,7 +386,11 @@ def numbered(c, pts, x, y, w, bottom, size=8.6):
 def room(c, b, p, pics, fallback):
     x0 = W * 0.56
     im = pics.get(p.get("hero"), "big")
-    if im:
+    if im and p.get("home_hero") == p.get("hero"):  # HOME H3 Q-3036: a Home design is a whole composition — shown whole, never cropped or stretched
+        c.setFillColorRGB(*CARD)
+        c.rect(0, 0, x0, H, stroke=0, fill=1)
+        contain(c, im, 0, 0, x0, H, 0, CARD, 26)
+    elif im:
         fill(c, im, 0, 0, x0, H)
     else:
         c.setFillColorRGB(*CARD)
