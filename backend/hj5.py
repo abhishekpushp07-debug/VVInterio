@@ -247,6 +247,8 @@ async def stop_reason():
         return f"{GOAL} ready"
     if os.path.exists("/tmp/hj5.stop"):
         return "stopped by hand"
+    if not (await db.settings.find_one({"id": "hj5_run"}) or {}).get("on"):  # fail-safe: /tmp is wiped on restart, so OFF unless the DB says ON
+        return "off (fail-safe: no durable ON setting)"
     if (await db.settings.find_one({"id": "jobs_pause"}) or {}).get("hj5"):
         return "deploy pause"
     return None
