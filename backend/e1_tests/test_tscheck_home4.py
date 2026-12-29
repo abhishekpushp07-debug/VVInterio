@@ -213,3 +213,19 @@ def test_home_problems_get_refs_in_the_error_log(o):  # REQ-3107 (the browser ch
     assert o.get("/errlog", params={"q": ref}).json()["total"] >= 1
     assert o.post(f"/home4/{sid}/problem", json={"kind": "anything"}).status_code == 422
     assert httpx.post(f"{BASE}/home4/{sid}/problem", json={"kind": "zoom_failed"}, timeout=30).status_code == 401
+
+
+def test_features_saved_on_check_and_fonts_css_is_cors(o):  # Owner feedback #3: REQ-3125/3127
+    import requests
+    mid = A["model"]
+    spaces = [{"id": m["id"], "name": m["name"]} for m in A["matches"]]
+    r = o.put(f"/vv/models/{mid}/home-link/check", json={"url": FX["tsite"], "connected": True, "spaces": spaces, "features": ["theme", "open-space", "no-chrome", "evil"]}).json()
+    assert r["link"]["check"]["features"] == ["no-chrome", "open-space", "theme"]
+    r = o.put(f"/vv/models/{mid}/home-link/check", json={"url": FX["tsite"], "connected": True, "spaces": spaces}).json()
+    assert r["link"]["check"]["features"] == []
+    o.put(f"/vv/models/{mid}/home-link/check", json={"url": FX["tsite"], "connected": True, "spaces": spaces, "features": ["open-space", "theme", "no-chrome"]})
+    f = requests.get(f"{FX['tsite'].split('/api/')[0]}/api/home4/fonts.css", headers={"Origin": "https://example.org"}, timeout=20)
+    assert f.status_code == 200 and f.headers["access-control-allow-origin"] in ("*", "https://example.org") and "text/css" in f.headers["content-type"] and "Manrope" in f.text and "Cormorant" in f.text
+    assert requests.get(f"{FX['tsite'].split('/api/')[0]}/api/home4/fonts.css", timeout=20).headers["access-control-allow-origin"] == "*"  # any site (the app's CORS layer echoes a sent Origin)
+    t = requests.get(FX["tsite"].split("#")[0], timeout=20).text
+    assert "features: [\"open-space\", \"theme\", \"no-chrome\"]" in t and "?features=0" in t

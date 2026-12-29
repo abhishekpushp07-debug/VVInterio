@@ -68,7 +68,7 @@ def tsite_sizes(p):
         b, c, pg, errs = ctx_for(p, w, h)
         open_home(pg, A["session"])
         fr = pg.frame_locator('[data-testid="home-frame"]')
-        fr.locator('button[data-s="master"]').click()
+        pg.click('[data-testid=\"home-room-master\"]')
         fr.locator(f'button[data-l="{2 + (w % 3)}"]').click()
         fr.locator(f'button[data-c="{w % 12}"]').click()
         pg.wait_for_timeout(500)
@@ -89,7 +89,7 @@ def menu_remove_and_which_space(p):
     b, c, pg, errs = ctx_for(p, 1280, 800)
     open_home(pg, A["session"])
     fr = pg.frame_locator('[data-testid="home-frame"]')
-    fr.locator('button[data-s="kitchen"]').click()
+    pg.click('[data-testid=\"home-room-kitchen\"]')
     fr.locator('button[data-l="4"]').click()
     pg.wait_for_timeout(500)
     fresh(pg)
@@ -103,7 +103,7 @@ def menu_remove_and_which_space(p):
     pg.locator("[data-sonner-toast] button", has_text="Undo").click()
     pg.wait_for_selector('[data-testid="home-heart"][data-state="filled"]', timeout=8000)
     c.request.put(f"{BASE}/api/vv/models/{A['model']}/home-link/match", data={"site_space": "puja", "model_space": None})
-    fr.locator('button[data-s="puja"]').click()
+    pg.click('[data-testid=\"home-room-puja\"]')
     pg.wait_for_timeout(400)
     fresh(pg)
     pg.locator('[data-testid="home-heart"]').click()
@@ -156,6 +156,9 @@ def misbehaving_sites(p):
     finally:
         c.request.put(f"{BASE}/api/home2/test/fail-switch", data={"fail_save": False})
         c.request.put(f"{BASE}/api/vv/models/{mid}/home-link", data={"url": FX["tsite"]})
+        for d in c.request.get(f"{BASE}/api/home2/{A['session']}/designs").json()["designs"]:  # H4: drop the designs saved on test-switch links (?slow=…)
+            if "?" in (d.get("link") or ""):
+                c.request.delete(f"{BASE}/api/home2/{A['session']}/designs/{d['id']}")
     assert not errs, errs
     b.close()
 

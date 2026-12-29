@@ -36,7 +36,7 @@ def bar(pg):
 
 def fit_ok(pg, label):
     f = pg.evaluate(FIT)
-    ok = f["sh"] <= f["ih"] + 1 and f["sw"] <= f["iw"] + 1 and f["left"] == 0 and abs(f["right"] - f["iw"]) <= 1 and abs(f["bottom"] - f["ih"]) <= 1 and f["top"] <= 52  # H4 REQ-3108: the whole page below one slim bar
+    ok = f["sh"] <= f["ih"] + 1 and f["sw"] <= f["iw"] + 1 and f["left"] == 0 and abs(f["right"] - f["iw"]) <= 1 and abs(f["bottom"] - f["ih"]) <= 1  # H4 (Owner feedback #3): edge to edge under our chrome, down to the bottom
     out.append({label: f, "ok": ok})
     assert ok, (label, f)
 
@@ -47,7 +47,7 @@ def model_a(p, w, h):
     fr = pg.frame_locator('[data-testid="home-frame"]')
     pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=20000)
     t1 = pg.inner_text('[data-testid="home-title"]')
-    fr.locator('button[data-s="kitchen"]').click()
+    pg.click('[data-testid=\"home-room-kitchen\"]')
     fr.locator('button[data-l="3"]').click()
     pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent === 'Home · Kitchen · Coastal Haze'", timeout=8000)
     fr.locator('button[data-c="4"]').click()
@@ -63,7 +63,7 @@ def model_a(p, w, h):
         pg.wait_for_selector('[data-testid="home-stage"][data-full="true"]')
         f = pg.evaluate(FIT)
         assert f["left"] == 0 and f["right"] >= f["iw"] - 1 and f["bottom"] >= f["ih"] - 1 and f["h"] >= f["ih"] - 70, f
-        fr.locator('button[data-s="master"]').click()  # still works in full screen
+        pg.click('[data-testid=\"home-room-master\"]')  # still works in full screen
         pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · Master Bedroom')", timeout=8000)
         native = pg.evaluate("!!document.fullscreenElement")
         if native:  # the browser's own Esc (synthetic keys can't press it in headless) → fullscreenchange closes ours
@@ -76,8 +76,7 @@ def model_a(p, w, h):
         pg.click('[data-testid="home-fullscreen-close"]')
         pg.wait_for_selector('[data-testid="home-stage"][data-full="false"]', timeout=5000)
         out.append({"native_fullscreen": native})
-        pg.click('[data-testid="home-chapters-btn"]')  # JRN-2282: leave and come back (H4: the chapter switch sits in Home's slim bar)
-        pg.click('[data-testid="home-chapters-customise"]')
+        pg.click('[data-testid="present-chapters-customise"]')  # JRN-2282: leave and come back
         pg.wait_for_selector('[data-testid="chapter-home"]', state="detached")
         pg.locator('[data-testid="present-header"]').get_by_text("Home", exact=True).click()
         pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=20000)
@@ -142,8 +141,7 @@ def timeout(p):
         assert "Home is taking long to open" in pg.inner_text('[data-testid="home-slow"]') and 13 <= took <= 18, took
         pg.click('[data-testid="home-retry"]')
         pg.wait_for_selector('[data-testid="home-loading"]', timeout=3000)
-        pg.click('[data-testid="home-chapters-btn"]')
-        pg.click('[data-testid="home-chapters-review"]')
+        pg.click('[data-testid="present-chapters-review"]')
         pg.wait_for_selector('[data-testid="chapter-home"]', state="detached", timeout=8000)
         out.append({"timeout_s": round(took, 1)})
     finally:

@@ -32,11 +32,11 @@ GEOM = """() => { const r = (s) => { const e = document.querySelector(s); if (!e
     page: [document.documentElement.scrollWidth, document.documentElement.scrollHeight], vp: [innerWidth, innerHeight]} }"""
 
 
-def whole_page(g, label):
+def whole_page(g, label):  # Owner feedback #3 (REQ-3120/3121): our chrome stays; the site fills the rest edge to edge
     f, bar, (vw, vh) = g["frame"], g["bar"], g["vp"]
-    assert g["red"] is None and g["header"] is None, (label, "meeting chrome still shows", g)
-    assert bar and bar[1] == 0 and 44 <= bar[3] <= 52, (label, "slim bar", bar)
-    assert f[0] == 0 and abs(f[2] - vw) < 1 and abs(f[1] - bar[3]) < 1 and abs(f[1] + f[3] - vh) < 1, (label, "edge to edge", f, g["vp"])
+    assert g["red"] and g["header"], (label, "the meeting chrome must show on Home", g)
+    assert bar and 44 <= bar[3] <= 52 and bar[1] >= g["header"][1] + g["header"][3], (label, "Home sub-bar under the chrome", bar)
+    assert f[0] == 0 and abs(f[2] - vw) < 1 and abs(f[1] - (bar[1] + bar[3])) < 1 and abs(f[1] + f[3] - vh) < 1, (label, "edge to edge to the bottom", f, g["vp"])
     assert g["page"][0] <= vw and g["page"][1] <= vh, (label, "the page itself scrolls", g["page"])
     h = g["heart"]
     assert h and h[1] + h[3] <= f[1] + 0.5, (label, "♥ over the site", h, f)
@@ -62,25 +62,29 @@ def fullpage(p):
             pg.wait_for_timeout(1500)
             g = pg.evaluate(GEOM)
             whole_page(g, f"{label} {w}")
-            row = {"site": label, "size": f"{w}x{h}", "bar": g["bar"][3], "frame": g["frame"], "errors": errs}
+            row = {"site": label, "size": f"{w}x{h}", "bar": g["bar"][3], "frame": g["frame"], "frame height": round(g["frame"][3]), "errors": errs}
+            pg.wait_for_timeout(800)
             pg.screenshot(path=f"{OUT}/qa_{label}_{w}.png")  # Q-3039 visual QA
+            row["tabs"] = pg.locator('[data-testid="home-room-tabs"] button').count()
+            row["themed"] = pg.frame_locator('[data-testid="home-frame"]').locator("html").get_attribute("data-themed")
+            if label == "tsite":
+                assert row["tabs"] == 4 and row["themed"], row  # REQ-3123/3125: our tabs + our theme
+            if w in (390, 1024, 1280):
+                pg.screenshot(path=f"{OUT}/inside_{'olive' if label == 'olive' else 'tsite_themed'}_{w}.png")
             bar = pg.evaluate("() => [...document.querySelectorAll('[data-testid=home-bar] > *')].filter((e) => e.getBoundingClientRect().width > 2).map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.bottom)]; })")
-            assert all(r[1] <= w + 0.5 and r[0] >= 0 and r[2] <= 48.5 for r in bar), (label, w, bar)
+            bb = g["bar"][1] + g["bar"][3]
+            assert all(r[1] <= w + 0.5 and r[0] >= 0 and r[2] <= bb + 0.5 for r in bar), (label, w, bar)
             assert all(bar[i][1] <= bar[i + 1][0] + 0.5 for i in range(len(bar) - 1)), (label, w, "bar items overlap", bar)
             if label == "olive":
                 t = olive_tabs(pg)
                 row["olive"] = t
                 if g["frame"][2] >= 771:  # REQ-3109: OLIVE's own horizontal tabs, never its dropdown
                     assert t["tabs"] and not t["dropdown"], (w, t)
-                if w in (390, 1024, 1280):
-                    pg.screenshot(path=f"{OUT}/fullpage_olive_{w}.png")
+                assert row["tabs"] == 0, row  # REQ-3124: no tabs of ours without open-space
             if w == 1280:  # leaving Home brings the meeting chrome back
-                pg.click('[data-testid="home-chapters-btn"]')
-                pg.click('[data-testid="home-chapters-review"]')
-                pg.wait_for_selector('[data-testid="present-header"]', timeout=10000)
-                g2 = pg.evaluate(GEOM)
-                assert g2["red"] and g2["header"], g2
-                row["after leaving"] = "red bar + chapter header back"
+                tabs = pg.inner_text('[data-testid="present-chapters"]')
+                assert "Staged" in tabs and "Home" in tabs and "Your home" not in tabs, tabs  # REQ-3119
+                row["chapter tabs"] = " · ".join(tabs.split())
             out.append(row)
             assert not errs, errs
             b.close()
@@ -113,7 +117,7 @@ def tv_follow(p):  # REQ-3094/3095/3070 · JRN-2304/2305 · Q-3037
     fr = pg.frame_locator('[data-testid="home-frame"]')
     took = []
     for i in range(10):
-        [lambda: fr.locator(f'button[data-s="{random.choice(["living", "master", "kitchen", "puja"])}"]').click(),
+        [lambda: pg.click(f'[data-testid="home-room-{random.choice(["living", "master", "kitchen", "puja"])}"]'),
          lambda: fr.locator(f'button[data-l="{random.randint(1, 4)}"]').click(),
          lambda: fr.locator(f'button[data-c="{random.randint(0, 11)}"]').click()][i % 3]()
         t = time.time()
@@ -123,10 +127,15 @@ def tv_follow(p):  # REQ-3094/3095/3070 · JRN-2304/2305 · Q-3037
             tv.wait_for_timeout(50)
         took.append(round(time.time() - t, 2))
     med = statistics.median(took)
-    chrome = {k: tv.locator(f'[data-testid="{k}"]').count() for k in ("home-heart", "note2-step-btn", "home-bar", "present-staff-menu", "home-chapters-btn", "tv-corner-mark")}
+    chrome = {k: tv.locator(f'[data-testid="{k}"]').count() for k in ("home-heart", "note2-step-btn", "home-bar", "present-staff-menu", "home-zoom", "home-fullscreen")}
     hidden = tv.frame_locator('[data-testid="tv-home-frame"]').locator("body").evaluate("() => ['#save', '#openSaved', '#copy'].map((q) => { const e = document.querySelector(q); return !e || getComputedStyle(e).display === 'none' || e.hidden; })")
     assert med <= 2 and max(took) <= 3, took  # Q-3037: plan 2 s, must 3 s
     assert not any(chrome.values()) and all(hidden), (chrome, hidden)
+    pg.click('[data-testid="home-room-kitchen"]')
+    tv.wait_for_selector('[data-testid="tv-home-tab-kitchen"][data-active="true"]', timeout=5000)  # REQ-3128: read-only tabs follow
+    themed = tv.frame_locator('[data-testid="tv-home-frame"]').locator("html").get_attribute("data-themed")
+    assert themed and tv.locator('[data-testid="tv-home-tabs"] button').count() == 0, themed
+    tv.wait_for_timeout(600)
     tv.screenshot(path=f"{OUT}/tv_home_1920.png")
     tc.set_offline(True)  # JRN-2305: the TV loses its connection; the presenter moves on
     tv.wait_for_timeout(3000)
@@ -169,8 +178,7 @@ def kept_frame(p):  # REQ-3096/3097 · JRN-2306/2307 · Q-3038: preloaded on Wel
     custom = fr.locator("body").evaluate("() => location.hash")
     back = []
     for _ in range(5):
-        pg.click('[data-testid="home-chapters-btn"]')
-        pg.click('[data-testid="home-chapters-review"]')
+        pg.click('[data-testid="present-chapters-review"]')
         pg.wait_for_selector('[data-testid="present-header"]', timeout=10000)
         pg.wait_for_timeout(400)
         t = time.time()
@@ -193,7 +201,7 @@ def home_notes(p):  # REQ-3098 · JRN-2308: Notes on the Home step file under th
     pg.goto(f"{BASE}/vv/meet/{sid}?chapter=home")
     pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · ')", timeout=30000)
     fr = pg.frame_locator('[data-testid="home-frame"]')
-    fr.locator('button[data-s="master"]').click()
+    pg.click('[data-testid=\"home-room-master\"]')
     pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · Master Bedroom')", timeout=8000)
     try:
         pg.click('[data-testid="note2-step-btn"]')
@@ -209,8 +217,7 @@ def home_notes(p):  # REQ-3098 · JRN-2308: Notes on the Home step file under th
         count = pg.inner_text('[data-testid="note2-step-count"]')
         api = c.request.get(f"{BASE}/api/note2/{sid}").json()["steps"].get(f"homesite|{master}", {})
         assert count == "1" and api.get("points") == ["Wardrobe handles in brass"], (count, api)
-        pg.click('[data-testid="home-chapters-btn"]')
-        pg.click('[data-testid="home-chapters-review"]')
+        pg.click('[data-testid="present-chapters-review"]')
         pg.wait_for_selector('[data-testid="present-header"]', timeout=10000)
         pg.wait_for_function("document.body.innerText.includes('Wardrobe handles in brass')", timeout=20000)
         pg.click('[data-testid="present-chapters-customise"]')
@@ -227,9 +234,33 @@ def home_notes(p):  # REQ-3098 · JRN-2308: Notes on the Home step file under th
     b.close()
 
 
-def model_page(p):  # REQ-3100/3101 · JRN-2310/2311: preview tile + Open site; Most hearted looks for the Owner, not for a Consultant
+def md_blocks():
+    blocks, cur = [], []
+    for x in open("/app/memory/product/hlink1/requirement.md").read().splitlines() + [""]:
+        if x.startswith("> "):
+            cur.append(x[2:])
+        elif cur:
+            blocks.append("\n".join(cur))
+            cur = []
+    return blocks
+
+
+def model_page(p):  # REQ-3100/3101/3127 · JRN-2310/2311/2332: preview tile + Open site; Most hearted looks (Owner, not Consultant); Update available + Copy update
     b, c, pg, errs = ctx_for(p, 1280, 900)
+    c.grant_permissions(["clipboard-read", "clipboard-write"], origin=BASE)
     pg.goto(f"{BASE}/vv/models/{B['model']}")
+    pg.wait_for_selector('[data-testid="vv-home-update"]', timeout=30000)
+    upd_label = pg.inner_text('[data-testid="vv-home-update"]')
+    conn = pg.inner_text('[data-testid="vv-home-connected"]')
+    pg.click('[data-testid="vv-home-copy-update"]')
+    pg.wait_for_timeout(500)
+    clip_update = pg.evaluate("() => navigator.clipboard.readText()")
+    pg.click('[data-testid="vv-home-copy-instruction"]')
+    pg.wait_for_timeout(500)
+    clip_ins = pg.evaluate("() => navigator.clipboard.readText()")
+    ins, upd = md_blocks()
+    assert "Update available — tabs & theme" in upd_label and conn.startswith("Connected · ") and clip_update == upd and clip_ins == ins, (upd_label, conn, clip_update[:80])
+    out.append({"model B box": f"{conn} · Update available — tabs & theme", "copy update == spec": True, "copy instruction == spec": True})
     pg.wait_for_selector('[data-testid="vv-home-preview-frame"]', timeout=30000)
     pg.locator('[data-testid="vv-model-home-link"]').scroll_into_view_if_needed()
     pg.wait_for_selector('[data-testid="vv-home-top-looks"]', timeout=20000)
@@ -364,7 +395,7 @@ def zoom_fail_and_hidden(p):  # JRN-2324 (no reply → 6 s → message + Retry) 
         pg.click('[data-testid="home-zoom"]')
         pg.wait_for_selector('[data-testid="home-zoom-error"]', timeout=10000)
         took, msg = round(time.time() - t, 1), pg.get_attribute('[data-testid="home-zoom-retry"]', "aria-label")
-        assert 5.5 <= took <= 8 and msg == "Couldn't open zoom — try again" and pg.locator('[data-testid="viewer"]').count() == 0, (took, msg)
+        assert 5.5 <= took <= 8 and msg.startswith("Couldn't open zoom — try again · Ref VV-") and pg.locator('[data-testid="viewer"]').count() == 0, (took, msg)
     finally:
         c.request.post(f"{BASE}/api/vv/changes/{put.json()['undo_id']}/undo")
     put = c.request.put(f"{BASE}/api/vv/models/{B['model']}/home-link", data={"url": f"{TS}?silent=1#living/1"})
@@ -392,9 +423,7 @@ def offline_and_hint(p):  # REQ-3103/3104 · JRN-2313/2314
     c.set_offline(True)
     pg.wait_for_selector('[data-testid="home-offline"]', timeout=5000)
     msg = pg.inner_text('[data-testid="home-offline"]')
-    pg.focus('[data-testid="home-chapters-btn"]')  # keyboard: the preview host's own offline overlay takes pointer events
-    pg.keyboard.press("Enter")
-    pg.focus('[data-testid="home-chapters-review"]')
+    pg.focus('[data-testid="present-chapters-review"]')  # keyboard: the preview host's own offline overlay takes pointer events
     pg.keyboard.press("Enter")
     pg.wait_for_selector('[data-testid="present-header"]', timeout=5000)
     other = pg.locator('[data-testid="present-mode"]').count()
@@ -434,29 +463,24 @@ def keyboard_and_motion(p):  # REQ-3106 · JRN-2316
     c.request.post(f"{BASE}/api/auth/login", data={"email": "owner@vvinterio.test", "password": "VVstudio#2026"})
     pg = c.new_page()
     open_a(pg)
-    pg.focus('[data-testid="home-chapters-btn"]')
+    pg.focus('[data-testid="home-room-living"]')
     seen = []
-    for _ in range(9):
+    for _ in range(10):
         t = pg.evaluate("""() => { const e = document.activeElement; const cs = getComputedStyle(e);
           return [e.dataset.testid || e.tagName, e.getAttribute('aria-label') || e.getAttribute('title') || e.innerText.trim().slice(0, 30), cs.boxShadow !== 'none' || cs.outlineStyle !== 'none'] }""")
         seen.append(t)
         pg.keyboard.press("Tab")
     ids = [x[0] for x in seen]
-    for k in ("home-chapters-btn", "note2-step-btn", "home-zoom", "home-heart", "home-fullscreen"):
+    for k in ("home-room-living", "home-room-master", "note2-step-btn", "home-zoom", "home-heart", "home-fullscreen"):
         assert k in ids, (k, ids)
-    assert all(x[2] for x in seen if x[0] in ("home-chapters-btn", "home-zoom", "home-heart", "home-fullscreen")), seen
+    assert all(x[2] for x in seen if x[0] in ("home-room-living", "home-zoom", "home-heart", "home-fullscreen")), seen
     assert all(x[1] for x in seen if x[0].startswith("home-")), seen
-    pg.focus('[data-testid="home-chapters-btn"]')
-    pg.keyboard.press("Enter")
-    pg.wait_for_selector('[data-testid="home-chapters-menu"]', timeout=5000)
-    pg.keyboard.press("Escape")
-    pg.wait_for_selector('[data-testid="home-chapters-menu"]', state="detached", timeout=5000)
     pg.focus('[data-testid="note2-step-btn"]')
     pg.keyboard.press("Enter")
     pg.wait_for_selector('[data-testid="note2-panel"]', timeout=10000)
     pg.keyboard.press("Escape")
     pg.wait_for_selector('[data-testid="note2-panel"]', state="detached", timeout=5000)
-    motion = pg.evaluate("() => ['home-heart', 'home-zoom', 'home-fullscreen', 'home-chapters-btn'].map((k) => getComputedStyle(document.querySelector(`[data-testid=${k}]`)).transitionDuration)")
+    motion = pg.evaluate("() => ['home-heart', 'home-zoom', 'home-fullscreen', 'home-room-living'].map((k) => getComputedStyle(document.querySelector(`[data-testid=${k}]`)).transitionDuration)")
     out.append({"tab order": [f"{a} ({l})" for a, l, _ in seen], "reduced motion transitions": motion})
     assert all(float(x.strip().rstrip("s")) < 0.01 for m in motion for x in m.split(",")), motion  # the app's global reduce rule uses 1e-06s
     b.close()
@@ -503,13 +527,34 @@ def refs(p):  # REQ-3107 · JRN-2318: frame timeout, capture failure, save failu
     b.close()
 
 
+def old_site(p):  # JRN-2331: a site without the update (?features=0, like today's OLIVE) — no tabs of ours, its own room navigation works
+    b, c, pg, errs = ctx_for(p, 1280, 800)
+    TS = FX["tsite"].split("#")[0]
+    put = c.request.put(f"{BASE}/api/vv/models/{A['model']}/home-link", data={"url": f"{TS}?features=0#living/1"})
+    try:
+        open_a(pg)
+        pg.wait_for_timeout(1000)
+        tabs = pg.locator('[data-testid="home-room-tabs"]').count()
+        fr = pg.frame_locator('[data-testid="home-frame"]')
+        fr.locator('button[data-s="kitchen"]').click()
+        pg.wait_for_function("document.querySelector('[data-testid=home-title]')?.textContent.startsWith('Home · Kitchen')", timeout=8000)
+        themed = fr.locator("html").get_attribute("data-themed")
+        bar = {k: pg.locator(f'[data-testid="home-bar"] [data-testid="{k}"]').count() for k in ("note2-step-btn", "home-zoom", "home-heart", "home-fullscreen")}
+        assert tabs == 0 and themed is None and all(bar.values()), (tabs, themed, bar)
+        out.append({"old site": "no tabs of ours, own room tabs work, not themed", "sub-bar": bar, "errors": errs})
+    finally:
+        c.request.post(f"{BASE}/api/vv/changes/{put.json()['undo_id']}/undo")
+    assert not errs, errs
+    b.close()
+
+
 if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             only = [a for a in sys.argv[1:] if not a.startswith("--")]
             pick = [z for z in SIZES if f"--w={z[0]}" in sys.argv]
             SIZES[:] = pick or SIZES
-            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden, offline_and_hint, keyboard_and_motion, refs):
+            for f in (fullpage, tv_follow, kept_frame, home_notes, model_page, blocked, zoom, zoom_fail_and_hidden, offline_and_hint, keyboard_and_motion, refs, old_site):
                 if not only or f.__name__ in only:
                     f(p)
         print(json.dumps(out, indent=1))
